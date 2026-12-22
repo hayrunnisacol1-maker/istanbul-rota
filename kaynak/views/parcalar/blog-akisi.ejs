@@ -1,0 +1,7 @@
+<% if (!paylasimlar.length) { %>
+  <p class="blog-yazi">Henüz gezi notu yok.</p>
+<% } %>
+<% for (const paylasim of paylasimlar) { %>
+  <%- include('blog-gonderi', { paylasim, donus: akisAdresi === '/blog' ? 'blog' : 'profil' }) %>
+<% } %>
+<% if (dahaEski) { %><a href="<%= akisAdresi %>?once=<%= dahaEski %><%= sekme ? "&sekme=" + sekme : "" %>#akis">Daha eski paylaşımlar</a><% } %>

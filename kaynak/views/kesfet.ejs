@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= baslik %> · İstanbul Rota</title>
+  <link rel="stylesheet" href="/dosyalar/bicimler/tema.css">
+  <link rel="stylesheet" href="/dosyalar/bicimler/sayfa.css">
+  <link rel="stylesheet" href="/dosyalar/bicimler/istanbul.css">
+</head>
+<body<%- etkinSayfa === '/istatistikler' ? ' class="istatistik-sayfasi"' : '' %>>
+  <%- include('parcalar/ust-bilgi') %>
+  <main class="panel-icerik">
+    <div class="panel-baslik"><h1><%= baslik %></h1></div>
+    <% if (etkinSayfa === '/duraklar') { %>
+      <form class="filtreler" action="/duraklar">
+        <label>Durak adı <input name="q" type="search" value="<%= arama %>"></label>
+        <label>Kategori <input name="kategori" value="<%= kategori %>"></label>
+        <label>Konum <input name="bolge" value="<%= bolge %>"></label>
+        <button>Ara</button>
+      </form>
+      <div class="katalog-izgara">
+        <% for (const durak of duraklar) { %>
+          <article class="katalog-karti">
+            <a href="/durak/<%= durak.slug %>">
+              <% if (kapaklar.has(durak.id)) { %>
+                <img src="<%= kapaklar.get(durak.id) %>" alt="" loading="lazy">
+              <% } else { %><div class="katalog-kapak" aria-hidden="true"><span class="durak-cizimi <%= (durak.kategorisi ?? '').toLocaleLowerCase('tr') %>"></span></div><% } %>
+              <div>
+                <h2><%= durak.isim %></h2><small><%= durak.bolge %></small><p><%= durak.aciklama?.slice(0, 125) ?? '' %></p>
+              </div>
+            </a>
+          </article>
+        <% } %>
+      </div>
+      <% if (!duraklar.length) { %><p>Bu filtrelerle eşleşen durak bulunamadı.</p><% } %>
+    <% } else if (etkinSayfa === '/ulasim') { %>
+      <form class="filtreler" action="/ulasim">
+        <label>Ulaşım türü <input name="tur" value="<%= tur %>"></label>
+        <label>Başlangıç <input name="baslangic" value="<%= baslangic %>"></label>
+        <label>Hedef <input name="hedef" value="<%= hedef %>"></label>
+        <button>Ara</button>
+      </form>
+      <section class="oneri-bolumu" aria-labelledby="moovit-basligi">
+        <h2 id="moovit-basligi">Moovit hat önerileri</h2>
+        <% if (moovitBaslangic && moovitHedef) { %><p><%= moovitBaslangic %> → <%= moovitHedef %></p><% } %>
+        <% if (moovit.mesaj) { %><p><%= moovit.mesaj %></p><% } %>
+        <% if (moovit.hatlar.length) { %>
+          <ul>
+            <% for (const hat of moovit.hatlar) { %>
+              <li><strong><%= hat.arac %><%= hat.numara ? ' · ' + hat.numara : '' %></strong>
+                <%= hat.ad ? ' · ' + hat.ad : '' %><%= hat.isletmeci ? ' · ' + hat.isletmeci : '' %>
+                <div>Kalkış: <%= hat.kalkis ?? 'Saat belirtilmemiş' %> · <%= hat.binen ?? 'Biniş durağı belirtilmemiş' %></div>
+                <div>Varış: <%= hat.varis ?? 'Saat belirtilmemiş' %> · <%= hat.inen ?? 'İniş durağı belirtilmemiş' %></div>
+              </li>
+            <% } %>
+          </ul>
+        <% } %>
+        <a href="https://moovitapp.com/index/en/public_transit-Istanbul-1563">Moovit İstanbul ulaşım rehberi</a>
+      </section>
+      <h2>Ulaşım hatları</h2>
+      <div class="ulasim-hat-listesi">
+        <% for (const hat of hatlar) { %>
+          <details class="hat-karti">
+            <summary>
+              <strong><%= hat.ad %></strong>
+              <% if (hat.guzergah) { %><span><%= hat.guzergah %></span><% } %>
+              <% if (hat.duraklar.length) { %><span class="hat-ozeti"><%= hat.tur %>, <%= hat.duraklar.length %> durak</span><% } %>
+            </summary>
+            <% if (hat.duraklar.length) { %>
+              <h3>Durak sırası</h3>
+              <ol class="ulasim-durak-sirasi">
+                <% for (const durak of hat.duraklar) { %><li><%= durak %></li><% } %>
+              </ol>
+            <% } else { %>
+              <p>Bu kayıt için işletmeci hattı belirlenmemiş. Aşağıda kayıtlı bağlantılar yer alıyor.</p>
+              <ul>
+                <% for (const baglanti of hat.baglantilar) { %>
+                  <li><%= baglanti.kaynakDurak.isim %> → <%= baglanti.hedefDurak.isim %></li>
+                <% } %>
+              </ul>
+            <% } %>
+            <% if (hat.kaynak) { %><a href="<%= hat.kaynak %>">İşletmeci kaynağı</a><% } %>
+            <% if (hat.duyuru) { %><p><a href="<%= hat.duyuru %>">T3 güzergâh düzenlemesi duyurusu</a></p><% } %>
+            <% if (hat.sehirHatlari && vapurHatlari.length) { %>
+              <h3>Şehir Hatları tarifesi</h3>
+              <p>Normal gün tarifesi. Özel gün istisnaları işletmeci kaynağında yer alır.</p>
+              <% for (const yon of vapurHatlari) { %>
+                <details class="ulasim-tarife">
+                  <summary><%= yon.binen %> → <%= yon.inen %> · <%= yon.seferler.length %> sefer</summary>
+                  <%- include('parcalar/sefer-tablosu', yon) %>
+                </details>
+              <% } %>
+            <% } else if (hat.sehirHatlari && vapurTarifesiHatasi) { %><p>Şehir Hatları tarifesi şu anda alınamadı.</p><% } %>
+            <% for (const baglanti of hat.baglantilar.filter(b => b.seferler.length)) { %>
+              <details class="ulasim-tarife">
+                <summary><%= baglanti.kaynakDurak.isim %> → <%= baglanti.hedefDurak.isim %> · <%= baglanti.seferler.length %> kayıtlı sefer</summary>
+                <%- include('parcalar/sefer-tablosu', { seferler: baglanti.seferler, binen: baglanti.kaynakDurak.isim, inen: baglanti.hedefDurak.isim, inisSaatiTuru: 'varis' }) %>
+              </details>
+            <% } %>
+            <% if (!(hat.sehirHatlari && vapurHatlari.length) && !hat.baglantilar.some(b => b.seferler.length)) { %>
+              <p>Durak bazında kalkış ve varış saatleri kayıtlı değil.</p>
+            <% } %>
+          </details>
+        <% } %>
+      </div>
+      <% if (!hatlar.length) { %><p>Bu filtrelerle eşleşen ulaşım hattı bulunamadı.</p><% } %>
+    <% } else if (etkinSayfa === '/yorumlar') { %>
+      <section class="yorum-zaman-akisi"><a class="eylem" href="/duraklar">Yorum yap</a>
+        <%- include('parcalar/yorum-listesi', { yorumlar }) %>
+      </section>
+    <% } else { %>
+      <% const sayi = deger => Number(deger).toLocaleString('tr-TR'); %>
+      <%- include('ziyaret-ozeti') %>
+      <div class="analiz-izgara">
+        <section class="grafik grafik-siluet">
+          <h2>En çok ziyaret edilen duraklar</h2>
+          <% if (!raporlar.length) { %><p>Henüz durak ziyareti kaydı yok.</p><% } else { %>
+            <ol class="siluet">
+              <% for (const rapor of raporlar) { const oran = 100 * rapor.ziyaret_sayisi / Math.max(1, raporlar[0].ziyaret_sayisi); %>
+                <li data-ipucu="<%= adlar.get(rapor.durakId) %>: <%= sayi(rapor.ziyaret_sayisi) %> ziyaret">
+                  <div class="siluet-alani"><i style="--oran: <%= oran %>%"><strong><%= sayi(rapor.ziyaret_sayisi) %></strong></i></div>
+                  <span><%= adlar.get(rapor.durakId) %></span>
+                </li>
+              <% } %>
+            </ol>
+          <% } %>
+        </section>
+        <section class="grafik">
+          <h2>Ulaşım bağlantıları</h2>
+          <% const turler = [...ulasimDagilimi].map(tur => ({ ad: tur.ulasim_turu, adet: Number(tur.adet) })).sort((a, b) => b.adet - a.adet);
+             const toplamBaglanti = turler.reduce((toplam, tur) => toplam + tur.adet, 0);
+             const birim = Math.max(1, Math.ceil((turler[0]?.adet ?? 0) / 12)); %>
+          <% if (!toplamBaglanti) { %><p>Henüz bağlantı kaydı yok.</p><% } else { %>
+            <p class="grafik-notu">Her nokta <%= birim %> bağlantı.</p>
+            <ul class="hat-grafigi">
+              <% for (const tur of turler) { %>
+                <li data-ipucu="<%= tur.ad %>: <%= tur.adet %> bağlantı, %<%= Math.round(100 * tur.adet / toplamBaglanti) %>">
+                  <span><%= tur.ad %></span><strong><%= tur.adet %></strong>
+                  <div aria-hidden="true"><% for (let i = 0; i < Math.max(1, Math.round(tur.adet / birim)); i++) { %><i></i><% } %></div>
+                </li>
+              <% } %>
+            </ul>
+          <% } %>
+        </section>
+        <section class="grafik grafik-genis">
+          <h2>Günlük görüntülemeler</h2>
+          <% if (!trafik.length) { %><p>Henüz görüntüleme kaydı yok.</p><% } else { %>
+            <% // Kaydı olmayan günler sıfır görüntülemedir. Çizgi gerçek takvim aralığını izler.
+              const gunluk = new Map(trafik.map(satir => [String(satir.gun).slice(0, 10), Number(satir.toplam)]));
+              const gunler = [];
+              for (let an = Date.parse(trafik[0].gun); an <= Date.parse(trafik.at(-1).gun); an += 86400000) {
+                const gun = new Date(an).toISOString().slice(0, 10);
+                gunler.push({ gun, sayi: gunluk.get(gun) ?? 0 });
+              }
+              // Grafik için Türkçe gün etiketi üretir.
+              const gunAdi = gun => new Date(gun).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+              const enCok = gunler.reduce((a, b) => b.sayi > a.sayi ? b : a);
+              const kaba = Math.max(4, enCok.sayi) / 4, basamak = 10 ** Math.floor(Math.log10(kaba));
+              const adim = Math.max(1, [1, 2, 2.5, 5, 10].map(k => k * basamak).find(k => k >= kaba && Number.isInteger(k)) ?? 10 * basamak);
+              const tavan = Math.ceil(Math.max(1, enCok.sayi) / adim) * adim;
+              // Tarihin grafikteki yatay konumunu hesaplar.
+              const x = i => gunler.length > 1 ? 100 * i / (gunler.length - 1) : 50;
+              // Görüntüleme değerinin dikey konumunu hesaplar.
+              const y = deger => 100 - 100 * deger / tavan;
+              const cizgi = gunler.map((g, i) => (i ? 'L' : 'M') + x(i).toFixed(2) + ' ' + y(g.sayi).toFixed(2)).join(''); %>
+            <p class="grafik-notu">En yoğun gün <%= gunAdi(enCok.gun) %>, <%= sayi(enCok.sayi) %> görüntüleme.</p>
+            <div class="alan-grafigi" role="img" aria-label="<%= gunAdi(gunler[0].gun) %> ile <%= gunAdi(gunler.at(-1).gun) %> arasındaki günlük görüntülemeler">
+              <% for (let deger = 0; deger <= tavan; deger += adim) { %><span class="olcek" style="top: <%= y(deger) %>%"><%= sayi(deger) %></span><% } %>
+              <div class="cizim-alani">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="alan" d="<%= cizgi %>L<%= x(gunler.length - 1) %> 100L<%= x(0) %> 100Z"/>
+                  <path class="cizgi" d="<%= cizgi %>"/>
+                </svg>
+                <% for (const [i, g] of gunler.entries()) { %><i class="<%= g === enCok ? 'en-cok' : '' %>" style="left: <%= x(i) %>%; width: <%= 100 / gunler.length %>%; --y: <%= y(g.sayi) %>%" data-ipucu="<%= gunAdi(g.gun) %>: <%= sayi(g.sayi) %> görüntüleme"></i><% } %>
+              </div>
+            </div>
+            <div class="grafik-araligi"><span><%= gunAdi(gunler[0].gun) %></span><% if (gunler.length > 4) { %><span><%= gunAdi(gunler[Math.floor((gunler.length - 1) / 2)].gun) %></span><% } %><span><%= gunAdi(gunler.at(-1).gun) %></span></div>
+            <details class="grafik-tablosu"><summary>Tablo olarak göster</summary>
+              <table><thead><tr><th scope="col">Gün</th><th scope="col">Görüntüleme</th></tr></thead><tbody>
+                <% for (const g of gunler) { %><tr><td><%= gunAdi(g.gun) %></td><td><%= sayi(g.sayi) %></td></tr><% } %>
+              </tbody></table>
+            </details>
+          <% } %>
+        </section>
+        <section class="grafik">
+          <h2>Ziyaretler şehrin neresinde?</h2>
+          <% if (!duraklar.length) { %><p>Henüz konum istatistiği yok.</p><% } else { %>
+            <% // Boylam, enlemin kosinüsüyle daraltılır. Duraklar arası uzaklıklar gerçek oranını korur.
+              const daralma = Math.cos(41 * Math.PI / 180);
+              const xs = duraklar.map(d => d.boylam * daralma), ys = duraklar.map(d => d.enlem);
+              const olcek = Math.min(280 / Math.max(.01, Math.max(...xs) - Math.min(...xs)), 220 / Math.max(.01, Math.max(...ys) - Math.min(...ys)));
+              const ortaX = (Math.max(...xs) + Math.min(...xs)) / 2, ortaY = (Math.max(...ys) + Math.min(...ys)) / 2;
+              const sirali = raporlar.map((r, i) => ({ sira: i + 1, sayi: r.ziyaret_sayisi, durak: duraklar.find(d => d.id === r.durakId) })).filter(r => r.durak); %>
+            <p class="grafik-notu">Daire büyüdükçe ziyaret artar. Numara sıralamayı gösterir.</p>
+            <svg class="yogunluk-grafigi" viewBox="0 0 360 300" role="img" aria-label="En çok ziyaret edilen durakların konuma göre dağılımı">
+              <% for (const r of sirali) { const yaricap = 9 + 21 * Math.sqrt(r.sayi / Math.max(1, raporlar[0].ziyaret_sayisi)); %>
+                <g transform="translate(<%= (180 + (r.durak.boylam * daralma - ortaX) * olcek).toFixed(1) %> <%= (150 - (r.durak.enlem - ortaY) * olcek).toFixed(1) %>)" data-ipucu="<%= r.sira %>. <%= r.durak.isim %>: <%= sayi(r.sayi) %> ziyaret">
+                  <circle r="<%= yaricap.toFixed(1) %>"/><text dy=".35em"><%= r.sira %></text>
+                </g>
+              <% } %>
+            </svg>
+          <% } %>
+        </section>
+      </div>
+      <div id="grafik-ipucu" role="status" hidden></div>
+      <script type="module" src="/dosyalar/betikler/grafikler.js"></script>
+    <% } %>
+  </main>
+  <%- include('parcalar/alt-bilgi') %>
+</body>
+</html>

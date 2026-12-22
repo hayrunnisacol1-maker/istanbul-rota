@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gezi Blogu · İstanbul Rota</title>
+  <link rel="stylesheet" href="/dosyalar/bicimler/tema.css">
+  <link rel="stylesheet" href="/dosyalar/bicimler/sayfa.css">
+  <link rel="stylesheet" href="/dosyalar/bicimler/istanbul.css">
+  <link rel="stylesheet" href="/dosyalar/bicimler/blog.css">
+  <script type="module" src="/dosyalar/betikler/blog-akisi.js"></script>
+</head>
+<body>
+  <%- include('parcalar/ust-bilgi') %>
+  <main class="panel-icerik blog-icerik">
+    <div class="panel-baslik blog-kapak">
+      <div><h1>Gezi blogu</h1>
+      <p>İstanbul’da keşfettiğin yerleri, rota önerilerini ve gezi notlarını paylaş.</p></div>
+      <% if (kullanici) { %>
+        <button type="button" id="gonderi-ac" aria-haspopup="dialog"><span aria-hidden="true">+</span> Yeni gönderi</button>
+      <% } else { %>
+        <a class="eylem" href="/login?donus=%2Fblog">Giriş yap ve paylaş</a>
+      <% } %>
+    </div>
+    <div class="blog-yerlesim">
+      <section aria-labelledby="akis-basligi">
+        <h2 id="akis-basligi">Gezi akışı</h2>
+        <nav class="akis-sekmeler" aria-label="Akış türü">
+          <a href="/blog" <%= !sekme ? 'aria-current=page' : '' %>>Keşfet</a>
+          <% if (kullanici) { %><a href="/blog?sekme=takip" <%= sekme === 'takip' ? 'aria-current=page' : '' %>>Takip ettiklerim</a><% } %>
+        </nav>
+        <div id="akis" <%= eskiSayfa ? '' : 'data-otomatik' %> data-sekme="<%= sekme %>">
+          <%- include('parcalar/blog-akisi') %>
+        </div>
+      </section>
+      <aside class="blog-yan">
+        <section class="panel-kart blog-kart" aria-labelledby="seviye-basligi">
+          <h2 id="seviye-basligi">Gezgin seviyeleri</h2>
+          <% if (kullanici) { const seviye = seviyeler.get(kullanici.id); %>
+            <p><strong><%= seviye.ad %></strong>, <%= seviye.puan %> puan</p>
+          <% } %>
+          <p>Her blog paylaşımı 3, her durak yorumu 1 puan kazandırır.</p>
+          <dl class="blog-seviyeler">
+            <div><dt>Yeni Gezgin</dt><dd>0–2</dd></div>
+            <div><dt>Gezgin</dt><dd>3–11</dd></div>
+            <div><dt>Kâşif</dt><dd>12–29</dd></div>
+            <div><dt>Rota Ustası</dt><dd>30+</dd></div>
+          </dl>
+        </section>
+        <section class="panel-kart blog-kart akis-kesif">
+          <h2>Popüler rotalar</h2>
+          <% if (!populer.length) { %><p>Henüz rota paylaşılmadı.</p><% } %>
+          <% for (const rota of populer) { %>
+            <a href="/rota?duraklar=<%= rota.rotas.join(',') %>"><%= rota.rotas.map(id => duraklar.find(d => d.id === id)?.isim ?? 'Kaldırılan durak').join(' → ') %></a>
+            <small><%= rota.paylasim_sayisi %> paylaşım</small>
+          <% } %>
+        </section>
+        <section class="panel-kart blog-kart akis-kesif">
+          <h2>Trend duraklar</h2>
+          <% if (!trendler.length) { %><p>Son 7 günde etiketlenen durak yok.</p><% } %>
+          <% for (const durak of trendler) { %>
+            <a href="/durak/<%= durak.slug %>"><%= durak.isim %></a><small><%= durak.gonderi_sayisi %> gönderi</small>
+          <% } %>
+        </section>
+      </aside>
+    </div>
+    <% if (kullanici) { %>
+      <dialog id="paylas" class="gonderi-penceresi" aria-labelledby="paylas-basligi" <%= hata ? 'data-hemen-ac' : '' %>>
+        <form action="/akis/paylas" method="post" enctype="multipart/form-data" class="blog-form" id="akis-formu">
+          <header>
+            <h2 id="paylas-basligi">Yeni gönderi</h2>
+            <button type="button" id="gonderi-kapat" aria-label="Pencereyi kapat">×</button>
+          </header>
+          <div class="gonderi-alanlari">
+            <% if (hata) { %><p role="alert"><%= hata %></p><% } %>
+            <input type="hidden" name="_csrf" value="<%= csrf %>">
+            <input type="hidden" name="kullaniciId" value="<%= kullanici.id %>">
+            <label>Başlık<input name="baslik" maxlength="100" value="<%= girdi.baslik ?? '' %>"></label>
+            <label>Gezi notu<textarea name="yorum" required maxlength="3000" rows="5" placeholder="Nereye gittin, neyi beğendin?"><%= girdi.metin ?? '' %></textarea></label>
+            <label class="fotograf-alani"><span id="fotograf-adi">Fotoğraf ekle</span><img id="fotograf-onizleme" alt="" hidden><input type="file" name="resim" accept="image/png,image/jpeg,image/webp"></label>
+            <label>Durak etiketi<select name="durakId"><option value="">Etiket yok</option>
+              <% for (const durak of duraklar) { %><option value="<%= durak.id %>"><%= durak.isim %></option><% } %>
+            </select></label>
+            <fieldset class="akis-rota">
+              <legend>Rota ekle</legend>
+              <div class="rota-ekleme">
+                <select id="akis-rota-durak" aria-label="Rotaya eklenecek durak">
+                  <% for (const durak of duraklar) { %><option value="<%= durak.id %>"><%= durak.isim %></option><% } %>
+                </select>
+                <button type="button" class="ikincil" id="akis-rota-ekle">Durağı ekle</button>
+              </div>
+              <ol id="akis-rota-sirasi" aria-live="polite"></ol>
+              <input type="hidden" name="rotas" id="akis-rota-verisi">
+            </fieldset>
+            <fieldset class="emoji-secimi">
+              <legend>Emoji seç</legend>
+              <% for (const emoji of ['', '📍', '🌿', '🚋', '⛴️', '📸', '✨']) { %>
+                <label><input type="radio" name="emoji" value="<%= emoji %>" <%= emoji ? '' : 'checked' %>><span><%= emoji || 'Yok' %></span></label>
+              <% } %>
+            </fieldset>
+          </div>
+          <footer>
+            <button type="button" class="ikincil" id="gonderi-vazgec">Vazgeç</button>
+            <button type="submit">Paylaş</button>
+          </footer>
+        </form>
+      </dialog>
+    <% } %>
+  </main>
+  <%- include('parcalar/alt-bilgi') %>
+</body>
+</html>

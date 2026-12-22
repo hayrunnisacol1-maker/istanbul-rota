@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= durak.isim %> · Fotoğraf galerisi</title>
+  <link href="/dosyalar/bicimler/tema.css" rel="stylesheet">
+  <link href="/dosyalar/bicimler/sayfa.css" rel="stylesheet">
+  <link href="/dosyalar/bicimler/istanbul.css" rel="stylesheet">
+</head>
+<body>
+  <%- include('../parcalar/ust-bilgi') %>
+  <main class="durak-galeri">
+    <a href="/harita?durakId=<%= durak.id %>">Haritaya dön</a>
+    <h1><%= durak.isim %></h1>
+    <% if (!gorseller.length) { %><p>Bu durağın yayımlanmış fotoğrafı bulunmuyor.</p><% } %>
+    <div class="durak-galeri-izgara">
+      <% for (const gorsel of gorseller) { %>
+        <figure>
+          <img src="<%= gorsel.resim_url %>" alt="<%= gorsel.alternatif_metin %>" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+          <figcaption>
+            <%= gorsel.baslik %>
+            <%- include('gorsel-atfi', { gorsel }) %>
+          </figcaption>
+        </figure>
+      <% } %>
+    </div>
+  </main>
+  <%- include('../parcalar/alt-bilgi') %>
+</body>
+</html>

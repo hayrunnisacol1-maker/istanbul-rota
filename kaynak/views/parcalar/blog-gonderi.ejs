@@ -1,0 +1,39 @@
+<article id="gonderi-<%= paylasim.id %>" class="blog-yazi">
+  <div class="blog-yazar">
+    <a class="blog-yazar-link" href="/profil/<%= paylasim.kullaniciId %>">
+      <% if (fotograflar.has(paylasim.kullaniciId)) { %>
+        <img class="profil-fotograf" src="/profil/<%= paylasim.kullaniciId %>/fotograf" alt="" loading="lazy">
+      <% } else { %><span class="profil-fotograf profil-harf" aria-hidden="true"><%= paylasim.yazar.isim.slice(0, 1).toLocaleUpperCase('tr') %></span><% } %>
+      <strong><%= paylasim.yazar.isim %></strong>
+    </a>
+    <span class="blog-rozet"><%= seviyeler.get(paylasim.kullaniciId).ad %></span>
+    <time datetime="<%= paylasim.tarih.toISOString() %>"><%= new Intl.DateTimeFormat('tr-TR', { dateStyle: 'medium', timeZone: 'Europe/Istanbul' }).format(paylasim.tarih) %></time>
+  </div>
+  <% const ek = ekler.get(paylasim.id); %>
+  <h3><%= ek?.emoji ?? '' %> <%= paylasim.baslik %></h3>
+  <p class="blog-yazi-metni"><%= paylasim.metin %></p>
+  <% if (ek?.fotograf_turu) { %>
+    <img class="akis-fotograf" src="/blog/gonderi/<%= paylasim.id %>/fotograf" alt="Gezi paylaşımı fotoğrafı" loading="lazy">
+  <% } %>
+  <% if (ek?.durak) { %><a class="akis-etiket" href="/durak/<%= ek.durak.slug %>"><%= ek.durak.isim %></a><% } %>
+  <% if (ek?.rotas?.length) { %><a class="akis-etiket" href="/rota?duraklar=<%= ek.rotas.join(',') %>"><%= ek.rotas.length %> duraklı rotayı aç</a><% } %>
+  <% const tepki = tepkiler.get(paylasim.id); %>
+  <div class="blog-eylemler">
+    <a href="/blog/gonderi/<%= paylasim.id %>#gonderi-yorumlari"><%= tepki.yorum %> yorum</a>
+    <% if (kullanici) { %>
+      <form method="post" action="/blog/gonderi/<%= paylasim.id %>/begeni">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <input type="hidden" name="begen" value="<%= !tepki.begendim %>">
+        <input type="hidden" name="donus" value="<%= donus %>">
+        <button aria-pressed="<%= tepki.begendim %>"><%= tepki.begendim ? '♥' : '♡' %> <%= tepki.begeni %> <%= tepki.begendim ? 'Beğeniyi kaldır' : 'Beğen' %></button>
+      </form>
+    <% } else { %><span><%= tepki.begeni %> beğeni</span><% } %>
+    <% if (kullanici && (kullanici.id === paylasim.kullaniciId || kullanici.Rol?.adi === 'admin')) { %>
+      <form method="post" action="/blog/gonderi/<%= paylasim.id %>/sil">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <input type="hidden" name="donus" value="<%= donus %>">
+        <button class="blog-sil">Gönderiyi sil</button>
+      </form>
+    <% } %>
+  </div>
+</article>

@@ -1,0 +1,22 @@
+<section class="my-4" aria-labelledby="galeri-basligi">
+  <h2 id="galeri-basligi" class="h4">Görsel galerisi</h2>
+  <% if (!gorseller.length) { %><p>Bu durakta yayımlanmış görsel bulunmuyor.</p><% } else { %>
+    <div class="carousel slide" id="durak-galerisi" aria-label="Durak görselleri">
+      <div class="carousel-inner">
+        <% for (const [sira, gorsel] of gorseller.entries()) { %>
+          <figure class="carousel-item <%= sira === 0 ? 'active' : '' %>">
+            <img class="durak-gorseli"
+              src="<%= gorsel.resim_url %>" alt="<%= gorsel.alternatif_metin %>" decoding="async" referrerpolicy="no-referrer">
+            <figcaption class="mt-2"><%= gorsel.baslik %> <%- include('gorsel-atfi', { gorsel }) %></figcaption>
+          </figure>
+        <% } %>
+      </div>
+      <% if (gorseller.length > 1) { %>
+        <div class="d-flex gap-2 mt-3">
+          <button type="button" class="ikincil" data-bs-target="#durak-galerisi" data-bs-slide="prev">Önceki görsel</button>
+          <button type="button" class="ikincil" data-bs-target="#durak-galerisi" data-bs-slide="next">Sonraki görsel</button>
+        </div>
+      <% } %>
+    </div>
+  <% } %>
+</section>

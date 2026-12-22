@@ -1,0 +1,21 @@
+<% const baglantilar = [
+  ['/admin', 'Ana Sayfa'], ['/admin/kullanici', 'Kullanıcılar'], ['/admin/duraklar', 'Duraklar'],
+  ['/admin/ulasim_araclari', 'Ulaşım Araçları'], ['/admin/gorseller', 'Görseller'],
+  ['/admin/duyurular', 'Duyurular'], ['/admin/yorumlar', 'Yorumlar'], ['/admin/istatistikler', 'İstatistikler'],
+]; %>
+<aside class="yonetim-menu">
+  <a class="yonetim-marka" href="/admin">Rota Provası <small>Yönetim paneli</small></a>
+  <nav aria-label="Yönetim menüsü">
+    <% for (const [adres, ad] of baglantilar) { %>
+      <a href="<%= adres %>" <%= etkinSayfa === adres ? 'aria-current=page' : '' %>><%= ad %></a>
+    <% } %>
+  </nav>
+  <div class="yonetim-hesap">
+    <strong><%= kullanici.isim %></strong>
+    <a href="/">Siteye dön</a>
+    <form action="/admin/logout" method="post">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <button class="btn btn-outline-light btn-sm">Çıkış</button>
+    </form>
+  </div>
+</aside>

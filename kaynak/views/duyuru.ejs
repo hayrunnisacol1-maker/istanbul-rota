@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= baslik %> · Rota Provası</title>
+  <link rel="stylesheet" href="/dosyalar/bicimler/tema.css">
+  <link rel="stylesheet" href="/dosyalar/bicimler/sayfa.css">
+  <link rel="stylesheet" href="/dosyalar/bicimler/istanbul.css">
+</head>
+<body>
+  <%- include('parcalar/ust-bilgi') %>
+  <main class="panel-icerik duyuru-sayfasi">
+    <% if (listeGorunumu) { %>
+      <div class="panel-baslik"><h1>Duyurular</h1><p>Durak, ulaşım ve ziyaret saatleriyle ilgili haberler.</p></div>
+      <% if (!duyurular.length) { %>
+        <p>Henüz yayımlanmış duyuru yok.</p>
+      <% } else { const [enYeni, ...oncekiler] = duyurular; const sozcukler = enYeni.icerik.trim().split(/\s+/u); %>
+        <article class="one-cikan-duyuru">
+          <%- include('parcalar/duyuru-tarihi', { tarih: enYeni.tarih }) %>
+          <div>
+            <div class="duyuru-turu">En yeni duyuru</div>
+            <h2><a href="/duyuru/<%= encodeURIComponent(enYeni.slug) %>"><%= enYeni.baslik %></a></h2>
+            <p><%= sozcukler.slice(0, 60).join(' ') %><%= sozcukler.length > 60 ? '…' : '' %></p>
+            <a class="eylem" href="/duyuru/<%= encodeURIComponent(enYeni.slug) %>">Duyuruyu oku</a>
+          </div>
+        </article>
+        <% if (oncekiler.length) { %>
+          <section class="onceki-duyurular" aria-labelledby="onceki-duyurular-baslik">
+            <h2 id="onceki-duyurular-baslik">Önceki duyurular</h2>
+            <%- include('parcalar/duyuru-kartlari', { duyurular: oncekiler, baslikSeviyesi: 3 }) %>
+          </section>
+        <% } %>
+      <% } %>
+    <% } else { %>
+      <% const [duyuru] = duyurular; %>
+      <article class="duyuru-ayrinti">
+        <header class="panel-baslik">
+          <a class="duyuru-geri" href="/duyurular">Tüm duyurular</a>
+          <div class="duyuru-kunyesi">
+            <%- include('parcalar/duyuru-tarihi', { tarih: duyuru.tarih }) %>
+            <h1><%= duyuru.baslik %></h1>
+          </div>
+        </header>
+        <div class="duyuru-metni"><%= duyuru.icerik %></div>
+      </article>
+    <% } %>
+  </main>
+  <%- include('parcalar/alt-bilgi') %>
+</body>
+</html>

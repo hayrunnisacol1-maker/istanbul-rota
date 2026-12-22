@@ -1,0 +1,29 @@
+<%- include('baslik', { baslik: bolum.baslik }) %>
+<main class="yonetim-icerik">
+  <h1 class="mb-3"><%= bolum.baslik %></h1>
+  <section class="card p-3 mb-4" aria-label="Yeni kayıt">
+    <h2 class="h5">Yeni kayıt</h2>
+    <%- include('form', { kayit: {}, yol, bolum, csrf, duraklar }) %>
+  </section>
+  <h2 class="h5">Kayıtlar</h2>
+  <% if (!kayitlar.length) { %><p>Bu bölümde kayıt bulunmuyor.</p><% } %>
+  <% for (const kayit of kayitlar) { %>
+    <details class="card p-3 mb-2">
+      <summary class="fw-semibold"><%= kayit.isim ?? kayit.baslik ?? (kayit.ulasim_turu + " · " + duraklar.find(durak => durak.id === kayit.kaynak_durak_id)?.isim + " → " + duraklar.find(durak => durak.id === kayit.hedef_durak_id)?.isim) %></summary>
+      <div class="pt-3">
+        <% if (yol === '/admin/gorseller') { %>
+          <img class="img-thumbnail mb-3" src="<%= kayit.resim_url %>" alt="<%= kayit.alternatif_metin %>" width="160" loading="lazy" referrerpolicy="no-referrer">
+        <% } %>
+        <%- include('form', { kayit, yol, bolum, csrf, duraklar }) %>
+        <% if (yol !== '/admin/kullanici' || kayit.id !== kullanici.id) { %>
+          <form action="<%= yol %>/<%= kayit.id %>/sil" method="post" class="mt-3">
+            <input type="hidden" name="_csrf" value="<%= csrf %>">
+            <button class="btn btn-outline-danger">Kaydı sil</button>
+          </form>
+        <% } %>
+      </div>
+    </details>
+  <% } %>
+</main>
+</body>
+</html>

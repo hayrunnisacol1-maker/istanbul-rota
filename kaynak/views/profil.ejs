@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= yazar.isim %> · İstanbul Rota</title>
+  <link rel="stylesheet" href="/dosyalar/bicimler/tema.css">
+  <link rel="stylesheet" href="/dosyalar/bicimler/sayfa.css">
+  <link rel="stylesheet" href="/dosyalar/bicimler/istanbul.css">
+  <link rel="stylesheet" href="/dosyalar/bicimler/blog.css">
+  <link rel="stylesheet" href="/dosyalar/bicimler/profil.css">
+</head>
+<body class="profil-sayfasi">
+  <%- include('parcalar/ust-bilgi') %>
+  <main class="panel-icerik blog-icerik">
+    <div class="profil-yerlesim">
+      <section class="profil-kimlik" aria-label="Profil bilgileri">
+        <div class="profil-kisi">
+          <% if (profil?.fotograf_turu) { %>
+            <img class="profil-fotograf profil-buyuk" src="/profil/<%= yazar.id %>/fotograf" alt="">
+          <% } else { %>
+            <span class="profil-fotograf profil-harf profil-buyuk" aria-hidden="true"><%= yazar.isim.slice(0, 1).toLocaleUpperCase('tr') %></span>
+          <% } %>
+          <div class="profil-ad">
+            <h1><%= yazar.isim %></h1>
+            <span class="blog-rozet"><%= seviye.ad %>, <%= seviye.puan %> puan</span>
+            <% if (profil?.hakkinda) { %><p><%= profil.hakkinda %></p><% } %>
+          </div>
+        </div>
+        <div class="profil-ozet">
+          <dl class="profil-istatistik">
+            <div><dt>Gönderiler</dt><dd><%= istatistik.gonderi %></dd></div>
+            <div><dt>Takip edilen</dt><dd><%= istatistik.takipEdilen %></dd></div>
+            <div><dt>Takipçiler</dt><dd><%= istatistik.takipci %></dd></div>
+          </dl>
+          <% if (kullanici && !kendiProfili) { %>
+            <form action="/profil/takip" method="post">
+              <input type="hidden" name="_csrf" value="<%= csrf %>">
+              <input type="hidden" name="takip_edilen_kullaniciId" value="<%= yazar.id %>">
+              <input type="hidden" name="takip_eden_kullaniciId" value="<%= kullanici.id %>">
+              <input type="hidden" name="takip" value="<%= !takipte %>">
+              <button class="profil-eylem"><%= takipte ? 'Takibi bırak' : 'Takip et' %></button>
+            </form>
+          <% } else if (kendiProfili) { %>
+            <a class="eylem profil-eylem" href="/blog#paylas">Gezi notu paylaş</a>
+          <% } %>
+        </div>
+      </section>
+      <% if (kendiProfili) { %>
+        <details id="profil-duzenle" class="profil-duzenle">
+          <summary>Profili düzenle</summary>
+          <form class="blog-form" action="/profil" method="post" enctype="multipart/form-data">
+            <input type="hidden" name="_csrf" value="<%= csrf %>">
+            <label>Görünen ad<input name="isim" value="<%= yazar.isim %>" maxlength="100" required></label>
+            <label>Hakkında<textarea name="hakkinda" rows="3" maxlength="300"><%= profil?.hakkinda ?? '' %></textarea></label>
+            <label>Profil fotoğrafı<input type="file" name="resim" accept="image/png,image/jpeg,image/webp"></label>
+            <small>PNG, JPEG veya WebP, en fazla <%= profilFotografSiniri %> MB</small>
+            <button>Değişiklikleri kaydet</button>
+          </form>
+        </details>
+      <% } %>
+      <section class="profil-gonderiler" aria-label="Profil gönderileri">
+        <nav class="akis-sekmeler" aria-label="Profil sekmeleri">
+          <% for (const [anahtar, etiket] of [['', 'Gönderiler'], ['takip', 'Takip edilenler'], ['rotalar', 'Rotalar'], ['favoriler', 'Favoriler']]) { %>
+            <a href="/profil/<%= yazar.id %><%= anahtar ? '?sekme=' + anahtar : '' %>" <%= sekme === anahtar ? 'aria-current=page' : '' %>><%= etiket %></a>
+          <% } %>
+        </nav>
+        <% if (sekme === 'takip') { %>
+          <div class="blog-yazi">
+            <h2>Takip edilen kullanıcılar</h2>
+            <% if (!takipEdilenler.length) { %><p>Henüz takip edilen kullanıcı yok.</p><% } %>
+            <% for (const kisi of takipEdilenler) { %><p><a href="/profil/<%= kisi.id %>"><%= kisi.isim %></a></p><% } %>
+          </div>
+        <% } %>
+        <div id="akis"><%- include('parcalar/blog-akisi') %></div>
+      </section>
+    </div>
+  </main>
+  <%- include('parcalar/alt-bilgi') %>
+</body>
+</html>

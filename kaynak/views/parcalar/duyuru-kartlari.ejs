@@ -1,0 +1,17 @@
+<% if (!duyurular.length) { %>
+  <p>Henüz yayımlanmış duyuru yok.</p>
+<% } else { %>
+  <ul class="duyuru-izgara">
+    <% for (const duyuru of duyurular) { %>
+      <li>
+        <%- include('duyuru-tarihi', { tarih: duyuru.tarih }) %>
+        <div>
+        <div role="heading" aria-level="<%= baslikSeviyesi %>" class="duyuru-kart-basligi">
+          <a href="/duyuru/<%= encodeURIComponent(duyuru.slug) %>"><%= duyuru.baslik %></a>
+        </div>
+        <p class="duyuru-ozet"><%= duyuru.icerik.trim().split(/\s+/u).slice(0, 28).join(' ') %><%= duyuru.icerik.trim().split(/\s+/u).length > 28 ? '…' : '' %></p>
+        </div>
+      </li>
+    <% } %>
+  </ul>
+<% } %>

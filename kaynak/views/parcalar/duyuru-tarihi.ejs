@@ -1,0 +1,4 @@
+<% const gunu = new Date(tarih);
+// Takvim tarihinin istenen parçasını biçimler.
+const parca = secenek => new Intl.DateTimeFormat('tr-TR', { ...secenek, timeZone: 'UTC' }).format(gunu); %>
+<time class="duyuru-tarihi" datetime="<%= tarih %>"><span><%= parca({ month: 'long' }) %></span> <strong><%= parca({ day: 'numeric' }) %></strong> <span><%= parca({ year: 'numeric' }) %></span></time>

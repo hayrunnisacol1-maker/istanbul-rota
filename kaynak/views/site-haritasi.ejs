@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Site haritası · Rota Provası</title>
+  <link rel="stylesheet" href="/dosyalar/bicimler/tema.css">
+  <link rel="stylesheet" href="/dosyalar/bicimler/sayfa.css">
+  <link rel="stylesheet" href="/dosyalar/bicimler/istanbul.css">
+</head>
+<body>
+  <%- include('parcalar/ust-bilgi') %>
+  <main class="icerik-kutusu">
+    <h1>Site haritası</h1>
+    <p><a href="/sitemap.xml">XML site haritası</a></p>
+    <ul>
+      <% for (const sayfa of sayfalar) { %><li><a href="<%= sayfa.url %>"><%= sayfa.ad %></a></li><% } %>
+    </ul>
+    <% if (yonetim.length) { %>
+      <h2>Yönetim</h2>
+      <ul>
+        <% for (const sayfa of yonetim) { %><li><a href="<%= sayfa.url %>"><%= sayfa.ad %></a></li><% } %>
+      </ul>
+    <% } %>
+  </main>
+  <%- include('parcalar/alt-bilgi') %>
+</body>
+</html>

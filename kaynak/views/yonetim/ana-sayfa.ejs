@@ -1,0 +1,12 @@
+<%- include('baslik', { baslik: 'Yönetim paneli' }) %>
+<main class="yonetim-icerik">
+  <div class="panel-baslik"><h1>Merhaba, <%= kullanici.isim %>.</h1></div>
+  <%- include('sayilar') %>
+  <div class="yonetim-kartlar mt-4">
+    <a class="card yonetim-kisayol" href="/admin/duraklar">Durakları yönet</a>
+    <a class="card yonetim-kisayol" href="/admin/yorumlar">Yorumları incele</a>
+    <a class="card yonetim-kisayol" href="/admin/istatistikler">İstatistikleri görüntüle</a>
+  </div>
+</main>
+</body>
+</html>

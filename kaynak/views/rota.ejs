@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= baslik %> · İstanbul</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/dosyalar/bicimler/tema.css">
+  <link rel="stylesheet" href="/dosyalar/bicimler/sayfa.css">
+  <link rel="stylesheet" href="/dosyalar/bicimler/istanbul.css">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="/dosyalar/betikler/planlayici.js"></script>
+</head>
+<body class="rota-sayfasi panel-duzeni<%= haritaModu ? ' harita-sayfasi' : '' %>">
+  <%- include('parcalar/ust-bilgi') %>
+  <main>
+    <%- include('parcalar/rota-gecisi', { karakter }) %>
+    <section id="planlayici" data-karakter="<%= karakter %>">
+      <div class="plan-baslik">
+        <h1><%= haritaModu ? 'Rota haritası' : 'İstanbul rotanı planla' %></h1>
+        <div class="secili-karakter">
+          <%- include('parcalar/karakter', { karakter }) %>
+          <p>Yol arkadaşın <%= karakter === 'kadin' ? 'Ada' : 'Kaan' %><br><a href="/">Karakteri değiştir</a></p>
+        </div>
+      </div>
+      <div class="plan-duzeni">
+        <section class="durak-paneli" aria-label="Ziyaret ve rota seçenekleri">
+          <div class="gezi-ayarlari">
+            <fieldset class="bolge-secimi" id="kapsam">
+              <legend class="visually-hidden">Bölge</legend>
+              <label><input type="radio" name="kapsam" value="pilot" checked><span>Tarihi Yarımada</span></label>
+              <label><input type="radio" name="kapsam" value="istanbul"><span>Tüm İstanbul</span></label>
+            </fieldset>
+            <div class="tarih-saat">
+              <label>Tarih <input type="date" id="tarih"></label>
+              <label>Başlangıç <input type="time" id="saat"></label>
+            </div>
+            <div class="rota-baslangic">
+              <button type="button" id="konumu-kullan">Konumumu kullan</button>
+              <button type="button" id="konumu-kaldir" hidden>Konumu kaldır</button>
+              <label class="tarife-secimi"><input type="checkbox" id="tarife-kullan" checked> Tarifeleri hesaba kat</label>
+              <p id="konum-durumu" role="status"></p>
+            </div>
+          </div>
+          <div class="panel-sekmeleri" role="tablist" aria-label="Durak seçimi ve rota">
+            <button type="button" role="tab" id="sekme-duraklar" aria-controls="panel-duraklar" aria-selected="true">Durak seç</button>
+            <button type="button" role="tab" id="sekme-rotam" aria-controls="panel-rotam" aria-selected="false" tabindex="-1">Rotam <span id="rotam-sayisi">0</span></button>
+          </div>
+          <div class="panel-govdesi" id="panel-duraklar" role="tabpanel" aria-labelledby="sekme-duraklar">
+            <div class="durak-suzgeci">
+              <input id="durak-ara" type="search" placeholder="Durak veya bölge ara" aria-label="Durak ara">
+              <div id="tur-suzgeci" role="group" aria-label="Durak türü"></div>
+            </div>
+            <div id="durak-listesi"></div>
+            <div class="kaydirma-ipucu">
+              <span id="durak-araligi"></span>
+              <div>
+                <button type="button" class="ikincil" id="durak-yukari" aria-label="Önceki duraklar">↑</button>
+                <button type="button" class="ikincil" id="durak-asagi" aria-label="Sonraki duraklar">↓</button>
+              </div>
+            </div>
+          </div>
+          <div class="panel-govdesi" id="panel-rotam" role="tabpanel" aria-labelledby="sekme-rotam" hidden>
+            <div class="bos-rota" id="bos-rota">
+              <%- include('parcalar/karakter', { karakter }) %>
+              <p><strong>Rotan henüz boş.</strong><br>Gezmek istediğin durakları seç, <%= karakter === 'kadin' ? 'Ada' : 'Kaan' %> sırayla götürsün.</p>
+            </div>
+            <ol id="rotam-listesi"></ol>
+          </div>
+          <div class="rota-dugmeleri">
+            <p id="rota-ozeti" aria-live="polite"></p>
+            <p id="uygulama-durumu" role="status"></p>
+            <button type="button" id="rota-goster">Rotayı hazırla</button>
+            <button type="button" id="rota-oynat" class="ikincil" disabled>Karakteri oynat</button>
+          </div>
+        </section>
+        <section class="harita-paneli" aria-label="Harita ve ziyaret planı">
+          <h2 class="visually-hidden">İstanbul haritası</h2>
+          <div id="istanbul-haritasi" aria-label="İstanbul ziyaret noktaları haritası"></div>
+          <p id="harita-durumu" role="status"></p>
+          <ol id="rota-sonucu" aria-label="Rota planı"></ol>
+        </section>
+      </div>
+    </section>
+  </main>
+  <%- include('parcalar/alt-bilgi') %>
+</body>
+</html>

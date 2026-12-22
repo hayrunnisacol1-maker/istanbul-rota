@@ -1,0 +1,9 @@
+<% const etkin = typeof etkinSayfa === 'string' ? etkinSayfa : ''; %>
+<header class="site-ust">
+  <a class="marka" href="/">İstanbul Rota</a>
+  <%- include('yan-menu', { etkin }) %>
+  <details class="mobil-menu">
+    <summary>Menü</summary>
+    <%- include('yan-menu', { etkin }) %>
+  </details>
+</header>

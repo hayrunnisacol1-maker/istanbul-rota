@@ -1,0 +1,17 @@
+.profil-yerlesim { display: grid; gap: 2rem; }
+.profil-kimlik { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; }
+.profil-kisi { display: flex; align-items: center; gap: clamp(1rem, 3vw, 1.75rem); min-width: 0; }
+.profil-kimlik .profil-harf { background: var(--vurgu-acik); color: var(--vurgu-koyu); }
+.profil-buyuk { width: clamp(4.5rem, 10vw, 7rem); height: clamp(4.5rem, 10vw, 7rem); flex-shrink: 0; font-size: 2.25rem; }
+.profil-ad { min-width: 0; }
+.profil-ad p { max-width: 34rem; margin: .4rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.profil-ozet { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2.25rem; }
+.profil-ozet form { margin: 0; }
+.profil-istatistik { display: flex; gap: 1.75rem; margin: 0; }
+.profil-istatistik div { display: flex; flex-direction: column-reverse; }
+.profil-istatistik dt { color: var(--soluk); font-size: .9375rem; font-weight: 400; }
+.profil-istatistik dd { margin: 0; font-size: 1.375rem; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.profil-duzenle { justify-self: start; width: min(100%, 34rem); }
+.profil-duzenle summary { font-weight: 500; }
+.profil-duzenle .blog-form { margin-top: 1rem; padding: 1.25rem; border-radius: var(--kose); background: var(--yuzey); }
+.profil-gonderiler { min-width: 0; max-width: 52rem; }

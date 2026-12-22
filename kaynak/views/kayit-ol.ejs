@@ -1,0 +1,23 @@
+<%- include('yonetim/baslik', { baslik: 'Kayıt ol' }) %>
+<main class="kayit-duzeni">
+  <div class="giris-kutusu">
+    <h1>Kayıt ol</h1>
+    <% if (hata) { %><p class="alert alert-danger" role="alert"><%= hata %></p><% } %>
+    <form action="/kayit-ol" method="post">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <label class="form-label d-block mb-3">Adınız
+        <input class="form-control" name="isim" autocomplete="name" maxlength="255" value="<%= isim %>" required>
+      </label>
+      <label class="form-label d-block mb-3">E-posta
+        <input class="form-control" type="email" name="email" autocomplete="username" maxlength="255" value="<%= eposta %>" required>
+      </label>
+      <label class="form-label d-block mb-3">Şifre (en az 8 karakter)
+        <input class="form-control" type="password" name="sifre" autocomplete="new-password" minlength="8" maxlength="72" required>
+      </label>
+      <button class="btn btn-primary w-100" type="submit">Hesap oluştur</button>
+    </form>
+    <p class="mt-3 mb-0"><a href="/login">Girişe dön</a></p>
+  </div>
+</main>
+</body>
+</html>

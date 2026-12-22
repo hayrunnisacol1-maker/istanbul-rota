@@ -1,0 +1,21 @@
+<%- include('baslik', { baslik: 'Yönetici girişi', sayfaSinifi: 'giris-sayfasi' }) %>
+<main class="giris-duzeni">
+  <div class="giris-tanitim"><h1>İstanbul rota yönetimi</h1></div>
+  <section class="giris-kutusu">
+    <h2 class="h3">Yönetici girişi</h2>
+    <% if (hata) { %><p class="alert alert-danger" role="alert"><%= hata %></p><% } %>
+    <form action="/admin/login" method="post">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <label class="form-label d-block">E-posta
+        <input class="form-control" type="email" name="email" autocomplete="username" maxlength="255" required>
+      </label>
+      <label class="form-label d-block mb-3">Şifre
+        <input class="form-control" type="password" name="sifre" autocomplete="current-password" required>
+      </label>
+      <button class="btn btn-primary w-100">Giriş yap</button>
+    </form>
+    <p class="mt-3 mb-0"><a href="/login">Kullanıcı girişine dön</a></p>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<%- include('baslik', { baslik: 'Yorumlar' }) %>
+<main class="yonetim-icerik yonetim-yorumlar">
+  <h1>Yorumlar</h1>
+  <% if (!yorumlar.length) { %><p>Henüz yorum bulunmuyor.</p><% } %>
+  <% for (const kayit of yorumlar) { %>
+    <section class="card p-3 mb-3">
+      <h2 class="h5"><%= kayit.yazar?.isim %> · <%= kayit.Durak?.isim %></h2>
+      <p class="text-secondary"><%= kayit.tarih.toLocaleDateString('tr-TR', { timeZone: 'Europe/Istanbul' }) %> · <%= kayit.onayli_mi ? 'Yayında' : 'Onay bekliyor' %></p>
+      <form action="/admin/yorumlar/<%= kayit.id %>" method="post" class="yonetim-formu">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <label class="form-label d-block">Yorum
+          <textarea class="form-control" name="yorum" required maxlength="1000"><%= kayit.yorum %></textarea>
+        </label>
+        <button class="btn btn-primary">Değişikliği kaydet</button>
+        <button class="btn btn-outline-primary" name="onayli_mi" value="<%= !kayit.onayli_mi %>"><%= kayit.onayli_mi ? 'Yayından kaldır' : 'Onayla ve yayımla' %></button>
+      </form>
+      <form action="/admin/yorumlar/<%= kayit.id %>/sil" method="post" class="mt-2">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <button class="btn btn-outline-danger">Yorumu sil</button>
+      </form>
+    </section>
+  <% } %>
+</main>
+</body>
+</html>

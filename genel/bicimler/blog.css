@@ -1,0 +1,111 @@
+.blog-kapak { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; }
+.blog-yerlesim { display: grid; grid-template-columns: minmax(0, 1fr) minmax(17rem, 21rem); gap: 2.5rem clamp(2rem, 5vw, 4.5rem); margin-top: 2rem; }
+.blog-tek-kolon { grid-template-columns: minmax(0, 1fr); }
+.blog-yan { display: grid; gap: 2.25rem; align-content: start; }
+
+.akis-sekmeler { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-bottom: .5rem; border-bottom: 1px solid var(--cizgi); }
+.akis-sekmeler a { padding-block: .6rem; margin-bottom: -1px; border-bottom: 4px solid transparent; text-decoration: none; }
+.akis-sekmeler a[aria-current='page'] { border-color: var(--vurgu); font-weight: 500; }
+
+.blog-yazi { padding-block: 1.75rem; border-bottom: 1px solid var(--cizgi); }
+.blog-yazi h3 { margin: .9rem 0 .35rem; font-size: 1.3125rem; letter-spacing: -.01em; }
+.blog-yazi-metni { max-width: 42rem; margin: 0; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+.blog-yazar { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; }
+.blog-yazar strong { font-weight: 600; }
+.blog-yazar time { margin-inline-start: auto; }
+.blog-yazar time, .blog-rozet { color: var(--soluk); font-size: .9375rem; }
+.blog-yazar-link { display: flex; align-items: center; gap: .6rem; text-decoration: none; }
+.blog-yazar-link:hover { text-decoration: underline; }
+.profil-fotograf { width: 2.25rem; height: 2.25rem; border-radius: 50%; object-fit: cover; }
+.profil-harf { display: grid; place-items: center; background: var(--ana-acik); color: var(--ana); font-weight: 600; }
+.akis-fotograf { display: block; width: 100%; max-height: 30rem; margin-top: 1rem; object-fit: contain; border-radius: var(--kose); background: var(--yuzey); }
+.akis-etiket { display: inline-block; margin: .8rem 1.25rem 0 0; font-size: .9375rem; font-weight: 500; }
+
+.blog-eylemler { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: 1rem; font-size: .9375rem; }
+.blog-eylemler form { margin: 0; }
+.blog-eylemler button { min-height: 2.25rem; padding: .3rem .75rem; border-color: var(--alan-kenari); background: transparent; color: var(--ana); font-size: .9375rem; }
+.blog-eylemler button:hover { background: var(--yuzey); }
+.blog-eylemler button[aria-pressed='true'] { border-color: var(--vurgu); background: var(--vurgu-acik); color: var(--vurgu-koyu); }
+.blog-eylemler form:last-child:not(:nth-child(2)) { margin-inline-start: auto; }
+
+.blog-form, .blog-form label { display: grid; gap: .3rem; }
+.blog-form { gap: .9rem; }
+.blog-form label { font-size: .9375rem; }
+.blog-form :is(input, textarea, select) { width: 100%; min-width: 0; font-weight: 400; }
+.blog-form > button { justify-self: start; }
+
+.akis-rota, .emoji-secimi { min-width: 0; margin: 0; padding: 0; border: 0; }
+:is(.akis-rota, .emoji-secimi) legend { float: none; padding: 0; margin-bottom: .3rem; font-size: .9375rem; font-weight: 500; }
+.akis-rota ol { margin: 0; padding-inline-start: 1.4rem; }
+.akis-rota ol:empty { display: none; }
+.akis-rota li { margin-bottom: .4rem; }
+.akis-rota li button { min-height: 1.9rem; padding: .1rem .55rem; font-size: .875rem; }
+.blog-seviyeler { margin: 0; }
+.blog-seviyeler div { display: flex; justify-content: space-between; gap: 1rem; padding-block: .4rem; border-top: 1px solid var(--cizgi); }
+.blog-seviyeler dt { font-weight: 400; }
+.blog-seviyeler dd { margin: 0; font-variant-numeric: tabular-nums; }
+.akis-kesif { display: grid; }
+.akis-kesif a { font-weight: 500; }
+.akis-kesif small { margin-bottom: .75rem; }
+
+#gonderi-yorumlari { max-width: 46rem; margin-top: 2rem; }
+.blog-yanit { padding-block: 1rem; border-top: 1px solid var(--cizgi); }
+.blog-yanit form { margin-top: .6rem; }
+.blog-yorum-formu { margin-top: .5rem; padding-top: 1.25rem; border-top: 1px solid var(--cizgi); }
+@media (max-width: 860px) { .blog-yerlesim { grid-template-columns: minmax(0, 1fr); } }
+#akis > a { display: inline-block; margin-top: 1.25rem; font-weight: 500; }
+
+/* Yeni gönderi penceresi. Telefonda ekranın altından yükselir. */
+#gonderi-ac span { margin-inline-end: .45rem; font-size: 1.375rem; line-height: .8; }
+html:has(dialog[open]) { overflow: hidden; }
+.gonderi-penceresi {
+  width: min(38rem, calc(100vw - 2rem));
+  max-height: min(48rem, calc(100dvh - 3rem));
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: .9rem;
+  background: var(--zemin);
+  color: var(--ana);
+  box-shadow: 0 1.5rem 4rem color-mix(in srgb, var(--ana) 28%, transparent);
+  opacity: 0;
+  transform: translateY(1.5rem) scale(.98);
+  transition: opacity .2s ease-out, transform .32s cubic-bezier(.2, .9, .3, 1), overlay .32s allow-discrete, display .32s allow-discrete;
+}
+.gonderi-penceresi[open] { opacity: 1; transform: none; }
+.gonderi-penceresi::backdrop { background: color-mix(in srgb, var(--ana) 45%, transparent); opacity: 0; transition: opacity .25s, overlay .25s allow-discrete, display .25s allow-discrete; }
+.gonderi-penceresi[open]::backdrop { opacity: 1; }
+@starting-style {
+  .gonderi-penceresi[open] { opacity: 0; transform: translateY(1.5rem) scale(.98); }
+  .gonderi-penceresi[open]::backdrop { opacity: 0; }
+}
+.gonderi-penceresi .blog-form { display: flex; flex-direction: column; gap: 0; max-height: inherit; margin: 0; }
+.gonderi-penceresi header { display: flex; align-items: center; justify-content: space-between; padding: .8rem .8rem .8rem 1.5rem; background: var(--bant); }
+.gonderi-penceresi header h2 { margin: 0; }
+.gonderi-penceresi header button { width: 2.75rem; padding: 0; border-color: transparent; background: transparent; color: var(--ana); font-size: 1.5rem; }
+.gonderi-penceresi header button:hover { background: var(--ana-acik); color: var(--ana); }
+.gonderi-alanlari { display: grid; gap: 1.1rem; min-height: 0; padding: 1.35rem 1.5rem; overflow: auto; overscroll-behavior: contain; }
+.gonderi-alanlari > p { margin: 0; }
+.gonderi-penceresi footer { display: flex; justify-content: flex-end; gap: .6rem; padding: .9rem 1.5rem; border-top: 1px solid var(--cizgi); }
+.gonderi-penceresi footer button[type='submit'] { min-width: 8rem; border-color: var(--vurgu); background: var(--vurgu); color: var(--vurgu-ustu); font-weight: 600; }
+.gonderi-penceresi footer button[type='submit']:hover { border-color: var(--ana); }
+.blog-form .fotograf-alani { position: relative; place-items: center; min-height: 6rem; padding: 1rem; border: 2px dashed var(--ana-acik); border-radius: .6rem; background: var(--yuzey); text-align: center; cursor: pointer; }
+.fotograf-alani:hover, .fotograf-alani:focus-within { border-color: var(--ana); }
+.blog-form .fotograf-alani input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.fotograf-alani img { max-width: 100%; max-height: 12rem; border-radius: var(--kose); }
+.rota-ekleme { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; }
+.akis-rota ol { margin-top: .7rem; }
+.emoji-secimi { display: flex; flex-wrap: wrap; gap: .4rem; }
+.emoji-secimi label { position: relative; cursor: pointer; }
+.blog-form .emoji-secimi input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.emoji-secimi span { display: grid; place-items: center; min-width: 2.75rem; height: 2.75rem; padding-inline: .6rem; border: 2px solid transparent; border-radius: .6rem; background: var(--yuzey); font-size: 1.125rem; }
+.emoji-secimi input:checked + span { border-color: var(--vurgu); background: var(--zemin); }
+.emoji-secimi input:focus-visible + span { outline: 2px solid var(--ana); outline-offset: 2px; }
+@media (max-width: 600px) {
+  .gonderi-penceresi { width: 100%; max-width: 100%; max-height: 92dvh; margin: auto 0 0; border-radius: 1rem 1rem 0 0; transform: translateY(100%); }
+  @starting-style { .gonderi-penceresi[open] { opacity: 1; transform: translateY(100%); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gonderi-penceresi, .gonderi-penceresi[open] { transform: none; transition-property: opacity, overlay, display; }
+  @starting-style { .gonderi-penceresi[open] { opacity: 0; transform: none; } }
+}

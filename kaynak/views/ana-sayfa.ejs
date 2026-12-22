@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= baslik %> · Karakter seçimi</title>
+  <link rel="stylesheet" href="/dosyalar/bicimler/tema.css">
+  <link rel="stylesheet" href="/dosyalar/bicimler/sayfa.css">
+  <link rel="stylesheet" href="/dosyalar/bicimler/istanbul.css">
+</head>
+<body class="secim-sayfasi">
+  <%- include('parcalar/ust-bilgi') %>
+  <main class="karakter-ekrani">
+    <div class="karsilama">
+      <h1>Merhaba, <%= kullanici.isim %>.</h1>
+      <p>Yol arkadaşını seç, İstanbul rotanı birlikte planlayın.</p>
+    </div>
+    <div class="karakterler">
+      <a class="karakter-karti" href="/rota?karakter=kadin">
+        <%- include('parcalar/karakter', { karakter: 'kadin' }) %>
+        <span class="karakter-duragi" aria-hidden="true"></span>
+        <strong>Ada</strong>
+        <small>Rota rehberi</small>
+        <span class="eylem">Ada ile başla</span>
+      </a>
+      <a class="karakter-karti" href="/rota?karakter=erkek">
+        <%- include('parcalar/karakter', { karakter: 'erkek' }) %>
+        <span class="karakter-duragi" aria-hidden="true"></span>
+        <strong>Kaan</strong>
+        <small>Rota kâşifi</small>
+        <span class="eylem">Kaan ile başla</span>
+      </a>
+    </div>
+    <div class="ana-sutunlar">
+      <%- include('parcalar/duyuru-bolumu') %>
+      <section><h2>Son yorumlar</h2><%- include('parcalar/yorum-listesi', { yorumlar }) %></section>
+    </div>
+    <%- include('ziyaret-ozeti') %>
+  </main>
+  <%- include('parcalar/alt-bilgi') %>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<%# Geniş ekranda üst çizgide, dar ekranda açılır menüde aynı bağlantılar gösterilir. %>
+<% const sayfalar = [
+  ['/rota', 'Rota oluştur'], ['/harita', 'Harita'], ['/duraklar', 'Duraklar'], ['/ulasim', 'Ulaşım araçları'],
+  ['/blog', 'Gezi blogu'], ['/duyurular', 'Duyurular'], ['/istatistikler', 'İstatistikler']
+]; %>
+<nav class="ana-menu" aria-label="Ana menü">
+  <a class="yalniz-mobil" href="/" <%= etkin === '/' ? 'aria-current=page' : '' %>>Ana sayfa</a>
+  <% for (const [adres, ad] of sayfalar) { %>
+    <a href="<%= adres %>" <%= etkin === adres ? 'aria-current=page' : '' %>><%= ad %></a>
+  <% } %>
+  <div class="menu-hesap">
+    <a class="yalniz-mobil" href="/sitemap">Site haritası</a>
+    <% if (typeof kullanici !== 'undefined' && kullanici?.Rol?.adi === 'admin') { %>
+      <a href="/admin">Yönetim</a>
+    <% } %>
+    <% if (typeof kullanici !== 'undefined' && kullanici && typeof csrf !== 'undefined' && csrf) { %>
+      <a href="/profil" <%= etkin === '/profil' ? 'aria-current=page' : '' %>>Profilim</a>
+      <form action="/logout" method="post"><input type="hidden" name="_csrf" value="<%= csrf %>"><button>Çıkış</button></form>
+    <% } else { %>
+      <a href="/login">Giriş</a>
+    <% } %>
+  </div>
+</nav>

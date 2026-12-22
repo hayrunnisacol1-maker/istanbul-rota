@@ -1,0 +1,9 @@
+<% if (!yorumlar.length) { %><p>Henüz yorum yok.</p><% } %>
+<% for (const yorum of yorumlar) { %>
+  <article class="yorum-karti">
+    <strong><%= yorum.yazar?.isim ?? 'Ziyaretçi' %></strong>
+    <time datetime="<%= yorum.tarih.toISOString() %>"><%= new Intl.DateTimeFormat('tr-TR', { dateStyle: 'medium', timeZone: 'Europe/Istanbul' }).format(yorum.tarih) %></time>
+    <p><%= yorum.yorum %></p>
+    <a href="/durak/<%= yorum.Durak.slug %>#yorumlar"><%= yorum.Durak.isim %> yorumlarını aç</a>
+  </article>
+<% } %>

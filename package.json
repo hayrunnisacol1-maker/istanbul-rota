@@ -1,0 +1,40 @@
+{
+  "name": "rota-provasi",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node kaynak/sunucu.js",
+    "migrate:faz2": "node kaynak/gecisler/faz2.js",
+    "migrate:faz3": "node kaynak/gecisler/faz3.js",
+    "migrate:faz4": "node kaynak/gecisler/faz4.js",
+    "migrate:faz5": "node kaynak/gecisler/faz5.js",
+    "migrate:konumlar": "node kaynak/gecisler/konum-genisletme.js",
+    "migrate:gorsel-kaynaklari": "node kaynak/gecisler/gorsel-kaynaklari.js",
+    "gorseller:aktar": "node kaynak/gecisler/gorsel-aktar.js",
+    "migrate:google-places": "node kaynak/gecisler/google-mekanlar.js",
+    "test": "node --test",
+    "deploy": "node kaynak/komutlar/dagit.js",
+    "migrate:veri-ve-rapor": "node kaynak/gecisler/veri-ve-rapor.js",
+    "migrate:yorum-ve-goruntuleme": "node kaynak/gecisler/yorum-ve-goruntuleme.js",
+    "migrate:blog": "node kaynak/gecisler/blog.js",
+    "migrate:sosyal": "node kaynak/gecisler/sosyal.js",
+    "migrate:akis": "node kaynak/gecisler/akis.js",
+    "migrate:yonetim-paneli": "node kaynak/gecisler/yonetim-paneli.js"
+  },
+  "dependencies": {
+    "axios": "^1.22.0",
+    "bcrypt": "^6.0.0",
+    "cheerio": "^1.2.0",
+    "dotenv": "^16.6.1",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-session": "^1.19.0",
+    "multer": "^2.5.0",
+    "mysql2": "^3.26.1",
+    "read-excel-file": "^9.3.28",
+    "sequelize": "^6.37.8",
+    "sitemap": "^8.0.3",
+    "winston": "^3.19.0"
+  }
+}

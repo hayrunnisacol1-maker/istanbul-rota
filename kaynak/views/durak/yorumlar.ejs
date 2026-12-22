@@ -1,0 +1,30 @@
+<section id="yorumlar" class="my-4 yorum-zaman-akisi" aria-labelledby="yorum-basligi">
+  <h2 id="yorum-basligi" class="h4">Yorumlar</h2>
+  <% if (yorumOnayBekliyor) { %><p role="status">Yorumunuz yönetici onayı bekliyor.</p><% } %>
+  <% if (kullanici) { %>
+    <form action="/api/yorumlar" method="post" class="mb-4">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <input type="hidden" name="kullaniciId" value="<%= kullanici.id %>">
+      <input type="hidden" name="durakId" value="<%= durak.id %>">
+      <label for="yorum-metni" class="form-label">Yorumunuz</label>
+      <textarea id="yorum-metni" name="yorum" class="form-control mb-2" rows="3" maxlength="1000" required></textarea>
+      <button class="btn btn-primary" type="submit">Yorum gönder</button>
+    </form>
+  <% } else { %>
+    <p><a href="/login?donus=<%= encodeURIComponent('/durak/' + durak.slug) %>">Yorum yazmak için giriş yap</a></p>
+  <% } %>
+  <% if (!yorumlar.length) { %><p>Bu durağa henüz yorum yazılmadı.</p><% } %>
+  <% for (const yorum of yorumlar) { %>
+    <article class="yorum-karti">
+      <strong><%= yorum.yazar %></strong>
+      <time class="text-muted ms-2" datetime="<%= yorum.tarih.toISOString() %>"><%= new Intl.DateTimeFormat('tr-TR', { dateStyle: 'medium', timeZone: 'Europe/Istanbul' }).format(yorum.tarih) %></time>
+      <p class="my-2 text-break" style="white-space: pre-wrap"><%= yorum.yorum %></p>
+      <% if (yorum.silinebilir) { %>
+        <form action="/api/yorumlar/<%= yorum.id %>/sil" method="post">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <button type="submit" class="btn btn-sm btn-outline-danger">Yorumu sil</button>
+        </form>
+      <% } %>
+    </article>
+  <% } %>
+</section>

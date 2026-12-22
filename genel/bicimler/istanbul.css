@@ -1,0 +1,241 @@
+/* Sayfa iskeleti */
+.panel-icerik { max-width: 80rem; margin-inline: auto; padding: 0 var(--sayfa-boslugu); }
+.panel-icerik > p:first-child, .panel-icerik > .duyuru-geri:first-child { margin-top: 2rem; }
+.panel-baslik { margin-bottom: 2rem; }
+.panel-baslik p { max-width: 44rem; margin: .5rem 0 0; }
+.panel-kart h2 { margin-bottom: .75rem; }
+
+/* Ana sayfa. Ada ve Kaan aynı hattın iki durağında bekler. */
+.karakter-ekrani { max-width: 80rem; margin-inline: auto; padding: 0 var(--sayfa-boslugu); }
+.karsilama { padding-bottom: 8rem; }
+.karsilama p { margin: .4rem 0 0; font-size: 1.125rem; }
+.karakterler { position: relative; display: grid; grid-template-columns: 1fr 1fr; margin-top: -6.5rem; border-radius: var(--kose); overflow: hidden; }
+.karakter-karti { --boy: clamp(9rem, 24vw, 17rem); position: relative; display: grid; justify-items: center; padding-block: 1.5rem 1.75rem; color: var(--ana); text-align: center; text-decoration: none; }
+.karakter-karti .karakter { width: var(--boy); margin-bottom: -.4rem; }
+.karakter-karti::before { content: ''; position: absolute; inset-inline: 0; top: calc(var(--boy) + 1.4rem); height: 5px; background: var(--ana); }
+.karakter-karti:first-child { background: var(--vurgu-acik); }
+.karakter-karti:last-child { background: var(--ana-acik); }
+.karakter-karti:first-child::before { inset-inline-start: 50%; }
+.karakter-karti:last-child::before { inset-inline-end: 50%; }
+.karakter-duragi { z-index: 1; width: 1.5rem; height: 1.5rem; margin-top: -.1rem; border: 5px solid var(--ana); border-radius: 50%; background: var(--zemin); }
+.karakter-karti:hover .karakter-duragi, .karakter-karti:focus-visible .karakter-duragi { background: var(--ana); }
+.karakter-karti strong { margin-top: .6rem; font-size: 1.375rem; font-weight: 600; line-height: 1.2; }
+.karakter-karti small { color: var(--ana); font-size: 1rem; }
+.karakter-karti .eylem { margin-top: 1rem; }
+.karakter-karti:hover { color: var(--ana); }
+.karakter-karti:hover .eylem { border-color: var(--vurgu); background: var(--vurgu); color: var(--vurgu-ustu); }
+.karakter-karti:focus-visible { outline: 3px solid var(--ana); outline-offset: -6px; }
+.ana-sutunlar { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 2.5rem clamp(2rem, 5vw, 4.5rem); margin-top: 3rem; }
+
+.ziyaret-istatistikleri { display: flex; flex-wrap: wrap; gap: .5rem 2.25rem; margin-block: 2.5rem 0; padding-top: 1.25rem; border-top: 1px solid var(--cizgi); color: var(--soluk); }
+.ziyaret-istatistikleri strong { margin-inline-start: .3rem; color: var(--ana); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Duyurular ve yorumlar kart yerine ayrılmış satırlardır. */
+.duyuru-bolumu { min-width: 0; }
+.duyuru-bolum-ust { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; }
+.duyuru-izgara { margin: 0; padding: 0; list-style: none; }
+.duyuru-izgara > li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); column-gap: 1.25rem; align-items: start; padding-block: 1.1rem; border-top: 1px solid var(--cizgi); }
+/* Tarih, takvim yaprağı gibi gösterilir. */
+.duyuru-tarihi { display: grid; width: 4.5rem; overflow: hidden; border-radius: var(--kose); background: var(--yuzey); color: var(--ana); text-align: center; line-height: 1.2; }
+.duyuru-tarihi span:first-child { padding-block: .2rem; background: var(--ana-acik); color: var(--ana); font-size: .8125rem; font-weight: 500; }
+.duyuru-tarihi strong { padding-top: .3rem; font-size: 1.625rem; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.duyuru-tarihi span:last-child { padding-bottom: .35rem; font-size: .8125rem; }
+.duyuru-kart-basligi { font-size: 1.0625rem; font-weight: 600; line-height: 1.35; }
+.duyuru-kart-basligi a { text-decoration: none; }
+.duyuru-kart-basligi a:hover { text-decoration: underline; }
+.duyuru-ozet { max-width: 40rem; margin: .25rem 0 0; color: var(--soluk); }
+/* Duyurular sayfasında en yeni kayıt bal sarısı alanda öne çıkar, diğerleri iki sütunda sıralanır. */
+.one-cikan-duyuru { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem clamp(1.25rem, 3vw, 2.5rem); align-items: start; margin-top: -5.5rem; padding: clamp(1.25rem, 3.5vw, 2.5rem); border-radius: var(--kose); background: var(--vurgu-acik); position: relative; }
+.one-cikan-duyuru :is(h2, h2 a, h2 a:hover) { color: inherit; }
+.one-cikan-duyuru .duyuru-tarihi { color: var(--ana); }
+.duyuru-sayfasi .panel-baslik:has(+ .one-cikan-duyuru) { margin-bottom: 0; padding-bottom: 7.5rem; }
+.one-cikan-duyuru .duyuru-tarihi { width: 6.5rem; background: var(--zemin); }
+.one-cikan-duyuru .duyuru-tarihi strong { font-size: 2.75rem; }
+.one-cikan-duyuru .duyuru-tarihi span { font-size: .9375rem; }
+.one-cikan-duyuru h2 { margin: 0 0 .6rem; font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.125rem); line-height: 1.15; letter-spacing: -.02em; }
+.one-cikan-duyuru h2 a { text-decoration: none; }
+.one-cikan-duyuru h2 a:hover { text-decoration: underline; }
+.one-cikan-duyuru p { max-width: 44rem; margin-bottom: 1.25rem; font-size: 1.0625rem; }
+.one-cikan-duyuru .duyuru-turu { margin-bottom: .35rem; font-weight: 500; }
+.onceki-duyurular { margin-top: 2.75rem; }
+.onceki-duyurular .duyuru-izgara { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.25rem; }
+.onceki-duyurular .duyuru-izgara > li { padding: 1.25rem; border: 0; border-radius: var(--kose); background: var(--yuzey); }
+.onceki-duyurular .duyuru-izgara > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.onceki-duyurular .duyuru-tarihi { background: var(--zemin); }
+.duyuru-geri { display: inline-block; }
+.duyuru-kunyesi { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem clamp(1.25rem, 3vw, 2.25rem); margin-top: 1.25rem; }
+.duyuru-kunyesi h1 { flex: 1 1 18rem; }
+.duyuru-kunyesi .duyuru-tarihi { flex: none; width: 6rem; background: var(--zemin); }
+.duyuru-kunyesi .duyuru-tarihi span:first-child { background: var(--vurgu-acik); }
+.duyuru-kunyesi .duyuru-tarihi strong { font-size: 2.5rem; }
+.duyuru-ayrinti .duyuru-metni { max-width: 44rem; font-size: 1.125rem; }
+.duyuru-metni { white-space: pre-wrap; line-height: 1.7; }
+
+.yorum-karti { padding-block: 1rem; border-top: 1px solid var(--cizgi); }
+.yorum-karti strong { font-weight: 600; }
+.yorum-karti time { margin-inline-start: .5rem; color: var(--soluk); font-size: .9375rem; }
+.yorum-karti p { margin-block: .3rem .4rem; overflow-wrap: anywhere; }
+.yorum-karti a { font-size: .9375rem; }
+
+/* Durak kataloğu ve ulaşım */
+.filtreler { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; align-items: end; gap: .75rem 1rem; margin-bottom: 2.5rem; padding: 1.1rem 1.25rem 1.25rem; border-radius: var(--kose); background: var(--yuzey); }
+.filtreler label { display: grid; gap: .3rem; font-size: .9375rem; }
+.filtreler input { width: 100%; min-width: 0; font-weight: 400; }
+.katalog-izgara { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr)); gap: 2.25rem 1.5rem; }
+.katalog-karti a { display: block; color: inherit; text-decoration: none; }
+.katalog-karti img, .katalog-kapak { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--kose); background: var(--yuzey); }
+.katalog-kapak .durak-cizimi { width: 4.5rem; height: 4.5rem; }
+.katalog-kapak .durak-cizimi::before { width: 4rem; height: 4.25rem; background: var(--ana); }
+.katalog-kapak { background: var(--ana-acik); }
+.katalog-kapak:has(.semt, .park, .sahil) { background: var(--bant); }
+.katalog-kapak:has(.cami, .kule) { background: var(--vurgu-acik); }
+.katalog-karti h2 { margin: .8rem 0 .1rem; font-size: 1.125rem; }
+.katalog-karti a:hover h2 { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--vurgu); text-underline-offset: .25em; }
+.katalog-karti p { margin: .4rem 0 0; color: var(--soluk); font-size: .9375rem; }
+
+.oneri-bolumu { margin-bottom: 3rem; }
+.oneri-bolumu ul { margin: 0 0 1rem; padding: 0; list-style: none; }
+.oneri-bolumu li { padding-block: .85rem; border-top: 1px solid var(--cizgi); }
+.oneri-bolumu li div { color: var(--soluk); font-size: .9375rem; }
+.ulasim-hat-listesi { border-bottom: 1px solid var(--cizgi); }
+.hat-karti { border-top: 1px solid var(--cizgi); }
+.hat-karti > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto 1.25rem; align-items: center; gap: .1rem 1rem; padding-block: 1rem; list-style: none; }
+.hat-karti > summary::-webkit-details-marker { display: none; }
+.hat-karti > summary::after { content: ''; grid-column: 3; grid-row: 1 / span 2; width: .6rem; height: .6rem; margin-inline: auto; border: solid var(--ana); border-width: 0 2px 2px 0; transform: translateY(-.15rem) rotate(45deg); }
+.hat-karti[open] > summary::after { transform: translateY(.15rem) rotate(225deg); }
+.hat-karti > summary strong { font-size: 1.125rem; font-weight: 600; }
+.hat-karti > summary span { grid-column: 1; color: var(--soluk); }
+.hat-karti > summary .hat-ozeti { grid-column: 2; grid-row: 1; font-size: .9375rem; }
+.hat-karti > summary:hover strong { text-decoration: underline; text-decoration-color: var(--vurgu); text-decoration-thickness: 2px; text-underline-offset: .25em; }
+.hat-karti[open] { padding-bottom: 1.5rem; }
+.hat-karti h3 { margin-block: .75rem .9rem; }
+.ulasim-durak-sirasi { margin: 0 0 1.25rem; padding: 0; list-style: none; columns: 16rem; }
+.ulasim-durak-sirasi li { position: relative; padding: .3rem 0 .3rem 2rem; break-inside: avoid; }
+.ulasim-durak-sirasi li::before { content: ''; position: absolute; inset-block: 0; left: .5rem; width: 4px; background: var(--ana); }
+.ulasim-durak-sirasi li::after { content: ''; position: absolute; left: .125rem; top: .65rem; width: .875rem; height: .875rem; border: 3px solid var(--ana); border-radius: 50%; background: var(--zemin); }
+.ulasim-tarife { margin-block: .6rem; }
+.ulasim-tarife > summary { padding-block: .4rem; font-weight: 500; }
+.ulasim-tarife-kaydir { overflow-x: auto; }
+.ulasim-tarife table { width: 100%; margin-block: .5rem 1rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.ulasim-tarife :is(th, td) { padding: .5rem 1rem .5rem 0; border-bottom: 1px solid var(--cizgi); text-align: start; }
+.ulasim-tarife th { font-weight: 500; }
+
+/* İstatistikler */
+.istatistik-sayfasi .panel-baslik { margin-bottom: 0; padding-bottom: 6rem; }
+.istatistik-sayfasi .ziyaret-istatistikleri { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: -4rem 0 1rem; padding: 0; border: 0; }
+.istatistik-sayfasi .ziyaret-istatistikleri span { display: flex; flex-direction: column-reverse; padding: 1.1rem 1.35rem 1.2rem; border-radius: .75rem; background: var(--ana-acik); color: var(--ana); line-height: 1.3; }
+.istatistik-sayfasi .ziyaret-istatistikleri span:first-child { background: var(--vurgu-acik); }
+.istatistik-sayfasi .ziyaret-istatistikleri span:nth-child(3) { background: var(--zemin); box-shadow: inset 0 0 0 1px var(--cizgi); }
+.istatistik-sayfasi .ziyaret-istatistikleri strong { color: inherit; }
+.istatistik-sayfasi .ziyaret-istatistikleri strong { margin: 0; font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem); font-variant-numeric: normal; line-height: 1.1; }
+.analiz-izgara { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 1rem; }
+.grafik { min-width: 0; padding: 1.35rem 1.5rem 1.5rem; border-radius: .75rem; background: var(--yuzey); }
+.grafik h2 { margin-bottom: .35rem; }
+.grafik-notu { margin-bottom: 1.1rem; color: var(--soluk); font-size: .9375rem; }
+
+/* Duraklar şehir silueti gibi yan yana yükselir. */
+.siluet { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .6rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.siluet li { display: grid; grid-template-rows: 16rem auto; min-width: 0; }
+.siluet-alani { position: relative; margin-top: 1.75rem; border-bottom: 2px solid var(--ana); }
+.siluet-alani i { position: absolute; inset: auto 12% 0; height: max(2px, var(--oran)); border-radius: 4px 4px 0 0; background: var(--ana-orta); font-style: normal; }
+.siluet-alani strong { position: absolute; inset: auto -20% calc(100% + .15rem); font-weight: 600; text-align: center; font-variant-numeric: tabular-nums; }
+.siluet li:first-child i { background: var(--vurgu); }
+.siluet li:hover i { filter: brightness(1.18); }
+.siluet span { margin-top: .6rem; font-size: .8125rem; line-height: 1.3; text-align: center; overflow-wrap: break-word; hyphens: auto; }
+
+/* Her ulaşım türü, bağlantı sayısı kadar durağı olan bir hattır. */
+.hat-grafigi { margin: 0; padding: 0; list-style: none; }
+.hat-grafigi li { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding-block: .45rem; }
+.hat-grafigi strong { font-weight: 600; font-variant-numeric: tabular-nums; }
+.hat-grafigi div { position: relative; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, 1fr); margin-top: .25rem; }
+.hat-grafigi i { position: relative; height: .95rem; }
+.hat-grafigi i + i::before { content: ''; position: absolute; right: 50%; top: calc(50% - 2px); width: 100%; height: 4px; background: var(--ana); }
+.hat-grafigi i::after { content: ''; position: absolute; left: calc(50% - .475rem); top: 0; z-index: 1; width: .95rem; height: .95rem; border: 3px solid var(--ana); border-radius: 50%; background: var(--zemin); }
+.hat-grafigi li:hover i::after { background: var(--vurgu); }
+
+.alan-grafigi { position: relative; height: 15rem; margin-top: 1.5rem; }
+.olcek { position: absolute; inset-inline: 0; height: 0; border-top: 1px solid color-mix(in srgb, var(--ana) 16%, transparent); color: var(--soluk); font-size: .8125rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.olcek { padding-top: .25rem; }
+.cizim-alani { position: absolute; inset: 0 .5rem 0 2.75rem; }
+.cizim-alani svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.cizim-alani .alan { fill: var(--ana-acik); fill-opacity: .6; }
+.cizim-alani .cizgi { fill: none; stroke: var(--ana); stroke-width: 2.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.cizim-alani i { position: absolute; inset-block: 0; transform: translateX(-50%); }
+.cizim-alani i:hover::before { content: ''; position: absolute; inset-block: 0; left: 50%; border-inline-start: 1px solid var(--ana); }
+.cizim-alani i:is(:hover, .en-cok)::after { content: ''; position: absolute; left: calc(50% - .5rem); top: calc(var(--y) - .5rem); width: 1rem; height: 1rem; border: 3px solid var(--ana); border-radius: 50%; background: var(--vurgu); }
+.grafik-araligi { display: flex; justify-content: space-between; margin: .6rem 0 0 2.75rem; color: var(--soluk); font-size: .875rem; }
+.grafik-tablosu { margin-top: 1rem; font-size: .9375rem; }
+.grafik-tablosu table { width: 100%; max-width: 24rem; margin-top: .5rem; border-collapse: collapse; }
+.grafik-tablosu :is(th, td) { padding: .35rem 0; border-bottom: 1px solid var(--cizgi); text-align: start; font-weight: 400; font-variant-numeric: tabular-nums; }
+.grafik-tablosu :is(th, td):last-child { text-align: end; }
+
+.yogunluk-grafigi { display: block; width: 100%; }
+.yogunluk-grafigi circle { fill: var(--ana); stroke: var(--yuzey); stroke-width: 2; }
+.yogunluk-grafigi g:first-of-type circle { fill: var(--vurgu); }
+.yogunluk-grafigi g:hover circle { stroke: var(--vurgu); stroke-width: 3; }
+.yogunluk-grafigi text { fill: var(--zemin); font-size: 12px; font-weight: 600; text-anchor: middle; pointer-events: none; }
+.yogunluk-grafigi g:first-of-type text { fill: var(--vurgu-ustu); }
+#grafik-ipucu { position: fixed; top: 0; left: 0; z-index: 1200; max-width: 18rem; padding: .45rem .75rem; border-radius: var(--kose); background: var(--ana); color: var(--zemin); box-shadow: 0 0 0 2px var(--zemin); font-size: .9375rem; pointer-events: none; }
+@media (max-width: 860px) {
+  .analiz-izgara { grid-template-columns: minmax(0, 1fr); }
+  .grafik { padding-inline: 1.1rem; }
+}
+/* Dar ekranda siluet yatay kulelere döner, durak adları kırılmadan okunur. */
+@media (max-width: 600px) {
+  .istatistik-sayfasi .ziyaret-istatistikleri { gap: .5rem; }
+  .istatistik-sayfasi .ziyaret-istatistikleri span { padding: .8rem; font-size: .875rem; }
+  .siluet { grid-auto-flow: row; gap: .9rem; }
+  .siluet li { display: flex; flex-direction: column-reverse; }
+  .siluet span { margin: 0 0 .2rem; font-size: .9375rem; text-align: start; }
+  .siluet-alani { margin: 0; border: 0; }
+  .siluet-alani i { position: relative; display: block; inset: auto; width: calc(var(--oran) * .85); min-width: 2px; height: 1.1rem; border-radius: 0 4px 4px 0; }
+  .siluet-alani strong { inset: 0 auto auto calc(100% + .5rem); line-height: 1.1rem; }
+}
+
+/* Durak ayrıntısı ve galeri */
+.durak-sayfasi { max-width: 60rem; margin-inline: auto; padding: 0 var(--sayfa-boslugu); }
+.durak-giris > p { max-width: 42rem; margin: .75rem 0 1.25rem; font-size: 1.125rem; }
+.durak-sayfasi section { margin-block: 3rem 0 !important; }
+.varis-formu { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem 1rem; padding: 1.1rem 1.25rem 1.25rem; border-radius: var(--kose); background: var(--yuzey); }
+.varis-formu label { display: grid; flex: 1 1 10rem; gap: .3rem; font-size: .9375rem; }
+.varis-formu label:first-child { flex-basis: 16rem; }
+.varis-formu :is(input, select) { width: 100%; font-weight: 400; }
+#durak-rota-sonuc { margin: .75rem 0 0; font-weight: 500; }
+.durak-gorseli { display: block; width: 100%; height: min(60vh, 36rem, 72vw); object-fit: contain; border-radius: var(--kose); background: var(--yuzey); }
+.durak-galeri { max-width: 80rem; margin-inline: auto; padding: clamp(1.5rem, 4vw, 3rem) var(--sayfa-boslugu) 0; }
+.durak-galeri h1 { margin-block: .75rem 1.5rem; }
+.durak-galeri-izgara { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 2rem 1.5rem; }
+.durak-galeri figure { margin: 0; }
+.durak-galeri figure img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; border-radius: var(--kose); background: var(--yuzey); }
+.durak-galeri figcaption { margin-top: .6rem; }
+.gorsel-atfi { display: block; margin-top: .15rem; overflow-wrap: anywhere; }
+.icerik-kutusu { max-width: 80rem; margin-inline: auto; padding: clamp(1.5rem, 4vw, 3rem) var(--sayfa-boslugu) 0; }
+.icerik-kutusu > p { margin-block: .75rem 1.5rem; }
+.icerik-kutusu ul { padding: 0; list-style: none; columns: 18rem; }
+.icerik-kutusu li { padding-block: .3rem; break-inside: avoid; }
+.icerik-kutusu h2 { margin-top: 2rem; }
+
+/* Giriş ve kayıt */
+.giris-duzeni { display: grid; grid-template-columns: minmax(0, 1fr) minmax(19rem, 25rem); align-items: center; gap: 3rem clamp(2rem, 8vw, 8rem); max-width: 76rem; margin-inline: auto; padding: clamp(2rem, 6vw, 5rem) var(--sayfa-boslugu) 4rem; }
+.giris-tanitim h1 { max-width: 13ch; font-size: clamp(2.1rem, 1.5rem + 2.8vw, 3.5rem); line-height: 1.06; letter-spacing: -.03em; }
+.giris-karakterleri { display: flex; max-width: 32rem; margin-top: 2.25rem; overflow: hidden; border-bottom: 5px solid var(--ana); border-radius: var(--kose) var(--kose) 0 0; }
+.giris-karakterleri .karakter { flex: 1; width: auto; background-color: var(--vurgu-acik); }
+.giris-karakterleri .karakter.erkek { background-color: var(--ana-acik); }
+.giris-kutusu { padding: 0; border: 0; border-radius: 0; background: none; color: inherit; }
+.giris-aciklama { color: var(--soluk); }
+.giris-kutusu .form-control { margin-top: .3rem; font-weight: 400; }
+.giris-duzeni > .duyuru-bolumu { grid-column: 1 / -1; margin-top: 1rem; }
+.kayit-duzeni { max-width: 27rem; margin-inline: auto; padding: clamp(2rem, 6vw, 5rem) var(--sayfa-boslugu) 4rem; }
+.kayit-duzeni h1 { margin-bottom: 1.5rem; }
+
+@media (max-width: 860px) {
+  .ana-sutunlar, .giris-duzeni { grid-template-columns: minmax(0, 1fr); }
+  .giris-karakterleri { display: none; }
+}
+@media (max-width: 760px) {
+  .filtreler { grid-template-columns: minmax(0, 1fr); }
+  .one-cikan-duyuru { grid-template-columns: minmax(0, 1fr); }
+  .hat-karti > summary { grid-template-columns: minmax(0, 1fr) 1.25rem; }
+  .hat-karti > summary .hat-ozeti { grid-column: 1; grid-row: auto; }
+  .hat-karti > summary::after { grid-column: 2; }
+}

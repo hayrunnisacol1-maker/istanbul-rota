@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= paylasim.baslik %> · Gezi Blogu</title>
+  <link rel="stylesheet" href="/dosyalar/bicimler/tema.css">
+  <link rel="stylesheet" href="/dosyalar/bicimler/sayfa.css">
+  <link rel="stylesheet" href="/dosyalar/bicimler/istanbul.css">
+  <link rel="stylesheet" href="/dosyalar/bicimler/blog.css">
+</head>
+<body>
+  <%- include('parcalar/ust-bilgi') %>
+  <main class="panel-icerik blog-icerik">
+    <p><a href="/blog">Gezi akışına dön</a></p>
+    <h1>Gezi notu</h1>
+    <%- include('parcalar/blog-gonderi', { donus: '' }) %>
+    <section id="gonderi-yorumlari" class="panel-kart blog-kart">
+      <h2>Yorumlar</h2>
+      <% if (!yorumlar.length) { %><p>Henüz yorum yok.</p><% } %>
+      <% for (const yorum of yorumlar) { %>
+        <article class="blog-yanit">
+          <a href="/profil/<%= yorum.kullaniciId %>"><strong><%= yorum.yazar.isim %></strong></a>
+          <p class="blog-yazi-metni"><%= yorum.metin %></p>
+          <% if (kullanici && (kullanici.id === yorum.kullaniciId || kullanici.Rol?.adi === 'admin')) { %>
+            <form method="post" action="/blog/gonderi/<%= paylasim.id %>/yorum/<%= yorum.id %>/sil">
+              <input type="hidden" name="_csrf" value="<%= csrf %>">
+              <button class="blog-sil">Yorumu sil</button>
+            </form>
+          <% } %>
+        </article>
+      <% } %>
+      <% if (kullanici) { %>
+        <form id="yorum-yaz" class="blog-form blog-yorum-formu" method="post" action="/blog/gonderi/<%= paylasim.id %>/yorum">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <label>Yorumunuz<textarea name="metin" required maxlength="1000" rows="3"></textarea></label>
+          <button>Yorumu gönder</button>
+        </form>
+      <% } else { %><a href="/login">Yorum yapmak için giriş yap</a><% } %>
+    </section>
+  </main>
+  <%- include('parcalar/alt-bilgi') %>
+</body>
+</html>

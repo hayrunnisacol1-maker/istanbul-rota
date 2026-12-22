@@ -1,0 +1,11 @@
+<section class="my-4" aria-labelledby="duyuru-basligi">
+  <h2 id="duyuru-basligi" class="h4">Duyurular</h2>
+  <% if (!duyurular.length) { %><p>Bu durakta yayımlanmış duyuru bulunmuyor.</p><% } %>
+  <% for (const duyuru of duyurular) { %>
+    <article class="border-top py-3">
+      <h3 class="h5"><%= duyuru.baslik %></h3>
+      <time datetime="<%= duyuru.tarih %>"><%= duyuru.tarih.split('-').reverse().join('.') %></time>
+      <p class="mt-2" style="white-space: pre-wrap;"><%= duyuru.icerik %></p>
+    </article>
+  <% } %>
+</section>

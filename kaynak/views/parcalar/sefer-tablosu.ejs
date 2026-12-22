@@ -1,0 +1,20 @@
+<% const gunler = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz']; %>
+<div class="ulasim-tarife-kaydir">
+  <table>
+    <thead><tr>
+      <th scope="col">Kalkış · <%= binen %></th>
+      <th scope="col"><%= inisSaatiTuru === 'iskele' ? 'İskele saati' : 'Varış' %> · <%= inen %></th>
+      <th scope="col">Hizmet günü / tarih</th>
+    </tr></thead>
+    <tbody>
+      <% for (const sefer of seferler) { %>
+        <% const servisGunleri = (sefer.hizmet_gunu ?? '').split(',').map(gun => gunler[Number(gun) - 1]).filter(Boolean); %>
+        <tr>
+          <td><%= sefer.kalkis.slice(0, 5) %></td>
+          <td><%= sefer.varis.slice(0, 5) %><%= sefer.varis < sefer.kalkis ? ' (ertesi gün)' : '' %></td>
+          <td><%= [sefer.sefer_tarihi, servisGunleri.join(', ')].filter(Boolean).join(' · ') || 'Gün bilgisi yok' %></td>
+        </tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>

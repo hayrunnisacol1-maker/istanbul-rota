@@ -1,0 +1,9 @@
+<div class="yonetim-kartlar">
+  <% for (const [etiket, deger] of [
+    ['Son 5 dakikada aktif', istatistik.aktif_kullanici_sayisi],
+    ['Toplam görüntüleme', istatistik.goruntuleme_sayisi],
+    ['Toplam tekil ziyaret', istatistik.ziyaretci_sayisi],
+  ]) { %>
+    <div class="card yonetim-sayi"><span><%= etiket %></span><strong><%= deger.toLocaleString('tr-TR') %></strong></div>
+  <% } %>
+</div>

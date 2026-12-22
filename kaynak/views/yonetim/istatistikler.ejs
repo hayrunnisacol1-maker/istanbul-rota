@@ -1,0 +1,28 @@
+<%- include('baslik', { baslik: 'İstatistikler' }) %>
+<main class="yonetim-icerik">
+  <h1>İstatistikler</h1>
+  <%- include('sayilar') %>
+  <div class="yonetim-siralamalar mt-4">
+    <section class="card p-4">
+      <h2 class="h5">En çok ziyaret edilen duraklar</h2>
+      <% if (!istatistik.en_cok_ziyaret_edilen_duraklar.length) { %><p>Henüz durak ziyareti kaydedilmedi.</p><% } %>
+      <ol class="yonetim-siralama">
+        <% for (const durak of istatistik.en_cok_ziyaret_edilen_duraklar) { %>
+          <li><a href="/durak/<%= durak.slug %>"><%= durak.isim %></a> <strong><%= durak.sayi %></strong></li>
+        <% } %>
+      </ol>
+    </section>
+    <section class="card p-4">
+      <h2 class="h5">Rotalarda en çok kullanılan araçlar</h2>
+      <p>Tamamlanan rota planlarındaki ulaşım adımları.</p>
+      <% if (!istatistik.en_cok_kullanilan_ulasim_araclari.length) { %><p>Henüz araç içeren bir rota kaydedilmedi.</p><% } %>
+      <ol class="yonetim-siralama">
+        <% for (const arac of istatistik.en_cok_kullanilan_ulasim_araclari) { %>
+          <li><%= arac.arac %> <strong><%= arac.sayi %></strong></li>
+        <% } %>
+      </ol>
+    </section>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,408 @@
+{
+  "duraklar": [
+    {
+      "kimlik": "beyoglu-galatasaray",
+      "ad": "Beyoğlu · Galatasaray Meydanı",
+      "enlem": 41.0338,
+      "boylam": 28.9779,
+      "bolge": "Karaköy ve Beyoğlu",
+      "tur": "semt",
+      "aciklama": "Beyoğlu · Galatasaray Meydanı, İstanbul gezisi için yaklaşık bir başlangıç noktasıdır. Sokaklar ve çevredeki işletmeler farklı erişim koşullarına sahip olabilir.",
+      "kaynak": "https://www.openstreetmap.org/?mlat=41.0338&mlon=28.9779#map=16/41.0338/28.9779"
+    },
+    {
+      "kimlik": "taksim-meydan",
+      "ad": "Taksim Meydanı",
+      "enlem": 41.037,
+      "boylam": 28.985,
+      "bolge": "Karaköy ve Beyoğlu",
+      "tur": "semt",
+      "aciklama": "Taksim Meydanı, İstanbul gezisi için yaklaşık bir başlangıç noktasıdır. Sokaklar ve çevredeki işletmeler farklı erişim koşullarına sahip olabilir.",
+      "kaynak": "https://www.openstreetmap.org/?mlat=41.0370&mlon=28.9850#map=16/41.0370/28.9850"
+    },
+    {
+      "kimlik": "karakoy-meydan",
+      "ad": "Karaköy Meydanı",
+      "enlem": 41.0228,
+      "boylam": 28.9745,
+      "bolge": "Karaköy ve Beyoğlu",
+      "tur": "semt",
+      "aciklama": "Karaköy Meydanı, İstanbul gezisi için yaklaşık bir başlangıç noktasıdır. Sokaklar ve çevredeki işletmeler farklı erişim koşullarına sahip olabilir.",
+      "kaynak": "https://www.openstreetmap.org/?mlat=41.0228&mlon=28.9745#map=16/41.0228/28.9745"
+    },
+    {
+      "kimlik": "kadikoy-carsi",
+      "ad": "Kadıköy Çarşısı",
+      "enlem": 40.9898,
+      "boylam": 29.025,
+      "bolge": "Anadolu Yakası",
+      "tur": "semt",
+      "aciklama": "Kadıköy Çarşısı, İstanbul gezisi için yaklaşık bir başlangıç noktasıdır. Sokaklar ve çevredeki işletmeler farklı erişim koşullarına sahip olabilir.",
+      "kaynak": "https://www.openstreetmap.org/?mlat=40.9898&mlon=29.0250#map=16/40.9898/29.0250"
+    },
+    {
+      "kimlik": "uskudar-meydan",
+      "ad": "Üsküdar Meydanı",
+      "enlem": 41.027,
+      "boylam": 29.0154,
+      "bolge": "Anadolu Yakası",
+      "tur": "semt",
+      "aciklama": "Üsküdar Meydanı, İstanbul gezisi için yaklaşık bir başlangıç noktasıdır. Sokaklar ve çevredeki işletmeler farklı erişim koşullarına sahip olabilir.",
+      "kaynak": "https://www.openstreetmap.org/?mlat=41.0270&mlon=29.0154#map=16/41.0270/29.0154"
+    },
+    {
+      "kimlik": "besiktas-meydan",
+      "ad": "Beşiktaş Meydanı",
+      "enlem": 41.0423,
+      "boylam": 29.0059,
+      "bolge": "Beşiktaş",
+      "tur": "semt",
+      "aciklama": "Beşiktaş Meydanı, İstanbul gezisi için yaklaşık bir başlangıç noktasıdır. Sokaklar ve çevredeki işletmeler farklı erişim koşullarına sahip olabilir.",
+      "kaynak": "https://www.openstreetmap.org/?mlat=41.0423&mlon=29.0059#map=16/41.0423/29.0059"
+    },
+    {
+      "kimlik": "zeytinburnu-merkez",
+      "ad": "Zeytinburnu · Merkezefendi",
+      "enlem": 41.0178,
+      "boylam": 28.9116,
+      "bolge": "Avrupa Yakası",
+      "tur": "semt",
+      "aciklama": "Zeytinburnu · Merkezefendi, İstanbul gezisi için yaklaşık bir başlangıç noktasıdır. Sokaklar ve çevredeki işletmeler farklı erişim koşullarına sahip olabilir.",
+      "kaynak": "https://www.openstreetmap.org/?mlat=41.0178&mlon=28.9116#map=16/41.0178/28.9116"
+    },
+    {
+      "kimlik": "pendik-sahil",
+      "ad": "Pendik Sahili",
+      "enlem": 40.8741,
+      "boylam": 29.2334,
+      "bolge": "Anadolu Yakası",
+      "tur": "semt",
+      "aciklama": "Pendik Sahili, İstanbul gezisi için yaklaşık bir başlangıç noktasıdır. Sokaklar ve çevredeki işletmeler farklı erişim koşullarına sahip olabilir.",
+      "kaynak": "https://www.openstreetmap.org/?mlat=40.8741&mlon=29.2334#map=16/40.8741/29.2334"
+    },
+    {
+      "kimlik": "bostanci-sahil",
+      "ad": "Bostancı Sahili",
+      "enlem": 40.9514,
+      "boylam": 29.0947,
+      "bolge": "Anadolu Yakası",
+      "tur": "semt",
+      "aciklama": "Bostancı Sahili, İstanbul gezisi için yaklaşık bir başlangıç noktasıdır. Sokaklar ve çevredeki işletmeler farklı erişim koşullarına sahip olabilir.",
+      "kaynak": "https://www.openstreetmap.org/?mlat=40.9514&mlon=29.0947#map=16/40.9514/29.0947"
+    },
+    {
+      "kimlik": "maltepe-sahil",
+      "ad": "Maltepe Sahili",
+      "enlem": 40.9196,
+      "boylam": 29.132,
+      "bolge": "Anadolu Yakası",
+      "tur": "semt",
+      "aciklama": "Maltepe Sahili, İstanbul gezisi için yaklaşık bir başlangıç noktasıdır. Sokaklar ve çevredeki işletmeler farklı erişim koşullarına sahip olabilir.",
+      "kaynak": "https://www.openstreetmap.org/?mlat=40.9196&mlon=29.1320#map=16/40.9196/29.1320"
+    },
+    {
+      "kimlik": "kartal-sahil",
+      "ad": "Kartal Sahili",
+      "enlem": 40.8892,
+      "boylam": 29.1853,
+      "bolge": "Anadolu Yakası",
+      "tur": "semt",
+      "aciklama": "Kartal Sahili, İstanbul gezisi için yaklaşık bir başlangıç noktasıdır. Sokaklar ve çevredeki işletmeler farklı erişim koşullarına sahip olabilir.",
+      "kaynak": "https://www.openstreetmap.org/?mlat=40.8892&mlon=29.1853#map=16/40.8892/29.1853"
+    },
+    {
+      "kimlik": "kucukcekmece-sahil",
+      "ad": "Küçükçekmece Sahili",
+      "enlem": 40.9878,
+      "boylam": 28.7663,
+      "bolge": "Avrupa Yakası",
+      "tur": "semt",
+      "aciklama": "Küçükçekmece Sahili, İstanbul gezisi için yaklaşık bir başlangıç noktasıdır. Sokaklar ve çevredeki işletmeler farklı erişim koşullarına sahip olabilir.",
+      "kaynak": "https://www.openstreetmap.org/?mlat=40.9878&mlon=28.7663#map=16/40.9878/28.7663"
+    },
+    {
+      "kimlik": "ortakoy-meydan",
+      "ad": "Ortaköy Meydanı",
+      "enlem": 41.0471,
+      "boylam": 29.0269,
+      "bolge": "Beşiktaş",
+      "tur": "semt",
+      "aciklama": "Ortaköy Meydanı, İstanbul gezisi için yaklaşık bir başlangıç noktasıdır. Sokaklar ve çevredeki işletmeler farklı erişim koşullarına sahip olabilir.",
+      "kaynak": "https://www.openstreetmap.org/?mlat=41.0471&mlon=29.0269#map=16/41.0471/29.0269"
+    },
+    {
+      "kimlik": "kurucesme-sahil",
+      "ad": "Kuruçeşme Sahili",
+      "enlem": 41.0551,
+      "boylam": 29.0353,
+      "bolge": "Beşiktaş",
+      "tur": "semt",
+      "aciklama": "Kuruçeşme Sahili, İstanbul gezisi için yaklaşık bir başlangıç noktasıdır. Sokaklar ve çevredeki işletmeler farklı erişim koşullarına sahip olabilir.",
+      "kaynak": "https://www.openstreetmap.org/?mlat=41.0551&mlon=29.0353#map=16/41.0551/29.0353"
+    },
+    {
+      "kimlik": "halic-metro",
+      "ad": "Haliç · Metro Köprüsü",
+      "enlem": 41.0258,
+      "boylam": 28.9665,
+      "bolge": "Haliç ve Balat",
+      "tur": "semt",
+      "aciklama": "Haliç · Metro Köprüsü, İstanbul gezisi için yaklaşık bir başlangıç noktasıdır. Sokaklar ve çevredeki işletmeler farklı erişim koşullarına sahip olabilir.",
+      "kaynak": "https://www.openstreetmap.org/?mlat=41.0258&mlon=28.9665#map=16/41.0258/28.9665"
+    },
+    {
+      "kimlik": "yildiz-parki",
+      "ad": "Yıldız Parkı",
+      "enlem": 41.0477,
+      "boylam": 29.0167,
+      "bolge": "Beşiktaş",
+      "tur": "semt",
+      "aciklama": "Yıldız Parkı, İstanbul gezisi için yaklaşık bir başlangıç noktasıdır. Sokaklar ve çevredeki işletmeler farklı erişim koşullarına sahip olabilir.",
+      "kaynak": "https://www.openstreetmap.org/?mlat=41.0477&mlon=29.0167#map=16/41.0477/29.0167"
+    },
+    {
+      "kimlik": "muze-gazhane",
+      "ad": "Müze Gazhane",
+      "enlem": 40.99672,
+      "boylam": 29.0429,
+      "bolge": "Anadolu Yakası",
+      "tur": "muze",
+      "aciklama": "Hasanpaşa’da sergiler ve kültür etkinlikleri için ziyaret edilebilen merkez.",
+      "kaynak": "https://ataturkkitapligi.ibb.gov.tr/tr/Kitaplik/Muzelerimiz"
+    },
+    {
+      "kimlik": "fenerbahce-parki",
+      "ad": "Fenerbahçe Parkı",
+      "enlem": 40.96758,
+      "boylam": 29.03568,
+      "bolge": "Anadolu Yakası",
+      "tur": "park",
+      "aciklama": "Fenerbahçe yarımadasında deniz manzaralı yürüyüş ve dinlenme alanı.",
+      "kaynak": "https://anlat.kadikoy.bel.tr/kbpanel/Uploads/Files/kadikoy2030_mevcut_durum_raporu.pdf#page=70"
+    },
+    {
+      "kimlik": "caddebostan-sahili",
+      "ad": "Caddebostan Sahili",
+      "enlem": 40.96222,
+      "boylam": 29.06223,
+      "bolge": "Anadolu Yakası",
+      "tur": "sahil",
+      "aciklama": "Marmara kıyısında yürüyüş, bisiklet ve açık hava molası için sahil parkı.",
+      "kaynak": "https://anlat.kadikoy.bel.tr/kbpanel/Uploads/Files/kadikoy2030_mevcut_durum_raporu.pdf#page=70"
+    },
+    {
+      "kimlik": "goztepe-60-yil-parki",
+      "ad": "Göztepe 60. Yıl Parkı",
+      "enlem": 40.97039,
+      "boylam": 29.05984,
+      "bolge": "Anadolu Yakası",
+      "tur": "park",
+      "aciklama": "Bağdat Caddesi yakınında gezinti yolları ve mevsimlik çiçekleriyle bir kent parkı.",
+      "kaynak": "https://anlat.kadikoy.bel.tr/kbpanel/Uploads/Files/kadikoy2030_mevcut_durum_raporu.pdf#page=70"
+    },
+    {
+      "kimlik": "macka-demokrasi-parki",
+      "ad": "Maçka Demokrasi Parkı",
+      "enlem": 41.04426,
+      "boylam": 28.99372,
+      "bolge": "Beşiktaş",
+      "tur": "park",
+      "aciklama": "Maçka Vadisi’nde eğimli yürüyüş yolları ve yeşil alanları olan park.",
+      "kaynak": "https://mapcarta.com/29389026"
+    }
+  ],
+  "baglantilar": [
+    {
+      "baslangic": "beyoglu-galatasaray",
+      "hedef": "pera",
+      "arac": "Yürüyüş",
+      "dakika": 4,
+      "kaynak": null
+    },
+    {
+      "baslangic": "taksim-meydan",
+      "hedef": "beyoglu-galatasaray",
+      "arac": "Yürüyüş",
+      "dakika": 9,
+      "kaynak": null
+    },
+    {
+      "baslangic": "karakoy-meydan",
+      "hedef": "karakoy-iskele",
+      "arac": "Yürüyüş",
+      "dakika": 3,
+      "kaynak": null
+    },
+    {
+      "baslangic": "kadikoy-carsi",
+      "hedef": "kadikoy-iskele",
+      "arac": "Yürüyüş",
+      "dakika": 5,
+      "kaynak": null
+    },
+    {
+      "baslangic": "uskudar-meydan",
+      "hedef": "uskudar-iskele",
+      "arac": "Yürüyüş",
+      "dakika": 2,
+      "kaynak": null
+    },
+    {
+      "baslangic": "besiktas-meydan",
+      "hedef": "dolmabahce",
+      "arac": "Yürüyüş",
+      "dakika": 7,
+      "kaynak": null
+    },
+    {
+      "baslangic": "zeytinburnu-merkez",
+      "hedef": "beyazit",
+      "arac": "T1 tramvayı",
+      "dakika": 24,
+      "kaynak": "https://www.metro.istanbul/Hatlarimiz/HatDetay?hat=T1"
+    },
+    {
+      "baslangic": "pendik-sahil",
+      "hedef": "kartal-sahil",
+      "arac": "Marmaray ve yürüyüş",
+      "dakika": 26,
+      "kaynak": "https://marmaray.gov.tr/"
+    },
+    {
+      "baslangic": "bostanci-sahil",
+      "hedef": "kadikoy-carsi",
+      "arac": "Marmaray ve yürüyüş",
+      "dakika": 29,
+      "kaynak": "https://marmaray.gov.tr/"
+    },
+    {
+      "baslangic": "maltepe-sahil",
+      "hedef": "bostanci-sahil",
+      "arac": "Marmaray ve yürüyüş",
+      "dakika": 22,
+      "kaynak": "https://marmaray.gov.tr/"
+    },
+    {
+      "baslangic": "kartal-sahil",
+      "hedef": "maltepe-sahil",
+      "arac": "Marmaray ve yürüyüş",
+      "dakika": 24,
+      "kaynak": "https://marmaray.gov.tr/"
+    },
+    {
+      "baslangic": "ortakoy-meydan",
+      "hedef": "besiktas-meydan",
+      "arac": "Yürüyüş",
+      "dakika": 23,
+      "kaynak": null
+    },
+    {
+      "baslangic": "kurucesme-sahil",
+      "hedef": "ortakoy-meydan",
+      "arac": "Yürüyüş",
+      "dakika": 14,
+      "kaynak": null
+    },
+    {
+      "baslangic": "halic-metro",
+      "hedef": "balat",
+      "arac": "Yürüyüş",
+      "dakika": 19,
+      "kaynak": null
+    },
+    {
+      "baslangic": "yildiz-parki",
+      "hedef": "besiktas-meydan",
+      "arac": "Yürüyüş",
+      "dakika": 14,
+      "kaynak": null
+    },
+    {
+      "baslangic": "muze-gazhane",
+      "hedef": "kadikoy-carsi",
+      "arac": "Yürüyüş",
+      "dakika": 25,
+      "kaynak": null
+    },
+    {
+      "baslangic": "fenerbahce-parki",
+      "hedef": "moda",
+      "arac": "Yürüyüş",
+      "dakika": 46,
+      "kaynak": null
+    },
+    {
+      "baslangic": "caddebostan-sahili",
+      "hedef": "fenerbahce-parki",
+      "arac": "Yürüyüş",
+      "dakika": 25,
+      "kaynak": null
+    },
+    {
+      "baslangic": "goztepe-60-yil-parki",
+      "hedef": "caddebostan-sahili",
+      "arac": "Yürüyüş",
+      "dakika": 14,
+      "kaynak": null
+    },
+    {
+      "baslangic": "macka-demokrasi-parki",
+      "hedef": "dolmabahce",
+      "arac": "Yürüyüş",
+      "dakika": 19,
+      "kaynak": null
+    }
+  ],
+  "kaldirilanKatalogKimlikleri": [
+    "atasehir-merkez",
+    "sultangazi-merkez",
+    "avcilar-merkez",
+    "umraniye-merkez",
+    "kagithane-merkez",
+    "bayrampasa-merkez",
+    "arnavutkoy-merkez",
+    "bahcelievler-merkez",
+    "sisli-mecidiyekoy",
+    "cihangir-merkez",
+    "istiklal-taksim",
+    "bursa",
+    "edirne",
+    "kirklareli",
+    "tekirdag",
+    "canakkale",
+    "balikesir",
+    "manisa",
+    "izmir",
+    "aydin",
+    "denizli",
+    "mugla",
+    "antalya",
+    "adana",
+    "mersin",
+    "gaziantep",
+    "diyarbakir",
+    "van",
+    "erzurum",
+    "erzincan",
+    "malatya",
+    "elazig",
+    "kahramanmaras",
+    "konya",
+    "kayseri",
+    "sivas",
+    "tokat",
+    "amasya",
+    "corum",
+    "sinop",
+    "kastamonu",
+    "zonguldak",
+    "bartin",
+    "kirikkale",
+    "kirsehir",
+    "yozgat",
+    "nevsehir",
+    "aksaray",
+    "nigde",
+    "karaman"
+  ]
+}

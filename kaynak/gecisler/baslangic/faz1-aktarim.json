@@ -1,0 +1,526 @@
+{
+  "istanbulDuraklari": [
+    {
+      "kimlik": "sultanahmet",
+      "ad": "Sultan Ahmet Camii",
+      "enlem": 41.0054,
+      "boylam": 28.9768,
+      "bolge": "Tarihi Yarımada",
+      "tur": "cami",
+      "not": "Ziyaret namaz sırasında kısıtlanabilir."
+    },
+    {
+      "kimlik": "ayasofya",
+      "ad": "Ayasofya",
+      "enlem": 41.0086,
+      "boylam": 28.9802,
+      "bolge": "Tarihi Yarımada",
+      "tur": "cami",
+      "not": "İbadet alanı ve ziyaretçi güzergâhı için farklı giriş koşulları olabilir."
+    },
+    {
+      "kimlik": "yerebatan",
+      "ad": "Yerebatan Sarnıcı",
+      "enlem": 41.0084,
+      "boylam": 28.9779,
+      "bolge": "Tarihi Yarımada",
+      "tur": "muze",
+      "kaynak": "https://yerebatansarnici.gov.tr/tr/",
+      "not": "Resmî ana sayfa ve bilet sayfasındaki saatler farklı. Ziyaret öncesi işletmeciye danış."
+    },
+    {
+      "kimlik": "topkapi",
+      "ad": "Topkapı Sarayı",
+      "enlem": 41.0115,
+      "boylam": 28.9833,
+      "bolge": "Tarihi Yarımada",
+      "tur": "saray",
+      "kaynak": "https://www.millisaraylar.gov.tr/bilet/biletal",
+      "kapaliGunler": [
+        2
+      ],
+      "not": "Salı kapalı. Bölümlerin saatleri farklı olabilir."
+    },
+    {
+      "kimlik": "arkeoloji",
+      "ad": "İstanbul Arkeoloji Müzeleri",
+      "enlem": 41.0117,
+      "boylam": 28.9813,
+      "bolge": "Tarihi Yarımada",
+      "tur": "muze",
+      "kaynak": "https://muze.gov.tr/muze-detay?DistId=IAR&SectionId=IAR01",
+      "saatler": {
+        "normal": [
+          "09:00",
+          "18:30"
+        ]
+      },
+      "not": "Geçici kapanışlar için müzenin duyurularını kontrol et."
+    },
+    {
+      "kimlik": "beyazit",
+      "ad": "Beyazıt Camii",
+      "enlem": 41.0102,
+      "boylam": 28.9657,
+      "bolge": "Tarihi Yarımada",
+      "tur": "cami",
+      "not": "Ziyaret namaz sırasında kısıtlanabilir."
+    },
+    {
+      "kimlik": "suleymaniye",
+      "ad": "Süleymaniye Camii",
+      "enlem": 41.0162,
+      "boylam": 28.964,
+      "bolge": "Tarihi Yarımada",
+      "tur": "cami",
+      "not": "Ziyaret namaz sırasında kısıtlanabilir."
+    },
+    {
+      "kimlik": "misir",
+      "ad": "Mısır Çarşısı",
+      "enlem": 41.0166,
+      "boylam": 28.9704,
+      "bolge": "Tarihi Yarımada",
+      "tur": "muze",
+      "not": "Eminönü. Dükkânların saatleri farklı olabilir."
+    },
+    {
+      "kimlik": "kiyilar",
+      "ad": "İstanbul Tarihi Kıyıları",
+      "enlem": 41.018,
+      "boylam": 28.9725,
+      "bolge": "Haliç ve Balat",
+      "tur": "semt",
+      "not": "Başlangıç noktası Eminönü kıyısı. Süleymaniye ve Karaköy ayrı durak olarak seçilebilir."
+    },
+    {
+      "kimlik": "balat",
+      "ad": "Tarihi Balat",
+      "enlem": 41.0311,
+      "boylam": 28.9496,
+      "bolge": "Haliç ve Balat",
+      "tur": "semt",
+      "not": "Sokaklar ve işletmeler farklı erişim koşullarına sahiptir."
+    },
+    {
+      "kimlik": "istiklal",
+      "ad": "Beyoğlu · Tünel · İstiklal Caddesi",
+      "enlem": 41.0286,
+      "boylam": 28.9743,
+      "bolge": "Karaköy ve Beyoğlu",
+      "tur": "semt",
+      "not": "Başlangıç noktası Tünel Meydanı."
+    },
+    {
+      "kimlik": "galata",
+      "ad": "Galata Kulesi",
+      "enlem": 41.0256,
+      "boylam": 28.9741,
+      "bolge": "Karaköy ve Beyoğlu",
+      "tur": "kule",
+      "kaynak": "https://www.muze.gov.tr/muze-detay?DistId=MRK&SectionId=GLT04",
+      "not": "Gündüz ve gece ziyaret koşulları farklı olabilir."
+    },
+    {
+      "kimlik": "modern",
+      "ad": "İstanbul Modern",
+      "enlem": 41.0284,
+      "boylam": 28.9828,
+      "bolge": "Karaköy ve Beyoğlu",
+      "tur": "muze",
+      "kaynak": "https://www.istanbulmodern.org/ziyaret/muze",
+      "kapaliGunler": [
+        1
+      ],
+      "kapaliTarihler": [
+        "01-01"
+      ],
+      "saatler": {
+        "normal": [
+          "10:00",
+          "18:00",
+          "17:30"
+        ],
+        "cuma": [
+          "10:00",
+          "20:00",
+          "19:30"
+        ]
+      },
+      "not": "Dini bayramların ilk günü kapalı. Bayram tarihini kaynaktan kontrol et."
+    },
+    {
+      "kimlik": "pera",
+      "ad": "Pera Müzesi",
+      "enlem": 41.0319,
+      "boylam": 28.9757,
+      "bolge": "Karaköy ve Beyoğlu",
+      "tur": "muze",
+      "kaynak": "https://www.peramuzesi.org.tr/faq",
+      "kapaliGunler": [
+        1
+      ],
+      "saatler": {
+        "normal": [
+          "10:00",
+          "19:00"
+        ],
+        "cuma": [
+          "10:00",
+          "22:00"
+        ],
+        "pazar": [
+          "12:00",
+          "18:00"
+        ]
+      }
+    },
+    {
+      "kimlik": "moda",
+      "ad": "Kadıköy · Moda",
+      "enlem": 40.9827,
+      "boylam": 29.0268,
+      "bolge": "Anadolu Yakası",
+      "tur": "semt",
+      "not": "Başlangıç noktası Moda sahili."
+    },
+    {
+      "kimlik": "beylerbeyi",
+      "ad": "Beylerbeyi Sarayı",
+      "enlem": 41.0428,
+      "boylam": 29.0398,
+      "bolge": "Anadolu Yakası",
+      "tur": "saray",
+      "kaynak": "https://www.millisaraylar.gov.tr/Lokasyon/4/Beylerbeyi-Sarayi",
+      "kapaliGunler": [
+        1
+      ],
+      "not": "Pazartesi kapalı."
+    },
+    {
+      "kimlik": "turk-islam",
+      "ad": "Türk ve İslam Eserleri Müzesi",
+      "enlem": 41.0063,
+      "boylam": 28.9748,
+      "bolge": "Tarihi Yarımada",
+      "tur": "muze",
+      "kaynak": "https://www.muze.gov.tr/muze-detay?DistId=TIE&SectionId=TIE01",
+      "saatler": {
+        "normal": [
+          "09:00",
+          "18:30"
+        ]
+      },
+      "giseKapanisi": "17:30"
+    },
+    {
+      "kimlik": "dolmabahce",
+      "ad": "Dolmabahçe Sarayı",
+      "enlem": 41.0391,
+      "boylam": 29.0004,
+      "bolge": "Beşiktaş",
+      "tur": "saray",
+      "kaynak": "https://www.millisaraylar.gov.tr/Lokasyon/3/Dolmabahce-Sarayi",
+      "kapaliGunler": [
+        1
+      ],
+      "kapaliTarihler": [
+        "01-01"
+      ],
+      "acikTarihler": [
+        "11-10"
+      ],
+      "giseAcilisi": "09:00",
+      "giseKapanisi": "17:00",
+      "not": "Pazartesi kapalı. 10 Kasım pazartesiye denk geldiğinde ziyarete açık."
+    },
+    {
+      "kimlik": "kiz-kulesi",
+      "ad": "Kız Kulesi",
+      "enlem": 41.0211,
+      "boylam": 29.0041,
+      "bolge": "Anadolu Yakası",
+      "tur": "kule",
+      "kaynak": "https://muze.gov.tr/muze-detay?distId=MRK&sectionId=KZK02",
+      "saatler": {
+        "normal": [
+          "09:00",
+          "18:00"
+        ]
+      },
+      "giseKapanisi": "17:00",
+      "not": "Karaköy veya Salacak’tan tekneyle gidilir. Hava koşulları seferleri değiştirebilir."
+    },
+    {
+      "kimlik": "kucuksu",
+      "ad": "Küçüksu Kasrı",
+      "enlem": 41.0787,
+      "boylam": 29.065,
+      "bolge": "Anadolu Yakası",
+      "tur": "saray",
+      "kaynak": "https://www.millisaraylar.gov.tr/Lokasyon/6/Kucuksu-Kasri",
+      "kapaliGunler": [
+        1
+      ],
+      "kapaliTarihler": [
+        "01-01"
+      ],
+      "giseAcilisi": "09:00",
+      "giseKapanisi": "17:00",
+      "not": "Kasrın ve mesire alanının ziyaret koşulları farklıdır."
+    }
+  ],
+  "aktarmaNoktalari": [
+    {
+      "kimlik": "eminonu-iskele",
+      "ad": "Eminönü İskelesi",
+      "enlem": 41.0177,
+      "boylam": 28.9748
+    },
+    {
+      "kimlik": "karakoy-iskele",
+      "ad": "Karaköy İskelesi",
+      "enlem": 41.0223,
+      "boylam": 28.9769
+    },
+    {
+      "kimlik": "kadikoy-iskele",
+      "ad": "Kadıköy İskelesi",
+      "enlem": 40.992,
+      "boylam": 29.0214
+    },
+    {
+      "kimlik": "salacak-kiz-kulesi-iskele",
+      "ad": "Salacak Kız Kulesi İskelesi",
+      "enlem": 41.02,
+      "boylam": 29.007
+    },
+    {
+      "kimlik": "uskudar-iskele",
+      "ad": "Üsküdar İskelesi",
+      "enlem": 41.0262,
+      "boylam": 29.0151
+    }
+  ],
+  "ulasimBaglantilari": [
+    {
+      "baslangic": "sultanahmet",
+      "hedef": "ayasofya",
+      "dakika": 5,
+      "arac": "Yürüyüş"
+    },
+    {
+      "baslangic": "ayasofya",
+      "hedef": "yerebatan",
+      "dakika": 3,
+      "arac": "Yürüyüş"
+    },
+    {
+      "baslangic": "ayasofya",
+      "hedef": "topkapi",
+      "dakika": 10,
+      "arac": "Yürüyüş"
+    },
+    {
+      "baslangic": "topkapi",
+      "hedef": "arkeoloji",
+      "dakika": 6,
+      "arac": "Yürüyüş"
+    },
+    {
+      "baslangic": "arkeoloji",
+      "hedef": "eminonu-iskele",
+      "dakika": 13,
+      "arac": "Yürüyüş"
+    },
+    {
+      "baslangic": "yerebatan",
+      "hedef": "beyazit",
+      "dakika": 13,
+      "arac": "Yürüyüş"
+    },
+    {
+      "baslangic": "beyazit",
+      "hedef": "suleymaniye",
+      "dakika": 14,
+      "arac": "Yürüyüş"
+    },
+    {
+      "baslangic": "suleymaniye",
+      "hedef": "misir",
+      "dakika": 12,
+      "arac": "Yürüyüş"
+    },
+    {
+      "baslangic": "misir",
+      "hedef": "kiyilar",
+      "dakika": 5,
+      "arac": "Yürüyüş"
+    },
+    {
+      "baslangic": "kiyilar",
+      "hedef": "eminonu-iskele",
+      "dakika": 4,
+      "arac": "Yürüyüş"
+    },
+    {
+      "baslangic": "kiyilar",
+      "hedef": "balat",
+      "dakika": 34,
+      "arac": "Yürüyüş"
+    },
+    {
+      "baslangic": "eminonu-iskele",
+      "hedef": "karakoy-iskele",
+      "dakika": 12,
+      "arac": "Yürüyüş"
+    },
+    {
+      "baslangic": "karakoy-iskele",
+      "hedef": "galata",
+      "dakika": 13,
+      "arac": "Yürüyüş"
+    },
+    {
+      "baslangic": "galata",
+      "hedef": "istiklal",
+      "dakika": 8,
+      "arac": "Yürüyüş"
+    },
+    {
+      "baslangic": "istiklal",
+      "hedef": "pera",
+      "dakika": 6,
+      "arac": "Yürüyüş"
+    },
+    {
+      "baslangic": "sultanahmet",
+      "hedef": "turk-islam",
+      "dakika": 4,
+      "arac": "Yürüyüş"
+    },
+    {
+      "baslangic": "modern",
+      "hedef": "dolmabahce",
+      "dakika": 28,
+      "arac": "Yürüyüş"
+    },
+    {
+      "baslangic": "uskudar-iskele",
+      "hedef": "salacak-kiz-kulesi-iskele",
+      "dakika": 16,
+      "arac": "Yürüyüş"
+    },
+    {
+      "baslangic": "beylerbeyi",
+      "hedef": "kucuksu",
+      "dakika": 65,
+      "arac": "Yürüyüş"
+    },
+    {
+      "baslangic": "karakoy-iskele",
+      "hedef": "modern",
+      "dakika": 15,
+      "arac": "Yürüyüş"
+    },
+    {
+      "baslangic": "modern",
+      "hedef": "istiklal",
+      "dakika": 20,
+      "arac": "Yürüyüş"
+    },
+    {
+      "baslangic": "kadikoy-iskele",
+      "hedef": "moda",
+      "dakika": 24,
+      "arac": "Yürüyüş"
+    },
+    {
+      "baslangic": "yerebatan",
+      "hedef": "eminonu-iskele",
+      "dakika": 11,
+      "arac": "T1 tramvayı",
+      "kaynak": "https://www.metro.istanbul/Hatlarimiz/HatDetay?hat=T1"
+    },
+    {
+      "baslangic": "kiyilar",
+      "hedef": "balat",
+      "dakika": 16,
+      "arac": "T5 tramvayı",
+      "kaynak": "https://www.metro.istanbul/Hatlarimiz/HatDetay?hat=T5"
+    },
+    {
+      "baslangic": "karakoy-iskele",
+      "hedef": "istiklal",
+      "dakika": 11,
+      "arac": "F2 Tarihî Tünel",
+      "kaynak": "https://www.metro.istanbul/Hatlarimiz/HatDetay?hat=T1"
+    },
+    {
+      "baslangic": "kadikoy-iskele",
+      "hedef": "moda",
+      "dakika": 19,
+      "arac": "T3 tramvayı",
+      "kaynak": "https://www.metro.istanbul/Hatlarimiz/HatDetay?hat=T3"
+    },
+    {
+      "baslangic": "kadikoy-iskele",
+      "hedef": "eminonu-iskele",
+      "dakika": 30,
+      "arac": "Kadıköy–Eminönü vapuru",
+      "kaynak": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/istanbul-ici-hatlar/kadikoy-karakoy-eminonu-163"
+    },
+    {
+      "baslangic": "uskudar-iskele",
+      "hedef": "eminonu-iskele",
+      "dakika": 25,
+      "arac": "Üsküdar–Eminönü vapuru",
+      "kaynak": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/kadikoy-uskudar-164"
+    },
+    {
+      "baslangic": "salacak-kiz-kulesi-iskele",
+      "hedef": "kiz-kulesi",
+      "dakika": 20,
+      "arac": "Salacak–Kız Kulesi teknesi",
+      "kaynak": "https://muze.gov.tr/muze-detay?distId=MRK&sectionId=KZK02"
+    },
+    {
+      "baslangic": "karakoy-iskele",
+      "hedef": "kiz-kulesi",
+      "dakika": 35,
+      "arac": "Karaköy–Kız Kulesi teknesi",
+      "kaynak": "https://muze.gov.tr/muze-detay?distId=MRK&sectionId=KZK02"
+    },
+    {
+      "baslangic": "uskudar-iskele",
+      "hedef": "beylerbeyi",
+      "dakika": 27,
+      "arac": "Üsküdar üzerinden kara ulaşımı",
+      "kaynak": "https://iett.istanbul/"
+    }
+  ],
+  "tarifeliBaglantilar": [
+    {
+      "baslangic": "kadikoy-iskele",
+      "hedef": "karakoy-iskele",
+      "arac": "Kadıköy–Karaköy vapuru",
+      "kaynak": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/istanbul-ici-hatlar/kadikoy-karakoy-eminonu-163",
+      "seferler": [
+        [
+          "07:00",
+          "07:20"
+        ],
+        [
+          "07:20",
+          "07:40"
+        ],
+        [
+          "09:00",
+          "09:25"
+        ]
+      ]
+    }
+  ],
+  "duyurular": [],
+  "gorseller": []
+}

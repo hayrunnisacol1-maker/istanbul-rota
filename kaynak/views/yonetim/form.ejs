@@ -1,0 +1,49 @@
+<%# Yeni ve mevcut kayıtlar aynı alan bileşenini kullanır. EJS kullanıcı değerlerini kaçışlayarak yazar. %>
+<%
+const etiketler = {
+  ulasim_turu: 'Araç veya hat adı', kaynak_durak_id: 'Biniş durağı', hedef_durak_id: 'İniş durağı', suresi: 'Süre (dakika)',
+  isim: 'İsim', email: 'E-posta', sifre: 'Şifre', rol: 'Rol', enlem: 'Enlem', boylam: 'Boylam',
+  kategorisi: 'Kategori', bolge: 'Bölge', aciklama: 'Açıklama', kaynak: 'Kaynak adresi',
+  baslik: 'Başlık', icerik: 'İçerik', tarih: 'Tarih', aktif_mi: 'Yayın durumu',
+  veri_gecerlilik_tarihi: 'Veri geçerlilik günü', durak_id: 'Ziyaret noktası', baglanti_durak_id: 'Yürüyüş bağlantısı', resim_url: 'Görsel adresi', alternatif_metin: 'Alternatif metin',
+};
+%>
+<form method="post" <%= yol === '/admin/gorseller' ? 'enctype=multipart/form-data' : '' %> action="<%= yol %><%= kayit.id ? '/' + kayit.id : '' %>" class="yonetim-formu">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <div class="row g-3">
+  <% for (const alan of bolum.alanlar) { %>
+    <% if (kayit.id && ['baglanti_durak_id', 'sifre'].includes(alan)) continue; %>
+    <label class="col-md-6 form-label">
+      <%= etiketler[alan] %>
+      <% if (alan === 'icerik' || alan === 'aciklama') { %>
+        <textarea class="form-control" name="<%= alan %>" required><%= kayit[alan] ?? '' %></textarea>
+      <% } else if (alan === 'rol' || alan === 'aktif_mi' || alan === 'durak_id' || ['baglanti_durak_id', 'kaynak_durak_id', 'hedef_durak_id'].includes(alan)) { %>
+        <select class="form-select" name="<%= alan %>" <%= alan === 'baglanti_durak_id' || (alan === 'durak_id' && yol === '/admin/duyurular') ? '' : 'required' %>>
+        <% if (alan === 'durak_id' && yol === '/admin/duyurular') { %><option value="">Genel duyuru</option><% } %>
+        <% if (alan === 'baglanti_durak_id') { %><option value="">Bağlantı seç (isteğe bağlı)</option><% } %>
+        <% if (['kaynak_durak_id', 'hedef_durak_id'].includes(alan)) { %><option value="">Durak seç</option><% } %>
+        <% const secenekler = alan === 'rol' ? [['visitor', 'Ziyaretçi'], ['editor', 'Editör'], ['admin', 'Yönetici']]
+          : alan === 'aktif_mi' ? [['true', 'Yayında'], ['false', 'Taslak']]
+          : duraklar.map(durak => [durak.id, durak.isim]); %>
+        <% for (const [deger, ad] of secenekler) { %>
+          <option value="<%= deger %>" <%= String(kayit[alan]) === String(deger) ? 'selected' : '' %>><%= ad %></option>
+        <% } %>
+        </select>
+      <% } else { %>
+        <% const tip = { email: 'email', sifre: 'password', tarih: 'date', veri_gecerlilik_tarihi: 'date', enlem: 'number', boylam: 'number', kaynak: 'url', suresi: 'number' }[alan] ?? 'text'; %>
+        <input class="form-control" name="<%= alan %>" type="<%= tip %>"
+          value="<%= alan === 'sifre' ? '' : (alan === 'veri_gecerlilik_tarihi' && kayit[alan] ? new Intl.DateTimeFormat('sv-SE', {timeZone: 'Europe/Istanbul'}).format(kayit[alan]) : kayit[alan] ?? '') %>"
+          <%= tip === 'number' ? (alan === 'suresi' ? 'step=1 min=1 max=1440' : 'step=any') : '' %>
+          <%= ['kaynak', 'resim_url', 'veri_gecerlilik_tarihi'].includes(alan) ? '' : 'required' %>>
+      <% } %>
+    </label>
+  <% } %>
+    <% if (yol === '/admin/gorseller') { %>
+      <label class="col-md-6 form-label">Görsel dosyası
+        <input class="form-control" type="file" name="resim" accept="image/png,image/jpeg,image/webp">
+        <small>Dosya yükle veya görsel adresi gir. En fazla 2 MB.</small>
+      </label>
+    <% } %>
+  </div>
+  <button class="btn btn-primary mt-2"><%= kayit.id ? 'Değişiklikleri kaydet' : 'Ekle' %></button>
+</form>
