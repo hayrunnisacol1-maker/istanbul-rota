@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rota Oluştur · İstanbul</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/istanbul-rota/genel/bicimler/tema.css">
+  <link rel="stylesheet" href="/istanbul-rota/genel/bicimler/sayfa.css">
+  <link rel="stylesheet" href="/istanbul-rota/genel/bicimler/istanbul.css">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="/istanbul-rota/tanitim.js"></script>
+  <script type="module" src="/istanbul-rota/genel/betikler/planlayici.js"></script>
+  <link rel="stylesheet" href="/istanbul-rota/tanitim.css">
+</head>
+<body class="rota-sayfasi panel-duzeni">
+  <div class="tanitim-seridi">Tanıtım sürümü. Harita ve rota hesabı çalışır. Yorum, blog ve istatistikler örnektir, kayıt yapılmaz. <a href="https://github.com/hayrunnisacol1-maker/istanbul-rota">Kaynak kod</a></div>
+  
+<header class="site-ust">
+  <a class="marka" href="/istanbul-rota/">İstanbul Rota</a>
+  
+
+<nav class="ana-menu" aria-label="Ana menü">
+  <a class="yalniz-mobil" href="/istanbul-rota/" >Ana sayfa</a>
+  
+    <a href="/istanbul-rota/rota/" aria-current=page>Rota oluştur</a>
+  
+    <a href="/istanbul-rota/harita/" >Harita</a>
+  
+    <a href="/istanbul-rota/duraklar/" >Duraklar</a>
+  
+    <a href="/istanbul-rota/ulasim/" >Ulaşım araçları</a>
+  
+    <a href="/istanbul-rota/blog/" >Gezi blogu</a>
+  
+    <a href="/istanbul-rota/duyurular/" >Duyurular</a>
+  
+    <a href="/istanbul-rota/istatistikler/" >İstatistikler</a>
+  
+  <div class="menu-hesap">
+    <a class="yalniz-mobil" href="/istanbul-rota/sitemap/">Site haritası</a>
+    
+    
+      <a href="/istanbul-rota/profil/" >Profilim</a>
+      <form action="/istanbul-rota/logout/" method="post"><input type="hidden" name="_csrf" value="tanitim"><button>Çıkış</button></form>
+    
+  </div>
+</nav>
+
+  <details class="mobil-menu">
+    <summary>Menü</summary>
+    
+
+<nav class="ana-menu" aria-label="Ana menü">
+  <a class="yalniz-mobil" href="/istanbul-rota/" >Ana sayfa</a>
+  
+    <a href="/istanbul-rota/rota/" aria-current=page>Rota oluştur</a>
+  
+    <a href="/istanbul-rota/harita/" >Harita</a>
+  
+    <a href="/istanbul-rota/duraklar/" >Duraklar</a>
+  
+    <a href="/istanbul-rota/ulasim/" >Ulaşım araçları</a>
+  
+    <a href="/istanbul-rota/blog/" >Gezi blogu</a>
+  
+    <a href="/istanbul-rota/duyurular/" >Duyurular</a>
+  
+    <a href="/istanbul-rota/istatistikler/" >İstatistikler</a>
+  
+  <div class="menu-hesap">
+    <a class="yalniz-mobil" href="/istanbul-rota/sitemap/">Site haritası</a>
+    
+    
+      <a href="/istanbul-rota/profil/" >Profilim</a>
+      <form action="/istanbul-rota/logout/" method="post"><input type="hidden" name="_csrf" value="tanitim"><button>Çıkış</button></form>
+    
+  </div>
+</nav>
+
+  </details>
+</header>
+
+  <main>
+    
+<section id="rota-gecisi" class="rota-gecisi" role="status" aria-live="polite" hidden>
+  <div class="gecis-sahnesi">
+<span class="karakter erkek" aria-hidden="true"></span>
+</div>
+  <p>Rota oluşturuluyor</p>
+</section>
+
+    <section id="planlayici" data-karakter="erkek">
+      <div class="plan-baslik">
+        <h1>İstanbul rotanı planla</h1>
+        <div class="secili-karakter">
+          
+<span class="karakter erkek" aria-hidden="true"></span>
+
+          <p>Yol arkadaşın Kaan<br><a href="/istanbul-rota/">Karakteri değiştir</a></p>
+        </div>
+      </div>
+      <div class="plan-duzeni">
+        <section class="durak-paneli" aria-label="Ziyaret ve rota seçenekleri">
+          <div class="gezi-ayarlari">
+            <fieldset class="bolge-secimi" id="kapsam">
+              <legend class="visually-hidden">Bölge</legend>
+              <label><input type="radio" name="kapsam" value="pilot" checked><span>Tarihi Yarımada</span></label>
+              <label><input type="radio" name="kapsam" value="istanbul"><span>Tüm İstanbul</span></label>
+            </fieldset>
+            <div class="tarih-saat">
+              <label>Tarih <input type="date" id="tarih"></label>
+              <label>Başlangıç <input type="time" id="saat"></label>
+            </div>
+            <div class="rota-baslangic">
+              <button type="button" id="konumu-kullan">Konumumu kullan</button>
+              <button type="button" id="konumu-kaldir" hidden>Konumu kaldır</button>
+              <label class="tarife-secimi"><input type="checkbox" id="tarife-kullan" checked> Tarifeleri hesaba kat</label>
+              <p id="konum-durumu" role="status"></p>
+            </div>
+          </div>
+          <div class="panel-sekmeleri" role="tablist" aria-label="Durak seçimi ve rota">
+            <button type="button" role="tab" id="sekme-duraklar" aria-controls="panel-duraklar" aria-selected="true">Durak seç</button>
+            <button type="button" role="tab" id="sekme-rotam" aria-controls="panel-rotam" aria-selected="false" tabindex="-1">Rotam <span id="rotam-sayisi">0</span></button>
+          </div>
+          <div class="panel-govdesi" id="panel-duraklar" role="tabpanel" aria-labelledby="sekme-duraklar">
+            <div class="durak-suzgeci">
+              <input id="durak-ara" type="search" placeholder="Durak veya bölge ara" aria-label="Durak ara">
+              <div id="tur-suzgeci" role="group" aria-label="Durak türü"></div>
+            </div>
+            <div id="durak-listesi"></div>
+            <div class="kaydirma-ipucu">
+              <span id="durak-araligi"></span>
+              <div>
+                <button type="button" class="ikincil" id="durak-yukari" aria-label="Önceki duraklar">↑</button>
+                <button type="button" class="ikincil" id="durak-asagi" aria-label="Sonraki duraklar">↓</button>
+              </div>
+            </div>
+          </div>
+          <div class="panel-govdesi" id="panel-rotam" role="tabpanel" aria-labelledby="sekme-rotam" hidden>
+            <div class="bos-rota" id="bos-rota">
+              
+<span class="karakter erkek" aria-hidden="true"></span>
+
+              <p><strong>Rotan henüz boş.</strong><br>Gezmek istediğin durakları seç, Kaan sırayla götürsün.</p>
+            </div>
+            <ol id="rotam-listesi"></ol>
+          </div>
+          <div class="rota-dugmeleri">
+            <p id="rota-ozeti" aria-live="polite"></p>
+            <p id="uygulama-durumu" role="status"></p>
+            <button type="button" id="rota-goster">Rotayı hazırla</button>
+            <button type="button" id="rota-oynat" class="ikincil" disabled>Karakteri oynat</button>
+          </div>
+        </section>
+        <section class="harita-paneli" aria-label="Harita ve ziyaret planı">
+          <h2 class="visually-hidden">İstanbul haritası</h2>
+          <div id="istanbul-haritasi" aria-label="İstanbul ziyaret noktaları haritası"></div>
+          <p id="harita-durumu" role="status"></p>
+          <ol id="rota-sonucu" aria-label="Rota planı"></ol>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="site-alt">
+  <span>İstanbul Rota</span>
+  <nav aria-label="Alt menü">
+    <a href="/istanbul-rota/duyurular/">Duyurular</a>
+    <a href="/istanbul-rota/istatistikler/">İstatistikler</a>
+    <a href="/istanbul-rota/sitemap/">Site haritası</a>
+  </nav>
+</footer>
+
+</body>
+</html>

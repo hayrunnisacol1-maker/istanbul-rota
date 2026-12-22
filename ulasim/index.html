@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ulaşım araçları · İstanbul Rota</title>
+  <link rel="stylesheet" href="/istanbul-rota/genel/bicimler/tema.css">
+  <link rel="stylesheet" href="/istanbul-rota/genel/bicimler/sayfa.css">
+  <link rel="stylesheet" href="/istanbul-rota/genel/bicimler/istanbul.css">
+  <link rel="stylesheet" href="/istanbul-rota/tanitim.css">
+  <script type="module" src="/istanbul-rota/tanitim.js"></script>
+</head>
+<body>
+  <div class="tanitim-seridi">Tanıtım sürümü. Harita ve rota hesabı çalışır. Yorum, blog ve istatistikler örnektir, kayıt yapılmaz. <a href="https://github.com/hayrunnisacol1-maker/istanbul-rota">Kaynak kod</a></div>
+  
+<header class="site-ust">
+  <a class="marka" href="/istanbul-rota/">İstanbul Rota</a>
+  
+
+<nav class="ana-menu" aria-label="Ana menü">
+  <a class="yalniz-mobil" href="/istanbul-rota/" >Ana sayfa</a>
+  
+    <a href="/istanbul-rota/rota/" >Rota oluştur</a>
+  
+    <a href="/istanbul-rota/harita/" >Harita</a>
+  
+    <a href="/istanbul-rota/duraklar/" >Duraklar</a>
+  
+    <a href="/istanbul-rota/ulasim/" aria-current=page>Ulaşım araçları</a>
+  
+    <a href="/istanbul-rota/blog/" >Gezi blogu</a>
+  
+    <a href="/istanbul-rota/duyurular/" >Duyurular</a>
+  
+    <a href="/istanbul-rota/istatistikler/" >İstatistikler</a>
+  
+  <div class="menu-hesap">
+    <a class="yalniz-mobil" href="/istanbul-rota/sitemap/">Site haritası</a>
+    
+    
+      <a href="/istanbul-rota/profil/" >Profilim</a>
+      <form action="/istanbul-rota/logout/" method="post"><input type="hidden" name="_csrf" value="tanitim"><button>Çıkış</button></form>
+    
+  </div>
+</nav>
+
+  <details class="mobil-menu">
+    <summary>Menü</summary>
+    
+
+<nav class="ana-menu" aria-label="Ana menü">
+  <a class="yalniz-mobil" href="/istanbul-rota/" >Ana sayfa</a>
+  
+    <a href="/istanbul-rota/rota/" >Rota oluştur</a>
+  
+    <a href="/istanbul-rota/harita/" >Harita</a>
+  
+    <a href="/istanbul-rota/duraklar/" >Duraklar</a>
+  
+    <a href="/istanbul-rota/ulasim/" aria-current=page>Ulaşım araçları</a>
+  
+    <a href="/istanbul-rota/blog/" >Gezi blogu</a>
+  
+    <a href="/istanbul-rota/duyurular/" >Duyurular</a>
+  
+    <a href="/istanbul-rota/istatistikler/" >İstatistikler</a>
+  
+  <div class="menu-hesap">
+    <a class="yalniz-mobil" href="/istanbul-rota/sitemap/">Site haritası</a>
+    
+    
+      <a href="/istanbul-rota/profil/" >Profilim</a>
+      <form action="/istanbul-rota/logout/" method="post"><input type="hidden" name="_csrf" value="tanitim"><button>Çıkış</button></form>
+    
+  </div>
+</nav>
+
+  </details>
+</header>
+
+  <main class="panel-icerik">
+    <div class="panel-baslik"><h1>Ulaşım araçları</h1></div>
+    
+      <form class="filtreler" action="/istanbul-rota/ulasim/">
+        <label>Ulaşım türü <input name="tur" value=""></label>
+        <label>Başlangıç <input name="baslangic" value=""></label>
+        <label>Hedef <input name="hedef" value=""></label>
+        <button>Ara</button>
+      </form>
+      <section class="oneri-bolumu" aria-labelledby="moovit-basligi">
+        <h2 id="moovit-basligi">Moovit hat önerileri</h2>
+        
+        <p>Canlı hat önerileri tanıtım sürümünde yer almaz.</p>
+        
+        <a href="https://moovitapp.com/index/en/public_transit-Istanbul-1563">Moovit İstanbul ulaşım rehberi</a>
+      </section>
+      <h2>Ulaşım hatları</h2>
+      <div class="ulasim-hat-listesi">
+        
+          <details class="hat-karti" data-suz="{&quot;tur&quot;:&quot;Marmaray Banliyö treni Halkalı – Gebze Marmaray&quot;,&quot;baslangic&quot;:&quot;Halkalı Mustafa Kemal Küçükçekmece Florya Florya Akvaryum Yeşilköy Yeşilyurt Ataköy Bakırköy Yenimahalle Zeytinburnu Kazlıçeşme Yenikapı Sirkeci Üsküdar Ayrılık Çeşmesi Söğütlüçeşme Feneryolu Göztepe Erenköy Suadiye Bostancı Küçükyalı İdealtepe Süreyya Plajı Maltepe Cevizli Atalar Başak Kartal Yunus Pendik Kaynarca Tersane Güzelyalı Aydıntepe İçmeler Tuzla Çayırova Fatih Osmangazi Darıca Gebze Pendik Sahili Bostancı Sahili Maltepe Sahili Kartal Sahili&quot;,&quot;hedef&quot;:&quot;Halkalı Mustafa Kemal Küçükçekmece Florya Florya Akvaryum Yeşilköy Yeşilyurt Ataköy Bakırköy Yenimahalle Zeytinburnu Kazlıçeşme Yenikapı Sirkeci Üsküdar Ayrılık Çeşmesi Söğütlüçeşme Feneryolu Göztepe Erenköy Suadiye Bostancı Küçükyalı İdealtepe Süreyya Plajı Maltepe Cevizli Atalar Başak Kartal Yunus Pendik Kaynarca Tersane Güzelyalı Aydıntepe İçmeler Tuzla Çayırova Fatih Osmangazi Darıca Gebze Kartal Sahili Kadıköy Çarşısı Bostancı Sahili Maltepe Sahili&quot;}">
+            <summary>
+              <strong>Marmaray</strong>
+              <span>Halkalı – Gebze</span>
+              <span class="hat-ozeti">Banliyö treni, 43 durak</span>
+            </summary>
+            
+              <h3>Durak sırası</h3>
+              <ol class="ulasim-durak-sirasi">
+                <li>Halkalı</li><li>Mustafa Kemal</li><li>Küçükçekmece</li><li>Florya</li><li>Florya Akvaryum</li><li>Yeşilköy</li><li>Yeşilyurt</li><li>Ataköy</li><li>Bakırköy</li><li>Yenimahalle</li><li>Zeytinburnu</li><li>Kazlıçeşme</li><li>Yenikapı</li><li>Sirkeci</li><li>Üsküdar</li><li>Ayrılık Çeşmesi</li><li>Söğütlüçeşme</li><li>Feneryolu</li><li>Göztepe</li><li>Erenköy</li><li>Suadiye</li><li>Bostancı</li><li>Küçükyalı</li><li>İdealtepe</li><li>Süreyya Plajı</li><li>Maltepe</li><li>Cevizli</li><li>Atalar</li><li>Başak</li><li>Kartal</li><li>Yunus</li><li>Pendik</li><li>Kaynarca</li><li>Tersane</li><li>Güzelyalı</li><li>Aydıntepe</li><li>İçmeler</li><li>Tuzla</li><li>Çayırova</li><li>Fatih</li><li>Osmangazi</li><li>Darıca</li><li>Gebze</li>
+              </ol>
+            
+            <a href="https://www.tcddtasimacilik.gov.tr/marmaray/tr/neredennereye">İşletmeci kaynağı</a>
+            
+            
+            
+            
+              <p>Durak bazında kalkış ve varış saatleri kayıtlı değil.</p>
+            
+          </details>
+        
+          <details class="hat-karti" data-suz="{&quot;tur&quot;:&quot;T1 Tramvayı Tramvay Kabataş – Bağcılar T1 tramvayı&quot;,&quot;baslangic&quot;:&quot;Kabataş Fındıklı-Mimar Sinan Ü. Tophane Karaköy Eminönü Sirkeci Gülhane Sultanahmet Çemberlitaş Beyazıt-Kapalıçarşı Laleli-İstanbul Ü. Aksaray Yusufpaşa Haseki Fındıkzade Çapa-Şehremini Pazartekke Topkapı Cevizlibağ-AÖY Merkezefendi Seyitnizam-Akşemsettin Mithatpaşa Zeytinburnu Mehmet Akif Merter Tekstil Merkezi Güngören Akıncılar Soğanlı Yavuzselim Güneştepe Bağcılar Yerebatan Sarnıcı Zeytinburnu · Merkezefendi&quot;,&quot;hedef&quot;:&quot;Kabataş Fındıklı-Mimar Sinan Ü. Tophane Karaköy Eminönü Sirkeci Gülhane Sultanahmet Çemberlitaş Beyazıt-Kapalıçarşı Laleli-İstanbul Ü. Aksaray Yusufpaşa Haseki Fındıkzade Çapa-Şehremini Pazartekke Topkapı Cevizlibağ-AÖY Merkezefendi Seyitnizam-Akşemsettin Mithatpaşa Zeytinburnu Mehmet Akif Merter Tekstil Merkezi Güngören Akıncılar Soğanlı Yavuzselim Güneştepe Bağcılar Eminönü İskelesi Beyazıt Camii&quot;}">
+            <summary>
+              <strong>T1 Tramvayı</strong>
+              <span>Kabataş – Bağcılar</span>
+              <span class="hat-ozeti">Tramvay, 31 durak</span>
+            </summary>
+            
+              <h3>Durak sırası</h3>
+              <ol class="ulasim-durak-sirasi">
+                <li>Kabataş</li><li>Fındıklı-Mimar Sinan Ü.</li><li>Tophane</li><li>Karaköy</li><li>Eminönü</li><li>Sirkeci</li><li>Gülhane</li><li>Sultanahmet</li><li>Çemberlitaş</li><li>Beyazıt-Kapalıçarşı</li><li>Laleli-İstanbul Ü.</li><li>Aksaray</li><li>Yusufpaşa</li><li>Haseki</li><li>Fındıkzade</li><li>Çapa-Şehremini</li><li>Pazartekke</li><li>Topkapı</li><li>Cevizlibağ-AÖY</li><li>Merkezefendi</li><li>Seyitnizam-Akşemsettin</li><li>Mithatpaşa</li><li>Zeytinburnu</li><li>Mehmet Akif</li><li>Merter Tekstil Merkezi</li><li>Güngören</li><li>Akıncılar</li><li>Soğanlı</li><li>Yavuzselim</li><li>Güneştepe</li><li>Bağcılar</li>
+              </ol>
+            
+            <a href="https://www.metro.istanbul/Hatlarimiz/HatDetay?hat=T1">İşletmeci kaynağı</a>
+            
+            
+            
+            
+              <p>Durak bazında kalkış ve varış saatleri kayıtlı değil.</p>
+            
+          </details>
+        
+          <details class="hat-karti" data-suz="{&quot;tur&quot;:&quot;T3 Tramvayı Tramvay Kadıköy – Moda ring hattı T3 tramvayı&quot;,&quot;baslangic&quot;:&quot;Kadıköy İDO İskele Camii Çarşı Altıyol Bahariye Kilise Moda İlkokulu Moda Rızapaşa Mühürdar Damga Sokak Kadıköy İskelesi&quot;,&quot;hedef&quot;:&quot;Kadıköy İDO İskele Camii Çarşı Altıyol Bahariye Kilise Moda İlkokulu Moda Rızapaşa Mühürdar Damga Sokak Kadıköy · Moda&quot;}">
+            <summary>
+              <strong>T3 Tramvayı</strong>
+              <span>Kadıköy – Moda ring hattı</span>
+              <span class="hat-ozeti">Tramvay, 11 durak</span>
+            </summary>
+            
+              <h3>Durak sırası</h3>
+              <ol class="ulasim-durak-sirasi">
+                <li>Kadıköy İDO</li><li>İskele Camii</li><li>Çarşı</li><li>Altıyol</li><li>Bahariye</li><li>Kilise</li><li>Moda İlkokulu</li><li>Moda</li><li>Rızapaşa</li><li>Mühürdar</li><li>Damga Sokak</li>
+              </ol>
+            
+            <a href="https://www.metro.istanbul/Hatlarimiz/HatDetay?hat=T3">İşletmeci kaynağı</a>
+            <p><a href="https://www.metro.istanbul/MetroIstanbulBuzPateni2024/duyuru/detay/t3-kadikoy-moda-tramvay-hattinda-sefer-duzenlemesi-250926">T3 güzergâh düzenlemesi duyurusu</a></p>
+            
+            
+            
+              <p>Durak bazında kalkış ve varış saatleri kayıtlı değil.</p>
+            
+          </details>
+        
+          <details class="hat-karti" data-suz="{&quot;tur&quot;:&quot;T5 Tramvayı Tramvay Eminönü – Alibeyköy Cep Otogarı T5 tramvayı&quot;,&quot;baslangic&quot;:&quot;Eminönü Küçükpazar Cibali Fener Balat Ayvansaray Feshane Eyüpsultan Teleferik Eyüpsultan Devlet Hastanesi Silahtarağa Mahallesi Üniversite Alibeyköy Merkez Alibeyköy Metro Alibeyköy Cep Otogarı İstanbul Tarihi Kıyıları&quot;,&quot;hedef&quot;:&quot;Eminönü Küçükpazar Cibali Fener Balat Ayvansaray Feshane Eyüpsultan Teleferik Eyüpsultan Devlet Hastanesi Silahtarağa Mahallesi Üniversite Alibeyköy Merkez Alibeyköy Metro Alibeyköy Cep Otogarı Tarihi Balat&quot;}">
+            <summary>
+              <strong>T5 Tramvayı</strong>
+              <span>Eminönü – Alibeyköy Cep Otogarı</span>
+              <span class="hat-ozeti">Tramvay, 14 durak</span>
+            </summary>
+            
+              <h3>Durak sırası</h3>
+              <ol class="ulasim-durak-sirasi">
+                <li>Eminönü</li><li>Küçükpazar</li><li>Cibali</li><li>Fener</li><li>Balat</li><li>Ayvansaray</li><li>Feshane</li><li>Eyüpsultan Teleferik</li><li>Eyüpsultan Devlet Hastanesi</li><li>Silahtarağa Mahallesi</li><li>Üniversite</li><li>Alibeyköy Merkez</li><li>Alibeyköy Metro</li><li>Alibeyköy Cep Otogarı</li>
+              </ol>
+            
+            <a href="https://www.metro.istanbul/Hatlarimiz/HatDetay?hat=T5">İşletmeci kaynağı</a>
+            
+            
+            
+            
+              <p>Durak bazında kalkış ve varış saatleri kayıtlı değil.</p>
+            
+          </details>
+        
+          <details class="hat-karti" data-suz="{&quot;tur&quot;:&quot;F2 Tarihî Tünel Füniküler Karaköy – Beyoğlu F2 Tarihî Tünel&quot;,&quot;baslangic&quot;:&quot;Karaköy Beyoğlu Karaköy İskelesi&quot;,&quot;hedef&quot;:&quot;Karaköy Beyoğlu Beyoğlu · Tünel · İstiklal Caddesi&quot;}">
+            <summary>
+              <strong>F2 Tarihî Tünel</strong>
+              <span>Karaköy – Beyoğlu</span>
+              <span class="hat-ozeti">Füniküler, 2 durak</span>
+            </summary>
+            
+              <h3>Durak sırası</h3>
+              <ol class="ulasim-durak-sirasi">
+                <li>Karaköy</li><li>Beyoğlu</li>
+              </ol>
+            
+            <a href="https://www.metro.istanbul/Content/assets/uploaded/%C4%B0stanbul%20Rayl%C4%B1%20Sistemler%20Haritas%C4%B1.pdf">İşletmeci kaynağı</a>
+            
+            
+            
+            
+              <p>Durak bazında kalkış ve varış saatleri kayıtlı değil.</p>
+            
+          </details>
+        
+          <details class="hat-karti" data-suz="{&quot;tur&quot;:&quot;Kadıköy – Karaköy – Eminönü Vapur  Kadıköy–Karaköy vapuru Kadıköy–Eminönü vapuru&quot;,&quot;baslangic&quot;:&quot;Kadıköy Karaköy Eminönü Kadıköy İskelesi Kadıköy İskelesi&quot;,&quot;hedef&quot;:&quot;Kadıköy Karaköy Eminönü Karaköy İskelesi Eminönü İskelesi&quot;}">
+            <summary>
+              <strong>Kadıköy – Karaköy – Eminönü</strong>
+              
+              <span class="hat-ozeti">Vapur, 3 durak</span>
+            </summary>
+            
+              <h3>Durak sırası</h3>
+              <ol class="ulasim-durak-sirasi">
+                <li>Kadıköy</li><li>Karaköy</li><li>Eminönü</li>
+              </ol>
+            
+            <a href="https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/istanbul-ici-hatlar/kadikoy-karakoy-eminonu-163">İşletmeci kaynağı</a>
+            
+            
+            
+              <details class="ulasim-tarife">
+                <summary>Kadıköy İskelesi → Karaköy İskelesi · 3 kayıtlı sefer</summary>
+                
+<div class="ulasim-tarife-kaydir">
+  <table>
+    <thead><tr>
+      <th scope="col">Kalkış · Kadıköy İskelesi</th>
+      <th scope="col">Varış · Karaköy İskelesi</th>
+      <th scope="col">Hizmet günü / tarih</th>
+    </tr></thead>
+    <tbody>
+      
+        
+        <tr>
+          <td>07:00</td>
+          <td>07:20</td>
+          <td>Gün bilgisi yok</td>
+        </tr>
+      
+        
+        <tr>
+          <td>07:20</td>
+          <td>07:40</td>
+          <td>Gün bilgisi yok</td>
+        </tr>
+      
+        
+        <tr>
+          <td>09:00</td>
+          <td>09:25</td>
+          <td>Gün bilgisi yok</td>
+        </tr>
+      
+    </tbody>
+  </table>
+</div>
+
+              </details>
+            
+            
+          </details>
+        
+          <details class="hat-karti" data-suz="{&quot;tur&quot;:&quot;Üsküdar – Karaköy – Eminönü Vapur  Üsküdar–Eminönü vapuru&quot;,&quot;baslangic&quot;:&quot;Üsküdar Karaköy Eminönü Üsküdar İskelesi&quot;,&quot;hedef&quot;:&quot;Üsküdar Karaköy Eminönü Eminönü İskelesi&quot;}">
+            <summary>
+              <strong>Üsküdar – Karaköy – Eminönü</strong>
+              
+              <span class="hat-ozeti">Vapur, 3 durak</span>
+            </summary>
+            
+              <h3>Durak sırası</h3>
+              <ol class="ulasim-durak-sirasi">
+                <li>Üsküdar</li><li>Karaköy</li><li>Eminönü</li>
+              </ol>
+            
+            <a href="https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/istanbul-ici-hatlar/kadikoy-uskudar-164">İşletmeci kaynağı</a>
+            
+            
+            
+            
+              <p>Durak bazında kalkış ve varış saatleri kayıtlı değil.</p>
+            
+          </details>
+        
+          <details class="hat-karti" data-suz="{&quot;tur&quot;:&quot;Salacak – Kız Kulesi Tekne  Salacak–Kız Kulesi teknesi&quot;,&quot;baslangic&quot;:&quot;Salacak Kız Kulesi Salacak Kız Kulesi İskelesi&quot;,&quot;hedef&quot;:&quot;Salacak Kız Kulesi Kız Kulesi&quot;}">
+            <summary>
+              <strong>Salacak – Kız Kulesi</strong>
+              
+              <span class="hat-ozeti">Tekne, 2 durak</span>
+            </summary>
+            
+              <h3>Durak sırası</h3>
+              <ol class="ulasim-durak-sirasi">
+                <li>Salacak</li><li>Kız Kulesi</li>
+              </ol>
+            
+            <a href="https://kizkulesi.gov.tr/ziyaret">İşletmeci kaynağı</a>
+            
+            
+            
+            
+              <p>Durak bazında kalkış ve varış saatleri kayıtlı değil.</p>
+            
+          </details>
+        
+          <details class="hat-karti" data-suz="{&quot;tur&quot;:&quot;Karaköy – Kız Kulesi Tekne  Karaköy–Kız Kulesi teknesi&quot;,&quot;baslangic&quot;:&quot;Karaköy Kız Kulesi Karaköy İskelesi&quot;,&quot;hedef&quot;:&quot;Karaköy Kız Kulesi Kız Kulesi&quot;}">
+            <summary>
+              <strong>Karaköy – Kız Kulesi</strong>
+              
+              <span class="hat-ozeti">Tekne, 2 durak</span>
+            </summary>
+            
+              <h3>Durak sırası</h3>
+              <ol class="ulasim-durak-sirasi">
+                <li>Karaköy</li><li>Kız Kulesi</li>
+              </ol>
+            
+            <a href="https://kizkulesi.gov.tr/ziyaret">İşletmeci kaynağı</a>
+            
+            
+            
+            
+              <p>Durak bazında kalkış ve varış saatleri kayıtlı değil.</p>
+            
+          </details>
+        
+          <details class="hat-karti" data-suz="{&quot;tur&quot;:&quot;Üsküdar üzerinden kara ulaşımı  &quot;,&quot;baslangic&quot;:&quot;Üsküdar İskelesi&quot;,&quot;hedef&quot;:&quot;Beylerbeyi Sarayı&quot;}">
+            <summary>
+              <strong>Üsküdar üzerinden kara ulaşımı</strong>
+              
+              
+            </summary>
+            
+              <p>Bu kayıt için işletmeci hattı belirlenmemiş. Aşağıda kayıtlı bağlantılar yer alıyor.</p>
+              <ul>
+                
+                  <li>Üsküdar İskelesi → Beylerbeyi Sarayı</li>
+                
+              </ul>
+            
+            
+            
+            
+            
+            
+              <p>Durak bazında kalkış ve varış saatleri kayıtlı değil.</p>
+            
+          </details>
+        
+      </div>
+      
+    
+  </main>
+  <footer class="site-alt">
+  <span>İstanbul Rota</span>
+  <nav aria-label="Alt menü">
+    <a href="/istanbul-rota/duyurular/">Duyurular</a>
+    <a href="/istanbul-rota/istatistikler/">İstatistikler</a>
+    <a href="/istanbul-rota/sitemap/">Site haritası</a>
+  </nav>
+</footer>
+
+</body>
+</html>

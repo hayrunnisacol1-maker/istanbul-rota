@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Durakları keşfet · İstanbul Rota</title>
+  <link rel="stylesheet" href="/istanbul-rota/genel/bicimler/tema.css">
+  <link rel="stylesheet" href="/istanbul-rota/genel/bicimler/sayfa.css">
+  <link rel="stylesheet" href="/istanbul-rota/genel/bicimler/istanbul.css">
+  <link rel="stylesheet" href="/istanbul-rota/tanitim.css">
+  <script type="module" src="/istanbul-rota/tanitim.js"></script>
+</head>
+<body>
+  <div class="tanitim-seridi">Tanıtım sürümü. Harita ve rota hesabı çalışır. Yorum, blog ve istatistikler örnektir, kayıt yapılmaz. <a href="https://github.com/hayrunnisacol1-maker/istanbul-rota">Kaynak kod</a></div>
+  
+<header class="site-ust">
+  <a class="marka" href="/istanbul-rota/">İstanbul Rota</a>
+  
+
+<nav class="ana-menu" aria-label="Ana menü">
+  <a class="yalniz-mobil" href="/istanbul-rota/" >Ana sayfa</a>
+  
+    <a href="/istanbul-rota/rota/" >Rota oluştur</a>
+  
+    <a href="/istanbul-rota/harita/" >Harita</a>
+  
+    <a href="/istanbul-rota/duraklar/" aria-current=page>Duraklar</a>
+  
+    <a href="/istanbul-rota/ulasim/" >Ulaşım araçları</a>
+  
+    <a href="/istanbul-rota/blog/" >Gezi blogu</a>
+  
+    <a href="/istanbul-rota/duyurular/" >Duyurular</a>
+  
+    <a href="/istanbul-rota/istatistikler/" >İstatistikler</a>
+  
+  <div class="menu-hesap">
+    <a class="yalniz-mobil" href="/istanbul-rota/sitemap/">Site haritası</a>
+    
+    
+      <a href="/istanbul-rota/profil/" >Profilim</a>
+      <form action="/istanbul-rota/logout/" method="post"><input type="hidden" name="_csrf" value="tanitim"><button>Çıkış</button></form>
+    
+  </div>
+</nav>
+
+  <details class="mobil-menu">
+    <summary>Menü</summary>
+    
+
+<nav class="ana-menu" aria-label="Ana menü">
+  <a class="yalniz-mobil" href="/istanbul-rota/" >Ana sayfa</a>
+  
+    <a href="/istanbul-rota/rota/" >Rota oluştur</a>
+  
+    <a href="/istanbul-rota/harita/" >Harita</a>
+  
+    <a href="/istanbul-rota/duraklar/" aria-current=page>Duraklar</a>
+  
+    <a href="/istanbul-rota/ulasim/" >Ulaşım araçları</a>
+  
+    <a href="/istanbul-rota/blog/" >Gezi blogu</a>
+  
+    <a href="/istanbul-rota/duyurular/" >Duyurular</a>
+  
+    <a href="/istanbul-rota/istatistikler/" >İstatistikler</a>
+  
+  <div class="menu-hesap">
+    <a class="yalniz-mobil" href="/istanbul-rota/sitemap/">Site haritası</a>
+    
+    
+      <a href="/istanbul-rota/profil/" >Profilim</a>
+      <form action="/istanbul-rota/logout/" method="post"><input type="hidden" name="_csrf" value="tanitim"><button>Çıkış</button></form>
+    
+  </div>
+</nav>
+
+  </details>
+</header>
+
+  <main class="panel-icerik">
+    <div class="panel-baslik"><h1>Durakları keşfet</h1></div>
+    
+      <form class="filtreler" action="/istanbul-rota/duraklar/">
+        <label>Durak adı <input name="q" type="search" value=""></label>
+        <label>Kategori <input name="kategori" value=""></label>
+        <label>Konum <input name="bolge" value=""></label>
+        <button>Ara</button>
+      </form>
+      <div class="katalog-izgara">
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;Ayasofya&quot;,&quot;kategori&quot;:&quot;cami&quot;,&quot;bolge&quot;:&quot;Tarihi Yarımada&quot;}">
+            <a href="/istanbul-rota/durak/ayasofya/">
+              
+                <img data-tur="cami" src="https://commons.wikimedia.org/wiki/Special:FilePath/Hagia%20Sophia%20Mars%202013.jpg?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>Ayasofya</h2><small>Tarihi Yarımada</small><p>İbadet alanı ve ziyaretçi güzergâhı için farklı giriş koşulları olabilir.</p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;Beşiktaş Meydanı&quot;,&quot;kategori&quot;:&quot;semt&quot;,&quot;bolge&quot;:&quot;Beşiktaş&quot;}">
+            <a href="/istanbul-rota/durak/besiktas-meydani/">
+              
+                <img data-tur="semt" src="https://commons.wikimedia.org/wiki/Special:FilePath/Be%C5%9Fikta%C5%9F%20Barbaros%20Square%20in%20April%202026.jpg?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>Beşiktaş Meydanı</h2><small>Beşiktaş</small><p>Beşiktaş Meydanı, İstanbul gezisi için yaklaşık bir başlangıç noktasıdır. Sokaklar ve çevredeki işletmeler farklı erişim koşu</p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;Beyazıt Camii&quot;,&quot;kategori&quot;:&quot;cami&quot;,&quot;bolge&quot;:&quot;Tarihi Yarımada&quot;}">
+            <a href="/istanbul-rota/durak/beyazit-camii/">
+              
+                <img data-tur="cami" src="https://commons.wikimedia.org/wiki/Special:FilePath/Istanbul%20PB096694raw%20(4119110571).jpg?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>Beyazıt Camii</h2><small>Tarihi Yarımada</small><p>Ziyaret namaz sırasında kısıtlanabilir.</p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;Beylerbeyi Sarayı&quot;,&quot;kategori&quot;:&quot;saray&quot;,&quot;bolge&quot;:&quot;Anadolu Yakası&quot;}">
+            <a href="/istanbul-rota/durak/beylerbeyi-sarayi/">
+              
+                <img data-tur="saray" src="https://commons.wikimedia.org/wiki/Special:FilePath/Beylerbeyi%20Saray%C4%B1%20(08072023)%20-%2053031526059.jpg?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>Beylerbeyi Sarayı</h2><small>Anadolu Yakası</small><p>Pazartesi kapalı.</p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;Beyoğlu · Galatasaray Meydanı&quot;,&quot;kategori&quot;:&quot;semt&quot;,&quot;bolge&quot;:&quot;Karaköy ve Beyoğlu&quot;}">
+            <a href="/istanbul-rota/durak/beyoglu-galatasaray-meydani/">
+              
+                <img data-tur="semt" src="https://commons.wikimedia.org/wiki/Special:FilePath/Galatasaray%20Square%20and%20Ist%C4%B1klal%20Avenue%20during%20a%20curfew.jpg?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>Beyoğlu · Galatasaray Meydanı</h2><small>Karaköy ve Beyoğlu</small><p>Beyoğlu · Galatasaray Meydanı, İstanbul gezisi için yaklaşık bir başlangıç noktasıdır. Sokaklar ve çevredeki işletmeler farkl</p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;Beyoğlu · Tünel · İstiklal Caddesi&quot;,&quot;kategori&quot;:&quot;semt&quot;,&quot;bolge&quot;:&quot;Karaköy ve Beyoğlu&quot;}">
+            <a href="/istanbul-rota/durak/beyoglu-tunel-istiklal-caddesi/">
+              
+                <img data-tur="semt" src="https://commons.wikimedia.org/wiki/Special:FilePath/Istiklal%20Avenue%20in%20Istanbul%20-%20Turkey.jpg?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>Beyoğlu · Tünel · İstiklal Caddesi</h2><small>Karaköy ve Beyoğlu</small><p>Başlangıç noktası Tünel Meydanı.</p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;Bostancı Sahili&quot;,&quot;kategori&quot;:&quot;semt&quot;,&quot;bolge&quot;:&quot;Anadolu Yakası&quot;}">
+            <a href="/istanbul-rota/durak/bostanci-sahili/">
+              
+                <img data-tur="semt" src="https://commons.wikimedia.org/wiki/Special:FilePath/Bostanc%C4%B1%20Sahili.jpg?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>Bostancı Sahili</h2><small>Anadolu Yakası</small><p>Bostancı Sahili, İstanbul gezisi için yaklaşık bir başlangıç noktasıdır. Sokaklar ve çevredeki işletmeler farklı erişim koşul</p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;Caddebostan Sahili&quot;,&quot;kategori&quot;:&quot;sahil&quot;,&quot;bolge&quot;:&quot;Anadolu Yakası&quot;}">
+            <a href="/istanbul-rota/durak/caddebostan-sahili/">
+              
+                <img data-tur="sahil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Caddebostan%20beach.jpg?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>Caddebostan Sahili</h2><small>Anadolu Yakası</small><p>Marmara kıyısında yürüyüş, bisiklet ve açık hava molası için sahil parkı.</p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;Dolmabahçe Sarayı&quot;,&quot;kategori&quot;:&quot;saray&quot;,&quot;bolge&quot;:&quot;Beşiktaş&quot;}">
+            <a href="/istanbul-rota/durak/dolmabahce-sarayi/">
+              
+                <img data-tur="saray" src="https://commons.wikimedia.org/wiki/Special:FilePath/Palacio%20de%20Dolmabah%C3%A7e%2C%20Estambul%2C%20Turqu%C3%ADa%2C%202024-09-29%2C%20DD%2024.jpg?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>Dolmabahçe Sarayı</h2><small>Beşiktaş</small><p>Pazartesi kapalı. 10 Kasım pazartesiye denk geldiğinde ziyarete açık.</p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;Fenerbahçe Parkı&quot;,&quot;kategori&quot;:&quot;park&quot;,&quot;bolge&quot;:&quot;Anadolu Yakası&quot;}">
+            <a href="/istanbul-rota/durak/fenerbahce-parki/">
+              
+                <img data-tur="park" src="https://commons.wikimedia.org/wiki/Special:FilePath/Fenerbahce%20Park%2005351.jpg?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>Fenerbahçe Parkı</h2><small>Anadolu Yakası</small><p>Fenerbahçe yarımadasında deniz manzaralı yürüyüş ve dinlenme alanı.</p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;Galata Kulesi&quot;,&quot;kategori&quot;:&quot;kule&quot;,&quot;bolge&quot;:&quot;Karaköy ve Beyoğlu&quot;}">
+            <a href="/istanbul-rota/durak/galata-kulesi/">
+              
+                <img data-tur="kule" src="https://commons.wikimedia.org/wiki/Special:FilePath/Galata%20Tower%20January%202015.JPG?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>Galata Kulesi</h2><small>Karaköy ve Beyoğlu</small><p>Gündüz ve gece ziyaret koşulları farklı olabilir.</p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;Göztepe 60. Yıl Parkı&quot;,&quot;kategori&quot;:&quot;park&quot;,&quot;bolge&quot;:&quot;Anadolu Yakası&quot;}">
+            <a href="/istanbul-rota/durak/goztepe-60-yil-parki/">
+              
+                <img data-tur="park" src="https://commons.wikimedia.org/wiki/Special:FilePath/G%C3%B6ztepe%20Park%20seen%20from%20Ba%C4%9Fdat%20Street%20entrance.jpg?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>Göztepe 60. Yıl Parkı</h2><small>Anadolu Yakası</small><p>Bağdat Caddesi yakınında gezinti yolları ve mevsimlik çiçekleriyle bir kent parkı.</p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;Haliç · Metro Köprüsü&quot;,&quot;kategori&quot;:&quot;semt&quot;,&quot;bolge&quot;:&quot;Haliç ve Balat&quot;}">
+            <a href="/istanbul-rota/durak/halic-metro-koprusu/">
+              
+                <img data-tur="semt" src="https://commons.wikimedia.org/wiki/Special:FilePath/GoldenHornMetroBridge%2009.JPG?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>Haliç · Metro Köprüsü</h2><small>Haliç ve Balat</small><p>Haliç · Metro Köprüsü, İstanbul gezisi için yaklaşık bir başlangıç noktasıdır. Sokaklar ve çevredeki işletmeler farklı erişim</p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;İstanbul Arkeoloji Müzeleri&quot;,&quot;kategori&quot;:&quot;muze&quot;,&quot;bolge&quot;:&quot;Tarihi Yarımada&quot;}">
+            <a href="/istanbul-rota/durak/istanbul-arkeoloji-muzeleri/">
+              
+                <img data-tur="muze" src="https://commons.wikimedia.org/wiki/Special:FilePath/Istanbul%20Museum%20interior%20March%202008pano.jpg?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>İstanbul Arkeoloji Müzeleri</h2><small>Tarihi Yarımada</small><p>Geçici kapanışlar için müzenin duyurularını kontrol et.</p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;İstanbul Modern&quot;,&quot;kategori&quot;:&quot;muze&quot;,&quot;bolge&quot;:&quot;Karaköy ve Beyoğlu&quot;}">
+            <a href="/istanbul-rota/durak/istanbul-modern/">
+              
+                <img data-tur="muze" src="https://commons.wikimedia.org/wiki/Special:FilePath/Exterior%20of%20Istanbul%20Modern.jpg?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>İstanbul Modern</h2><small>Karaköy ve Beyoğlu</small><p>Dini bayramların ilk günü kapalı. Bayram tarihini kaynaktan kontrol et.</p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;İstanbul Tarihi Kıyıları&quot;,&quot;kategori&quot;:&quot;semt&quot;,&quot;bolge&quot;:&quot;Haliç ve Balat&quot;}">
+            <a href="/istanbul-rota/durak/istanbul-tarihi-kiyilari/">
+              
+                <img data-tur="semt" src="https://commons.wikimedia.org/wiki/Special:FilePath/Cuerno%20de%20Oro%2C%20Estambul%2C%20Turqu%C3%ADa%2C%202024-09-29%2C%20DD%2057-59%20HDR.jpg?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>İstanbul Tarihi Kıyıları</h2><small>Haliç ve Balat</small><p>Başlangıç noktası Eminönü kıyısı. Süleymaniye ve Karaköy ayrı durak olarak seçilebilir.</p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;Kadıköy · Moda&quot;,&quot;kategori&quot;:&quot;semt&quot;,&quot;bolge&quot;:&quot;Anadolu Yakası&quot;}">
+            <a href="/istanbul-rota/durak/kadikoy-moda/">
+              
+                <img data-tur="semt" src="https://commons.wikimedia.org/wiki/Special:FilePath/2021%2009%2015%20Moda%20Iskelesi.jpg?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>Kadıköy · Moda</h2><small>Anadolu Yakası</small><p>Başlangıç noktası Moda sahili.</p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;Kadıköy Çarşısı&quot;,&quot;kategori&quot;:&quot;semt&quot;,&quot;bolge&quot;:&quot;Anadolu Yakası&quot;}">
+            <a href="/istanbul-rota/durak/kadikoy-carsisi/">
+              
+                <img data-tur="semt" src="https://commons.wikimedia.org/wiki/Special:FilePath/Kadikoy%20Carsi.JPG?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>Kadıköy Çarşısı</h2><small>Anadolu Yakası</small><p>Kadıköy Çarşısı, İstanbul gezisi için yaklaşık bir başlangıç noktasıdır. Sokaklar ve çevredeki işletmeler farklı erişim koşul</p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;Karaköy Meydanı&quot;,&quot;kategori&quot;:&quot;semt&quot;,&quot;bolge&quot;:&quot;Karaköy ve Beyoğlu&quot;}">
+            <a href="/istanbul-rota/durak/karakoy-meydani/">
+              
+                <img data-tur="semt" src="https://commons.wikimedia.org/wiki/Special:FilePath/Galata%20Bridge%20and%20view%20of%20Karakoy.jpg?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>Karaköy Meydanı</h2><small>Karaköy ve Beyoğlu</small><p>Karaköy Meydanı, İstanbul gezisi için yaklaşık bir başlangıç noktasıdır. Sokaklar ve çevredeki işletmeler farklı erişim koşul</p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;Kartal Sahili&quot;,&quot;kategori&quot;:&quot;semt&quot;,&quot;bolge&quot;:&quot;Anadolu Yakası&quot;}">
+            <a href="/istanbul-rota/durak/kartal-sahili/">
+              
+                <img data-tur="semt" src="https://commons.wikimedia.org/wiki/Special:FilePath/Kartal%20sahil.jpg?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>Kartal Sahili</h2><small>Anadolu Yakası</small><p>Kartal Sahili, İstanbul gezisi için yaklaşık bir başlangıç noktasıdır. Sokaklar ve çevredeki işletmeler farklı erişim koşulla</p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;Kız Kulesi&quot;,&quot;kategori&quot;:&quot;kule&quot;,&quot;bolge&quot;:&quot;Anadolu Yakası&quot;}">
+            <a href="/istanbul-rota/durak/kiz-kulesi/">
+              
+                <img data-tur="kule" src="https://commons.wikimedia.org/wiki/Special:FilePath/Maiden&#39;s%20Tower%20in%20November%202023.jpg?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>Kız Kulesi</h2><small>Anadolu Yakası</small><p>Karaköy veya Salacak’tan tekneyle gidilir. Hava koşulları seferleri değiştirebilir.</p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;Kuruçeşme Sahili&quot;,&quot;kategori&quot;:&quot;semt&quot;,&quot;bolge&quot;:&quot;Beşiktaş&quot;}">
+            <a href="/istanbul-rota/durak/kurucesme-sahili/">
+              
+                <img data-tur="semt" src="https://commons.wikimedia.org/wiki/Special:FilePath/2021%2009%2029%20Galatasaray%20Adasi.jpg?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>Kuruçeşme Sahili</h2><small>Beşiktaş</small><p>Kuruçeşme Sahili, İstanbul gezisi için yaklaşık bir başlangıç noktasıdır. Sokaklar ve çevredeki işletmeler farklı erişim koşu</p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;Küçükçekmece Sahili&quot;,&quot;kategori&quot;:&quot;semt&quot;,&quot;bolge&quot;:&quot;Avrupa Yakası&quot;}">
+            <a href="/istanbul-rota/durak/kucukcekmece-sahili/">
+              
+                <img data-tur="semt" src="https://commons.wikimedia.org/wiki/Special:FilePath/Lake%20K%C3%BC%C3%A7%C3%BCk%C3%A7ekmece%20from%20Shore.jpg?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>Küçükçekmece Sahili</h2><small>Avrupa Yakası</small><p>Küçükçekmece Sahili, İstanbul gezisi için yaklaşık bir başlangıç noktasıdır. Sokaklar ve çevredeki işletmeler farklı erişim k</p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;Küçüksu Kasrı&quot;,&quot;kategori&quot;:&quot;saray&quot;,&quot;bolge&quot;:&quot;Anadolu Yakası&quot;}">
+            <a href="/istanbul-rota/durak/kucuksu-kasri/">
+              
+                <img data-tur="saray" src="https://commons.wikimedia.org/wiki/Special:FilePath/Istanbul%20K%C3%BC%C3%A7%C3%BCksu%20Palace%20(239058277).jpeg?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>Küçüksu Kasrı</h2><small>Anadolu Yakası</small><p>Kasrın ve mesire alanının ziyaret koşulları farklıdır.</p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;Maçka Demokrasi Parkı&quot;,&quot;kategori&quot;:&quot;park&quot;,&quot;bolge&quot;:&quot;Beşiktaş&quot;}">
+            <a href="/istanbul-rota/durak/macka-demokrasi-parki/">
+              
+                <img data-tur="park" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ma%C3%A7ka%20Demokrasi%20Park%C4%B1%2C%20October%202021%20(1).jpg?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>Maçka Demokrasi Parkı</h2><small>Beşiktaş</small><p>Maçka Vadisi’nde eğimli yürüyüş yolları ve yeşil alanları olan park.</p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;Maltepe Sahili&quot;,&quot;kategori&quot;:&quot;semt&quot;,&quot;bolge&quot;:&quot;Anadolu Yakası&quot;}">
+            <a href="/istanbul-rota/durak/maltepe-sahili/">
+              
+                <img data-tur="semt" src="https://commons.wikimedia.org/wiki/Special:FilePath/Maltepe%20Sahil%20Park%C4%B1%20Maltepe%20%C4%B0stanbul.jpg?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>Maltepe Sahili</h2><small>Anadolu Yakası</small><p>Maltepe Sahili, İstanbul gezisi için yaklaşık bir başlangıç noktasıdır. Sokaklar ve çevredeki işletmeler farklı erişim koşull</p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;Mısır Çarşısı&quot;,&quot;kategori&quot;:&quot;muze&quot;,&quot;bolge&quot;:&quot;Tarihi Yarımada&quot;}">
+            <a href="/istanbul-rota/durak/misir-carsisi/">
+              
+                <img data-tur="muze" src="https://commons.wikimedia.org/wiki/Special:FilePath/Spice%20Bazaar%20Istanbul%20Feb%202020%2C%20img%202.jpg?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>Mısır Çarşısı</h2><small>Tarihi Yarımada</small><p>Eminönü. Dükkânların saatleri farklı olabilir.</p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;Müze Gazhane&quot;,&quot;kategori&quot;:&quot;muze&quot;,&quot;bolge&quot;:&quot;Anadolu Yakası&quot;}">
+            <a href="/istanbul-rota/durak/muze-gazhane/">
+              
+                <img data-tur="muze" src="https://commons.wikimedia.org/wiki/Special:FilePath/M%C3%BCze%20Gazhane%20(11).jpg?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>Müze Gazhane</h2><small>Anadolu Yakası</small><p>Hasanpaşa’da sergiler ve kültür etkinlikleri için ziyaret edilebilen merkez.</p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;Ortaköy Meydanı&quot;,&quot;kategori&quot;:&quot;semt&quot;,&quot;bolge&quot;:&quot;Beşiktaş&quot;}">
+            <a href="/istanbul-rota/durak/ortakoy-meydani/">
+              
+                <img data-tur="semt" src="https://commons.wikimedia.org/wiki/Special:FilePath/OrtakoyIstanbul.jpg?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>Ortaköy Meydanı</h2><small>Beşiktaş</small><p>Ortaköy Meydanı, İstanbul gezisi için yaklaşık bir başlangıç noktasıdır. Sokaklar ve çevredeki işletmeler farklı erişim koşul</p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;Pendik Sahili&quot;,&quot;kategori&quot;:&quot;semt&quot;,&quot;bolge&quot;:&quot;Anadolu Yakası&quot;}">
+            <a href="/istanbul-rota/durak/pendik-sahili/">
+              
+                <img data-tur="semt" src="https://commons.wikimedia.org/wiki/Special:FilePath/Pendik-Sahilyolu.jpg?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>Pendik Sahili</h2><small>Anadolu Yakası</small><p>Pendik Sahili, İstanbul gezisi için yaklaşık bir başlangıç noktasıdır. Sokaklar ve çevredeki işletmeler farklı erişim koşulla</p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;Pera Müzesi&quot;,&quot;kategori&quot;:&quot;muze&quot;,&quot;bolge&quot;:&quot;Karaköy ve Beyoğlu&quot;}">
+            <a href="/istanbul-rota/durak/pera-muzesi/">
+              
+                <img data-tur="muze" src="https://commons.wikimedia.org/wiki/Special:FilePath/Istanbul%20Beyoglu%20Pera%20museum.jpg?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>Pera Müzesi</h2><small>Karaköy ve Beyoğlu</small><p></p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;Sultan Ahmet Camii&quot;,&quot;kategori&quot;:&quot;cami&quot;,&quot;bolge&quot;:&quot;Tarihi Yarımada&quot;}">
+            <a href="/istanbul-rota/durak/sultan-ahmet-camii/">
+              
+                <img data-tur="cami" src="https://commons.wikimedia.org/wiki/Special:FilePath/Exterior%20of%20Sultan%20Ahmed%20I%20Mosque%20in%20Istanbul%2C%20Turkey%20002.jpg?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>Sultan Ahmet Camii</h2><small>Tarihi Yarımada</small><p>Ziyaret namaz sırasında kısıtlanabilir.</p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;Süleymaniye Camii&quot;,&quot;kategori&quot;:&quot;cami&quot;,&quot;bolge&quot;:&quot;Tarihi Yarımada&quot;}">
+            <a href="/istanbul-rota/durak/suleymaniye-camii/">
+              
+                <img data-tur="cami" src="https://commons.wikimedia.org/wiki/Special:FilePath/S%C3%BCleymaniyeMosqueIstanbul%20(cropped).jpg?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>Süleymaniye Camii</h2><small>Tarihi Yarımada</small><p>Ziyaret namaz sırasında kısıtlanabilir.</p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;Taksim Meydanı&quot;,&quot;kategori&quot;:&quot;semt&quot;,&quot;bolge&quot;:&quot;Karaköy ve Beyoğlu&quot;}">
+            <a href="/istanbul-rota/durak/taksim-meydani/">
+              
+                <img data-tur="semt" src="https://commons.wikimedia.org/wiki/Special:FilePath/Taksim%20Square%20(1)%20-%20Istanbul%20(2022).jpg?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>Taksim Meydanı</h2><small>Karaköy ve Beyoğlu</small><p>Taksim Meydanı, İstanbul gezisi için yaklaşık bir başlangıç noktasıdır. Sokaklar ve çevredeki işletmeler farklı erişim koşull</p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;Tarihi Balat&quot;,&quot;kategori&quot;:&quot;semt&quot;,&quot;bolge&quot;:&quot;Haliç ve Balat&quot;}">
+            <a href="/istanbul-rota/durak/tarihi-balat/">
+              
+                <img data-tur="semt" src="https://commons.wikimedia.org/wiki/Special:FilePath/Balat%20-%20Cobbled%20street%20with%20old%20houses.jpg?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>Tarihi Balat</h2><small>Haliç ve Balat</small><p>Sokaklar ve işletmeler farklı erişim koşullarına sahiptir.</p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;Topkapı Sarayı&quot;,&quot;kategori&quot;:&quot;saray&quot;,&quot;bolge&quot;:&quot;Tarihi Yarımada&quot;}">
+            <a href="/istanbul-rota/durak/topkapi-sarayi/">
+              
+                <img data-tur="saray" src="https://commons.wikimedia.org/wiki/Special:FilePath/Topkapi%20Palace%20Seen%20From%20Harem.JPG?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>Topkapı Sarayı</h2><small>Tarihi Yarımada</small><p>Salı kapalı. Bölümlerin saatleri farklı olabilir.</p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;Türk ve İslam Eserleri Müzesi&quot;,&quot;kategori&quot;:&quot;muze&quot;,&quot;bolge&quot;:&quot;Tarihi Yarımada&quot;}">
+            <a href="/istanbul-rota/durak/turk-ve-islam-eserleri-muzesi/">
+              
+                <img data-tur="muze" src="https://commons.wikimedia.org/wiki/Special:FilePath/Turkish%20and%20Islamic%20Arts%20Museum%2002.jpg?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>Türk ve İslam Eserleri Müzesi</h2><small>Tarihi Yarımada</small><p></p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;Üsküdar Meydanı&quot;,&quot;kategori&quot;:&quot;semt&quot;,&quot;bolge&quot;:&quot;Anadolu Yakası&quot;}">
+            <a href="/istanbul-rota/durak/uskudar-meydani/">
+              
+                <img data-tur="semt" src="https://commons.wikimedia.org/wiki/Special:FilePath/M5%20%C3%9Csk%C3%BCdar%20Meydan%C4%B1.jpg?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>Üsküdar Meydanı</h2><small>Anadolu Yakası</small><p>Üsküdar Meydanı, İstanbul gezisi için yaklaşık bir başlangıç noktasıdır. Sokaklar ve çevredeki işletmeler farklı erişim koşul</p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;Yerebatan Sarnıcı&quot;,&quot;kategori&quot;:&quot;muze&quot;,&quot;bolge&quot;:&quot;Tarihi Yarımada&quot;}">
+            <a href="/istanbul-rota/durak/yerebatan-sarnici/">
+              
+                <img data-tur="muze" src="https://commons.wikimedia.org/wiki/Special:FilePath/Cisterna%20Bas%C3%ADlica%2C%20Estambul%2C%20Turqu%C3%ADa%2C%202024-09-28%2C%20DD%2058-60%20HDR.jpg?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>Yerebatan Sarnıcı</h2><small>Tarihi Yarımada</small><p>Resmî ana sayfa ve bilet sayfasındaki saatler farklı. Ziyaret öncesi işletmeciye danış.</p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;Yıldız Parkı&quot;,&quot;kategori&quot;:&quot;semt&quot;,&quot;bolge&quot;:&quot;Beşiktaş&quot;}">
+            <a href="/istanbul-rota/durak/yildiz-parki/">
+              
+                <img data-tur="semt" src="https://commons.wikimedia.org/wiki/Special:FilePath/Yildiz%20Park%2002.jpg?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>Yıldız Parkı</h2><small>Beşiktaş</small><p>Yıldız Parkı, İstanbul gezisi için yaklaşık bir başlangıç noktasıdır. Sokaklar ve çevredeki işletmeler farklı erişim koşullar</p>
+              </div>
+            </a>
+          </article>
+        
+          <article class="katalog-karti" data-suz="{&quot;q&quot;:&quot;Zeytinburnu · Merkezefendi&quot;,&quot;kategori&quot;:&quot;semt&quot;,&quot;bolge&quot;:&quot;Avrupa Yakası&quot;}">
+            <a href="/istanbul-rota/durak/zeytinburnu-merkezefendi/">
+              
+                <img data-tur="semt" src="https://commons.wikimedia.org/wiki/Special:FilePath/Istanbul%20Merkez%20Efendi%20Mosque%20in%202018%209170.jpg?width=500" alt="" loading="lazy">
+              
+              <div>
+                <h2>Zeytinburnu · Merkezefendi</h2><small>Avrupa Yakası</small><p>Zeytinburnu · Merkezefendi, İstanbul gezisi için yaklaşık bir başlangıç noktasıdır. Sokaklar ve çevredeki işletmeler farklı e</p>
+              </div>
+            </a>
+          </article>
+        
+      </div>
+      
+    
+  </main>
+  <footer class="site-alt">
+  <span>İstanbul Rota</span>
+  <nav aria-label="Alt menü">
+    <a href="/istanbul-rota/duyurular/">Duyurular</a>
+    <a href="/istanbul-rota/istatistikler/">İstatistikler</a>
+    <a href="/istanbul-rota/sitemap/">Site haritası</a>
+  </nav>
+</footer>
+
+</body>
+</html>

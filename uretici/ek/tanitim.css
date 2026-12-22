@@ -1,0 +1,4 @@
+.tanitim-seridi{background:#f8e9e9;color:#6e2b34;font-size:.9rem;line-height:1.45;padding:.55rem 1rem;text-align:center;border-bottom:1px solid #ecd2d3}
+.tanitim-seridi a{color:inherit;font-weight:600}
+.tanitim-iletisi{position:fixed;left:50%;bottom:1.5rem;translate:-50% 0;z-index:2147483000;margin:0;max-width:min(92vw,34rem);background:#22385c;color:#fff;padding:.85rem 1.2rem;border-radius:10px;box-shadow:0 8px 28px #22385c40;border:0;font-size:1rem}
+.tanitim-iletisi[hidden]{display:none}

@@ -1,0 +1,209 @@
+/* Karakterler. Her şeffaf atlas dört sütun ve iki satırda sekiz bakış açısı taşır. */
+.karakter {
+  display: block;
+  width: 9rem;
+  aspect-ratio: 1;
+  background: var(--karakter-atlasi) no-repeat;
+  background-size: 400% 200%;
+  background-position: 0 0;
+}
+.karakter.kadin { --karakter-atlasi: url('/istanbul-rota/genel/gorseller/ada-yonleri.png'); --yol-isigi: #22d3ee; }
+.karakter.erkek { --karakter-atlasi: url('/istanbul-rota/genel/gorseller/kaan-yonleri.png'); --yol-isigi: #38bdf8; }
+.karakter[data-yon="1"] { background-position: 33.3333% 0; }
+.karakter[data-yon="2"] { background-position: 66.6667% 0; }
+.karakter[data-yon="3"] { background-position: 100% 0; }
+.karakter[data-yon="4"] { background-position: 0 100%; }
+.karakter[data-yon="5"] { background-position: 33.3333% 100%; }
+.karakter[data-yon="6"] { background-position: 66.6667% 100%; }
+.karakter[data-yon="7"] { background-position: 100% 100%; }
+.harita-karakter .karakter { width: 100%; filter: drop-shadow(0 0 3px var(--yol-isigi)); }
+
+.rota-gecisi { position: fixed; z-index: 1100; inset: 0; display: grid; place-content: center; text-align: center; background: color-mix(in srgb, var(--zemin) 95%, transparent); font-size: 1.1875rem; font-weight: 500; }
+.gecis-sahnesi { position: relative; width: min(15rem, 75vw); margin-bottom: 1rem; border-bottom: 3px solid var(--ana); }
+.gecis-sahnesi .karakter { width: 8rem; background-position: 33.3333% 0; margin: 0 auto -.35rem; animation: gezgin-yuruyusu 1s ease-in-out infinite; }
+@keyframes gezgin-yuruyusu { 0% { transform: translate(-2rem, .2rem); } 35% { transform: translate(-.6rem, -.15rem); } 65% { transform: translate(.6rem, .15rem); } 100% { transform: translate(2rem, -.1rem); } }
+
+/* Planlayıcı */
+.rota-sayfasi main { max-width: 104rem; margin-inline: auto; padding: 0 var(--sayfa-boslugu); }
+.plan-baslik { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 2rem; margin-bottom: 1.75rem; padding-block: 1.1rem; }
+.secili-karakter { display: flex; align-items: center; gap: .6rem; }
+.secili-karakter .karakter { width: 4.25rem; border-radius: 50%; background-color: var(--vurgu-acik); }
+.secili-karakter .karakter.erkek { background-color: var(--ana-acik); }
+.secili-karakter p { margin: 0; line-height: 1.35; }
+.secili-karakter a { font-size: .9375rem; }
+.plan-duzeni { display: grid; grid-template-columns: clamp(25rem, 44vw, 34rem) minmax(0, 1fr); gap: clamp(1.25rem, 2vw, 2rem); align-items: start; }
+.harita-sayfasi .plan-duzeni { grid-template-columns: minmax(0, 1fr) clamp(25rem, 42vw, 32rem); }
+.harita-sayfasi .harita-paneli { grid-column: 1; grid-row: 1; }
+.harita-sayfasi .durak-paneli { grid-column: 2; }
+
+/* Panel geniştir ve boyu içeriğe göre uzar. Durak alanı her zaman dört kartı tam gösterir. */
+.durak-paneli { container-type: inline-size; overflow: hidden; border-radius: .75rem; background: var(--yuzey); }
+.gezi-ayarlari { padding: 1.1rem 1.25rem; background: var(--ana-acik); }
+.bolge-secimi { display: grid; grid-template-columns: 1fr 1fr; margin: 0 0 .9rem; padding: .25rem; border: 0; border-radius: .6rem; background: var(--zemin); }
+.bolge-secimi label { position: relative; text-align: center; cursor: pointer; }
+.bolge-secimi input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.bolge-secimi span { display: block; padding: .55rem .5rem; border-radius: .4rem; font-size: .9375rem; }
+.bolge-secimi input:checked + span { background: var(--ana); color: var(--zemin); font-weight: 600; }
+.bolge-secimi input:focus-visible + span { outline: 2px solid var(--ana); outline-offset: 2px; }
+.tarih-saat { display: grid; grid-template-columns: 1.35fr 1fr; gap: .75rem; }
+.tarih-saat label { font-size: .875rem; }
+.tarih-saat input { display: block; width: 100%; min-width: 0; margin-top: .2rem; border-color: transparent !important; font-weight: 400; }
+.rota-baslangic { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: .8rem; }
+.rota-baslangic button { min-height: 2.25rem; padding: .3rem .8rem; background: transparent; color: var(--ana); font-size: .9375rem; }
+.rota-baslangic button:hover { background: var(--zemin); color: var(--ana); }
+.tarife-secimi { display: flex; align-items: center; gap: .5rem; font-size: .9375rem; font-weight: 400; }
+.tarife-secimi input { accent-color: var(--vurgu); }
+
+.rota-baslangic p { flex-basis: 100%; margin: 0; font-size: .9375rem; }
+.rota-baslangic p:empty { display: none; }
+
+.panel-sekmeleri { display: grid; grid-template-columns: 1fr 1fr; background: var(--ana-acik); }
+.panel-sekmeleri button { gap: .5rem; border: 0; border-radius: .6rem .6rem 0 0; background: transparent; color: var(--ana); }
+.panel-sekmeleri button:hover { background: color-mix(in srgb, var(--zemin) 45%, transparent); color: var(--ana); }
+.panel-sekmeleri [aria-selected='true'], .panel-sekmeleri [aria-selected='true']:hover { background: var(--yuzey); color: var(--ana); font-weight: 600; }
+.panel-sekmeleri :focus-visible { outline: 2px solid var(--ana); outline-offset: -4px; }
+#rotam-sayisi { min-width: 1.5rem; padding: .15rem .4rem; border-radius: 1rem; background: var(--vurgu); color: var(--vurgu-ustu); font-size: .875rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.panel-govdesi { padding-inline: 1.25rem; }
+
+.durak-suzgeci { padding-block: 1rem .75rem; }
+.durak-suzgeci input { width: 100%; }
+#tur-suzgeci { display: flex; gap: .4rem; margin-top: .65rem; overflow-x: auto; scrollbar-width: none; }
+#tur-suzgeci button { flex: none; min-height: 2rem; padding: .2rem .8rem; border-color: transparent; border-radius: 1rem; background: var(--zemin); color: var(--ana); font-size: .875rem; }
+#tur-suzgeci button:hover { border-color: var(--ana); }
+#tur-suzgeci [aria-pressed='true'] { background: var(--ana); color: var(--zemin); }
+/* Kart boyu panel genişliğinden hesaplanır. Kaydırma satır satır durur, kart yarım kalmaz. */
+#durak-listesi {
+  --aralik: .8rem;
+  --pay: 4px;
+  --kart-boyu: calc((100cqi - 2.5rem - var(--aralik)) / 2 * 2 / 3 + 5.25rem);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: var(--kart-boyu);
+  gap: var(--aralik);
+  max-height: calc(2 * var(--kart-boyu) + var(--aralik) + 2 * var(--pay));
+  margin: 0 calc(-1 * var(--pay)) 1rem;
+  padding: var(--pay);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  scroll-snap-type: y mandatory;
+  scroll-padding: var(--pay);
+}
+#durak-listesi::-webkit-scrollbar { display: none; }
+.kaydirma-ipucu { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0 0 1rem; font-size: .9375rem; }
+.kaydirma-ipucu div { display: flex; gap: .4rem; }
+.kaydirma-ipucu button { width: 2.5rem; min-height: 2.5rem; padding: 0; font-size: 1.125rem; }
+#durak-yok { grid-column: 1 / -1; }
+.durak-karti { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); overflow: hidden; scroll-snap-align: start; border-radius: .6rem; background: var(--zemin); box-shadow: 0 0 0 1px var(--cizgi); }
+.durak-karti:hover { box-shadow: 0 0 0 2px var(--ana); }
+.durak-karti.secili { box-shadow: 0 0 0 3px var(--vurgu); }
+.durak-karti:has(:focus-visible) { outline: 2px solid var(--ana); outline-offset: 3px; }
+.durak-karti label { position: relative; display: block; min-height: 0; cursor: pointer; }
+.durak-karti input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.durak-karti label:active .durak-kapagi { filter: brightness(.92); }
+.durak-kapagi { position: relative; display: grid; place-items: center; aspect-ratio: 3 / 2; background: var(--bant); }
+.durak-kapagi .durak-cizimi::before { width: 2.5rem; height: 2.65rem; }
+.durak-kapagi img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sira-rozeti { position: absolute; top: .5rem; inset-inline-end: .5rem; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border: 2px solid var(--ana); border-radius: 50%; background: var(--zemin); color: var(--ana); font-size: 1rem; font-weight: 600; line-height: 1; }
+.sira-rozeti:empty::before { content: '+'; font-size: 1.25rem; font-weight: 500; }
+.secili .sira-rozeti { border-color: var(--zemin); background: var(--vurgu); color: var(--vurgu-ustu); }
+.durak-karti strong { display: block; margin: .55rem .75rem 0; overflow: hidden; font-size: 1rem; font-weight: 600; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
+.durak-karti small { display: block; margin: .1rem .75rem 0; overflow: hidden; font-size: .875rem; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+.durak-karti a { align-self: flex-start; justify-self: start; padding: .2rem .75rem .6rem; font-size: .875rem; line-height: 1.35; }
+
+.bos-rota { display: grid; justify-items: center; padding-block: 2rem; text-align: center; }
+.bos-rota .karakter { width: 9rem; }
+.bos-rota p { max-width: 17rem; margin: .75rem 0 0; }
+#rotam-listesi { max-height: 34rem; margin: 0; overflow: auto; padding: 1.25rem 0; list-style: none; counter-reset: sira; }
+#rotam-listesi li { position: relative; padding: 0 0 1.4rem 2.75rem; counter-increment: sira; }
+#rotam-listesi li::before { content: counter(sira); position: absolute; z-index: 1; left: 0; top: .1rem; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border: 2px solid var(--ana); border-radius: 50%; background: var(--vurgu); color: var(--vurgu-ustu); font-weight: 600; line-height: 1; }
+#rotam-listesi li:not(:last-child)::after { content: ''; position: absolute; left: calc(.95rem - 2px); top: 1.5rem; bottom: -.4rem; width: 4px; background: var(--ana); }
+.rotam-ust { display: flex; align-items: center; gap: .25rem; }
+.rotam-ust strong { flex: 1; font-weight: 600; line-height: 1.3; }
+.rotam-ust button, .ziyaret-suresi button { min-height: 2.1rem; width: 2.1rem; padding: 0; border-color: transparent; background: transparent; color: var(--ana); font-size: 1.125rem; }
+.rotam-ust button:hover, .ziyaret-suresi button:hover { background: var(--ana-acik); color: var(--ana); }
+#rotam-listesi small { display: block; line-height: 1.4; }
+#rotam-listesi a { font-size: .875rem; }
+.ziyaret-suresi { display: inline-flex; align-items: center; gap: .15rem; margin-block: .45rem .2rem; padding: .15rem .75rem; margin-inline-end: 1rem; border-radius: 2rem; background: var(--zemin); font-size: .9375rem; }
+.ziyaret-suresi input { width: 3.25rem; min-height: 2.1rem !important; padding: 0 !important; border: 0; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; appearance: textfield; }
+.ziyaret-suresi input::-webkit-inner-spin-button { appearance: none; }
+
+.rota-dugmeleri { display: grid; grid-template-columns: 1.2fr 1fr; gap: .6rem; padding: .85rem 1.25rem 1.1rem; border-top: 1px solid var(--cizgi); background: var(--zemin); }
+.rota-dugmeleri p { grid-column: 1 / -1; margin: 0 !important; }
+#rota-ozeti { font-weight: 500; }
+#rota-goster { border-color: var(--vurgu); background: var(--vurgu); color: var(--vurgu-ustu); font-weight: 600; }
+#rota-goster:hover { border-color: var(--ana); background: color-mix(in srgb, var(--vurgu) 82%, var(--zemin)); }
+
+/* Durak çizimleri listede ve fotoğrafı olmayan kartlarda kullanılır. */
+.durak-cizimi { display: inline-grid; place-items: center; width: 2rem; height: 2rem; flex: 0 0 2rem; }
+.durak-cizimi::before { content: ''; display: block; width: 17px; height: 18px; background: var(--ana); clip-path: polygon(0 35%, 50% 0, 100% 35%, 90% 35%, 90% 100%, 10% 100%, 10% 35%); }
+.durak-cizimi.cami::before { clip-path: polygon(0 30%, 10% 15%, 20% 30%, 20% 75%, 30% 75%, 30% 53%, 50% 26%, 70% 53%, 70% 75%, 80% 75%, 80% 30%, 90% 15%, 100% 30%, 100% 100%, 0 100%); }
+.durak-cizimi.kule::before { clip-path: polygon(50% 0, 82% 35%, 70% 35%, 70% 100%, 30% 100%, 30% 35%, 18% 35%); }
+.durak-cizimi.saray::before { clip-path: polygon(0 20%, 20% 20%, 20% 38%, 40% 38%, 40% 10%, 60% 10%, 60% 38%, 80% 38%, 80% 20%, 100% 20%, 100% 100%, 0 100%); }
+.durak-cizimi.semt::before { clip-path: polygon(0 55%, 25% 26%, 50% 55%, 50% 36%, 75% 8%, 100% 36%, 100% 100%, 0 100%); }
+
+/* Rota planı bir hat şeması gibi okunur. Araç adımı düz, yürüyüş kesikli çizgidir. */
+#harita-durumu, #uygulama-durumu { margin: .75rem 0 0; color: var(--soluk); }
+#harita-durumu:empty, #uygulama-durumu:empty { display: none; }
+#uygulama-durumu { color: var(--ana); font-size: .9375rem; }
+#rota-sonucu { max-width: 46rem; margin: 1.75rem 0 0; padding: 0; list-style: none; }
+#rota-sonucu:empty { display: none; }
+#rota-sonucu li { position: relative; display: grid; grid-template-columns: 6.75rem minmax(0, 1fr); column-gap: 2.75rem; padding-bottom: 1.25rem; }
+#rota-sonucu li::before { content: ''; position: absolute; left: 7.875rem; top: .75rem; bottom: -.75rem; border-inline-start: 4px solid var(--ana); }
+#rota-sonucu li:last-child::before { display: none; }
+#rota-sonucu .rota-yuruyus-adimi::before { border-inline-start: 4px dotted var(--alan-kenari); }
+#rota-sonucu .rota-ziyaret:has(+ .rota-yuruyus-adimi)::before { border-inline-start: 4px dotted var(--alan-kenari); }
+#rota-sonucu .rota-ziyaret::after { content: ''; position: absolute; left: 7.375rem; top: .2rem; width: 1.25rem; height: 1.25rem; border: 4px solid var(--ana); border-radius: 50%; background: var(--vurgu); }
+.adim-saati { font-variant-numeric: tabular-nums; text-align: end; }
+.rota-ziyaret .adim-saati { font-weight: 600; }
+.rota-arac-adimi .adim-saati, .rota-yuruyus-adimi .adim-saati { color: var(--soluk); font-size: .9375rem; }
+.adim-bilgisi > strong { font-weight: 600; }
+.rota-ziyaret .adim-bilgisi > strong { font-size: 1.0625rem; }
+.adim-bilgisi > div { color: var(--soluk); font-size: .9375rem; }
+.adim-bilgisi > a { font-size: .9375rem; }
+#rota-sonucu .rota-uyari { display: block; padding: .7rem .9rem; border: 1px solid var(--vurgu-koyu); border-radius: var(--kose); background: var(--vurgu-soluk); }
+#rota-sonucu .rota-uyari::before { display: none; }
+
+@media (max-width: 860px) {
+  .plan-duzeni, .harita-sayfasi .plan-duzeni { grid-template-columns: minmax(0, 1fr); }
+  .harita-sayfasi .durak-paneli { grid-column: auto; }
+  #rota-sonucu li { grid-template-columns: 3.25rem minmax(0, 1fr); column-gap: 2.25rem; }
+  #rota-sonucu li::before { left: 4.125rem; }
+  #rota-sonucu .rota-ziyaret::after { left: 3.625rem; }
+}
+@media (prefers-reduced-motion: reduce) { .gecis-sahnesi .karakter { animation: none; } }
+
+/* Harita görünümü. Bu bölüm önceki tasarımın değerlerini korur ve site temasından etkilenmez. */
+#istanbul-haritasi { height: clamp(22rem, 62vh, 44rem); background: #dbeafe; color: #0f172a; border-radius: .8rem; }
+.harita-sayfasi #istanbul-haritasi { height: clamp(23rem, 68vh, 52rem); }
+.sade-harita-altligi { filter: saturate(.62); }
+#istanbul-haritasi .durak-cizimi { width: 30px; height: 30px; flex: 0 0 30px; border: 1px solid #93c5fd; border-radius: 50%; background: #eff6ff; }
+#istanbul-haritasi .durak-cizimi::before { width: 16px; height: 17px; background: #1d4ed8; }
+#istanbul-haritasi .durak-fotografli { overflow: hidden; position: relative; }
+#istanbul-haritasi .durak-fotografli img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#istanbul-haritasi .harita-galeri-karti { display: grid; gap: .35rem; margin-bottom: .7rem; }
+#istanbul-haritasi .harita-galeri-karti img { width: 100%; height: 105px; object-fit: cover; border-radius: .4rem; }
+#istanbul-haritasi a { text-decoration-color: currentColor; text-underline-offset: auto; }
+#istanbul-haritasi button { display: inline-block; min-height: 0; border: 1px solid #2563eb; border-radius: .6rem; background: #2563eb; color: white; padding: .65rem .9rem; font-weight: 700; line-height: inherit; transform: none; }
+#istanbul-haritasi :focus-visible { outline: 3px solid #0891b2; outline-offset: 3px; }
+#istanbul-haritasi .secili-durak-isaretcisi::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border: 3px solid #dc2626;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px white;
+  pointer-events: none;
+  animation: secili-durak-belir .22s ease-out;
+}
+@keyframes secili-durak-belir { from { transform: scale(.8); opacity: .3; } }
+.rota-konum-isaretcisi { background: #1d4ed8; border: 3px solid white; border-radius: 50%; box-shadow: 0 0 0 2px #1d4ed8; }
+.leaflet-overlay-pane .istanbul-rota-cizgisi { filter: drop-shadow(0 0 3px #22d3eeb8); animation: rota-belirme .45s ease-out both; }
+@keyframes rota-belirme { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 760px) {
+  #istanbul-haritasi { height: clamp(19rem, 65vh, 35rem); }
+  .harita-sayfasi #istanbul-haritasi { height: 68vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #istanbul-haritasi .secili-durak-isaretcisi::after, .leaflet-overlay-pane .istanbul-rota-cizgisi { animation: none; }
+}

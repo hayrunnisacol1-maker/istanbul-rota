@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yıldız Parkı · Rota Provası</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/istanbul-rota/genel/bicimler/tema.css" rel="stylesheet">
+  <link href="/istanbul-rota/genel/bicimler/sayfa.css" rel="stylesheet">
+  <link href="/istanbul-rota/genel/bicimler/istanbul.css" rel="stylesheet">
+  <script type="module" src="/istanbul-rota/tanitim.js"></script>
+  <script type="module" src="/istanbul-rota/genel/betikler/durak-rota-onizleme.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <link rel="stylesheet" href="/istanbul-rota/tanitim.css">
+</head>
+<body>
+  <div class="tanitim-seridi">Tanıtım sürümü. Harita ve rota hesabı çalışır. Yorum, blog ve istatistikler örnektir, kayıt yapılmaz. <a href="https://github.com/hayrunnisacol1-maker/istanbul-rota">Kaynak kod</a></div>
+  
+<header class="site-ust">
+  <a class="marka" href="/istanbul-rota/">İstanbul Rota</a>
+  
+
+<nav class="ana-menu" aria-label="Ana menü">
+  <a class="yalniz-mobil" href="/istanbul-rota/" >Ana sayfa</a>
+  
+    <a href="/istanbul-rota/rota/" >Rota oluştur</a>
+  
+    <a href="/istanbul-rota/harita/" >Harita</a>
+  
+    <a href="/istanbul-rota/duraklar/" >Duraklar</a>
+  
+    <a href="/istanbul-rota/ulasim/" >Ulaşım araçları</a>
+  
+    <a href="/istanbul-rota/blog/" >Gezi blogu</a>
+  
+    <a href="/istanbul-rota/duyurular/" >Duyurular</a>
+  
+    <a href="/istanbul-rota/istatistikler/" >İstatistikler</a>
+  
+  <div class="menu-hesap">
+    <a class="yalniz-mobil" href="/istanbul-rota/sitemap/">Site haritası</a>
+    
+    
+      <a href="/istanbul-rota/profil/" >Profilim</a>
+      <form action="/istanbul-rota/logout/" method="post"><input type="hidden" name="_csrf" value="tanitim"><button>Çıkış</button></form>
+    
+  </div>
+</nav>
+
+  <details class="mobil-menu">
+    <summary>Menü</summary>
+    
+
+<nav class="ana-menu" aria-label="Ana menü">
+  <a class="yalniz-mobil" href="/istanbul-rota/" >Ana sayfa</a>
+  
+    <a href="/istanbul-rota/rota/" >Rota oluştur</a>
+  
+    <a href="/istanbul-rota/harita/" >Harita</a>
+  
+    <a href="/istanbul-rota/duraklar/" >Duraklar</a>
+  
+    <a href="/istanbul-rota/ulasim/" >Ulaşım araçları</a>
+  
+    <a href="/istanbul-rota/blog/" >Gezi blogu</a>
+  
+    <a href="/istanbul-rota/duyurular/" >Duyurular</a>
+  
+    <a href="/istanbul-rota/istatistikler/" >İstatistikler</a>
+  
+  <div class="menu-hesap">
+    <a class="yalniz-mobil" href="/istanbul-rota/sitemap/">Site haritası</a>
+    
+    
+      <a href="/istanbul-rota/profil/" >Profilim</a>
+      <form action="/istanbul-rota/logout/" method="post"><input type="hidden" name="_csrf" value="tanitim"><button>Çıkış</button></form>
+    
+  </div>
+</nav>
+
+  </details>
+</header>
+
+  <main class="durak-sayfasi">
+    <div class="durak-giris">
+    <h1>Yıldız Parkı</h1>
+    <p>Yıldız Parkı, İstanbul gezisi için yaklaşık bir başlangıç noktasıdır. Sokaklar ve çevredeki işletmeler farklı erişim koşullarına sahip olabilir.</p>
+    <a class="eylem" href="/istanbul-rota/harita/?durakId=41">Bu duraktan rota planla</a>
+    </div>
+    
+      <section class="my-4" aria-labelledby="durak-rota-basligi">
+        <h2 id="durak-rota-basligi" class="h4">Varış saati önizlemesi</h2>
+        <form id="durak-rota-formu" data-durak-id="41" class="varis-formu">
+          <label>Hedef <select id="durak-rota-hedef" required>
+            <option value="2">Ayasofya</option><option value="31">Beşiktaş Meydanı</option><option value="6">Beyazıt Camii</option><option value="16">Beylerbeyi Sarayı</option><option value="26">Beyoğlu · Galatasaray Meydanı</option><option value="11">Beyoğlu · Tünel · İstiklal Caddesi</option><option value="34">Bostancı Sahili</option><option value="44">Caddebostan Sahili</option><option value="18">Dolmabahçe Sarayı</option><option value="43">Fenerbahçe Parkı</option><option value="12">Galata Kulesi</option><option value="45">Göztepe 60. Yıl Parkı</option><option value="40">Haliç · Metro Köprüsü</option><option value="5">İstanbul Arkeoloji Müzeleri</option><option value="13">İstanbul Modern</option><option value="9">İstanbul Tarihi Kıyıları</option><option value="15">Kadıköy · Moda</option><option value="29">Kadıköy Çarşısı</option><option value="28">Karaköy Meydanı</option><option value="36">Kartal Sahili</option><option value="19">Kız Kulesi</option><option value="39">Kuruçeşme Sahili</option><option value="37">Küçükçekmece Sahili</option><option value="20">Küçüksu Kasrı</option><option value="46">Maçka Demokrasi Parkı</option><option value="35">Maltepe Sahili</option><option value="8">Mısır Çarşısı</option><option value="42">Müze Gazhane</option><option value="38">Ortaköy Meydanı</option><option value="33">Pendik Sahili</option><option value="14">Pera Müzesi</option><option value="1">Sultan Ahmet Camii</option><option value="7">Süleymaniye Camii</option><option value="27">Taksim Meydanı</option><option value="10">Tarihi Balat</option><option value="4">Topkapı Sarayı</option><option value="17">Türk ve İslam Eserleri Müzesi</option><option value="30">Üsküdar Meydanı</option><option value="3">Yerebatan Sarnıcı</option><option value="32">Zeytinburnu · Merkezefendi</option>
+          </select></label>
+          <label>Tarih <input id="durak-rota-tarih" type="date" required></label>
+          <label>Başlangıç <input id="durak-rota-saat" type="time" value="10:00" required></label>
+          <button type="submit">Hesapla</button>
+        </form>
+        <p id="durak-rota-sonuc" role="status"></p>
+      </section>
+    
+    <section class="my-4" aria-labelledby="galeri-basligi">
+  <h2 id="galeri-basligi" class="h4">Görsel galerisi</h2>
+  <div class="carousel slide" id="durak-galerisi" aria-label="Durak görselleri" data-ad="Yıldız Parkı" data-dosyalar="[&quot;File:Yildiz Park 02.jpg&quot;,&quot;File:Cadir Kiosk garden March 2008b.JPG&quot;,&quot;File:Yildiz Park 04.jpg&quot;,&quot;File:Yıldız park in 2014 8165.jpg&quot;]"><p class="galeri-durumu" role="status">Fotoğraflar yükleniyor…</p><div class="carousel-inner"></div><div class="d-flex gap-2 mt-3 galeri-dugmeleri" hidden><button type="button" class="ikincil" data-bs-target="#durak-galerisi" data-bs-slide="prev">Önceki görsel</button><button type="button" class="ikincil" data-bs-target="#durak-galerisi" data-bs-slide="next">Sonraki görsel</button></div></div>
+</section>
+
+    <section class="my-4" aria-labelledby="duyuru-basligi">
+  <h2 id="duyuru-basligi" class="h4">Duyurular</h2>
+  <p>Bu durakta yayımlanmış duyuru bulunmuyor.</p>
+  
+</section>
+
+    <section id="yorumlar" class="my-4 yorum-zaman-akisi" aria-labelledby="yorum-basligi">
+  <h2 id="yorum-basligi" class="h4">Yorumlar</h2>
+  
+  
+    <form action="/istanbul-rota/api/yorumlar/" method="post" class="mb-4">
+      <input type="hidden" name="_csrf" value="tanitim">
+      <input type="hidden" name="kullaniciId" value="1">
+      <input type="hidden" name="durakId" value="41">
+      <label for="yorum-metni" class="form-label">Yorumunuz</label>
+      <textarea id="yorum-metni" name="yorum" class="form-control mb-2" rows="3" maxlength="1000" required></textarea>
+      <button class="btn btn-primary" type="submit">Yorum gönder</button>
+    </form>
+  
+  <p>Bu durağa henüz yorum yazılmadı.</p>
+  
+</section>
+
+  </main>
+  <footer class="site-alt">
+  <span>İstanbul Rota</span>
+  <nav aria-label="Alt menü">
+    <a href="/istanbul-rota/duyurular/">Duyurular</a>
+    <a href="/istanbul-rota/istatistikler/">İstatistikler</a>
+    <a href="/istanbul-rota/sitemap/">Site haritası</a>
+  </nav>
+</footer>
+
+</body>
+</html>

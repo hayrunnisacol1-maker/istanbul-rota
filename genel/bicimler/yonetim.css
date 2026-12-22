@@ -1,0 +1,49 @@
+.yonetim-sayfasi:has(.yonetim-menu) { display: grid; grid-template-columns: 15rem minmax(0, 1fr); }
+.yonetim-menu {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  height: 100dvh;
+  padding: 1.4rem 1rem;
+  overflow: auto;
+  background: var(--bant);
+  color: var(--ana);
+}
+.yonetim-menu a { color: var(--ana); text-decoration: none; }
+.yonetim-marka { padding-inline: .75rem; font-size: 1.1875rem; font-weight: 600; }
+.yonetim-marka small { display: block; color: inherit; font-weight: 400; opacity: .8; }
+.yonetim-menu nav { display: grid; }
+.yonetim-menu nav a { padding: .6rem .75rem; border-inline-start: 3px solid transparent; }
+.yonetim-menu nav a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.yonetim-menu nav a[aria-current='page'] { border-color: var(--vurgu); background: var(--zemin); font-weight: 500; }
+.yonetim-hesap { display: grid; justify-items: start; gap: .6rem; margin-top: auto; padding-inline: .75rem; }
+.yonetim-hesap a { text-decoration: underline; text-underline-offset: .2em; }
+.yonetim-hesap form { margin: 0; }
+.yonetim-menu .btn, .yonetim-menu .btn:hover { border-color: var(--alan-kenari); color: var(--ana); }
+.yonetim-menu .btn:hover { background: var(--zemin); }
+
+.yonetim-icerik { max-width: 76rem; padding: clamp(1.25rem, 4vw, 3rem); }
+.yonetim-icerik > h1, .yonetim-icerik > .panel-baslik { margin-bottom: 1.75rem !important; }
+.yonetim-icerik .card { --bs-card-bg: var(--zemin); border: 1px solid var(--cizgi); border-radius: var(--kose); background: var(--zemin); color: inherit; }
+.yonetim-kartlar { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; }
+.yonetim-siralamalar { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; }
+.yonetim-icerik .panel-baslik { padding: 0; background: none; box-shadow: none; clip-path: none; }
+.yonetim-icerik .panel-baslik h1 { color: var(--ana); }
+.yonetim-icerik .yonetim-sayi { padding: 1rem 1.15rem; border: 0; background: var(--yuzey); }
+.yonetim-icerik .yonetim-sayi:first-child { background: var(--vurgu-acik); }
+.yonetim-icerik .yonetim-sayi:first-child strong { color: inherit; }
+.yonetim-sayi strong { color: var(--ana); font-size: 1.75rem; font-weight: 600; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.yonetim-icerik .yonetim-kisayol { padding: 1rem 1.15rem; font-weight: 500; text-decoration: none; }
+.yonetim-icerik .yonetim-kisayol:hover { border-color: var(--ana); }
+.yonetim-siralama { margin: 0; padding-inline-start: 1.4rem; }
+.yonetim-siralama li { padding-block: .55rem; border-bottom: 1px solid var(--cizgi); }
+.yonetim-siralama strong { float: inline-end; font-weight: 600; }
+.yonetim-formu textarea { min-height: 5rem; }
+.yonetim-formu :is(.form-control, .form-select) { margin-top: .3rem; font-weight: 400; }
+@media (max-width: 720px) {
+  .yonetim-sayfasi:has(.yonetim-menu) { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .yonetim-menu { position: static; height: auto; gap: .9rem; }
+  .yonetim-menu nav, .yonetim-hesap { display: flex; flex-wrap: wrap; align-items: center; }
+}

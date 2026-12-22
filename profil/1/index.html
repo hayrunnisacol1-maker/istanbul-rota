@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Misafir · İstanbul Rota</title>
+  <link rel="stylesheet" href="/istanbul-rota/genel/bicimler/tema.css">
+  <link rel="stylesheet" href="/istanbul-rota/genel/bicimler/sayfa.css">
+  <link rel="stylesheet" href="/istanbul-rota/genel/bicimler/istanbul.css">
+  <link rel="stylesheet" href="/istanbul-rota/genel/bicimler/blog.css">
+  <link rel="stylesheet" href="/istanbul-rota/genel/bicimler/profil.css">
+  <link rel="stylesheet" href="/istanbul-rota/tanitim.css">
+  <script type="module" src="/istanbul-rota/tanitim.js"></script>
+</head>
+<body class="profil-sayfasi">
+  <div class="tanitim-seridi">Tanıtım sürümü. Harita ve rota hesabı çalışır. Yorum, blog ve istatistikler örnektir, kayıt yapılmaz. <a href="https://github.com/hayrunnisacol1-maker/istanbul-rota">Kaynak kod</a></div>
+  
+<header class="site-ust">
+  <a class="marka" href="/istanbul-rota/">İstanbul Rota</a>
+  
+
+<nav class="ana-menu" aria-label="Ana menü">
+  <a class="yalniz-mobil" href="/istanbul-rota/" >Ana sayfa</a>
+  
+    <a href="/istanbul-rota/rota/" >Rota oluştur</a>
+  
+    <a href="/istanbul-rota/harita/" >Harita</a>
+  
+    <a href="/istanbul-rota/duraklar/" >Duraklar</a>
+  
+    <a href="/istanbul-rota/ulasim/" >Ulaşım araçları</a>
+  
+    <a href="/istanbul-rota/blog/" >Gezi blogu</a>
+  
+    <a href="/istanbul-rota/duyurular/" >Duyurular</a>
+  
+    <a href="/istanbul-rota/istatistikler/" >İstatistikler</a>
+  
+  <div class="menu-hesap">
+    <a class="yalniz-mobil" href="/istanbul-rota/sitemap/">Site haritası</a>
+    
+    
+      <a href="/istanbul-rota/profil/" aria-current=page>Profilim</a>
+      <form action="/istanbul-rota/logout/" method="post"><input type="hidden" name="_csrf" value="tanitim"><button>Çıkış</button></form>
+    
+  </div>
+</nav>
+
+  <details class="mobil-menu">
+    <summary>Menü</summary>
+    
+
+<nav class="ana-menu" aria-label="Ana menü">
+  <a class="yalniz-mobil" href="/istanbul-rota/" >Ana sayfa</a>
+  
+    <a href="/istanbul-rota/rota/" >Rota oluştur</a>
+  
+    <a href="/istanbul-rota/harita/" >Harita</a>
+  
+    <a href="/istanbul-rota/duraklar/" >Duraklar</a>
+  
+    <a href="/istanbul-rota/ulasim/" >Ulaşım araçları</a>
+  
+    <a href="/istanbul-rota/blog/" >Gezi blogu</a>
+  
+    <a href="/istanbul-rota/duyurular/" >Duyurular</a>
+  
+    <a href="/istanbul-rota/istatistikler/" >İstatistikler</a>
+  
+  <div class="menu-hesap">
+    <a class="yalniz-mobil" href="/istanbul-rota/sitemap/">Site haritası</a>
+    
+    
+      <a href="/istanbul-rota/profil/" aria-current=page>Profilim</a>
+      <form action="/istanbul-rota/logout/" method="post"><input type="hidden" name="_csrf" value="tanitim"><button>Çıkış</button></form>
+    
+  </div>
+</nav>
+
+  </details>
+</header>
+
+  <main class="panel-icerik blog-icerik">
+    <div class="profil-yerlesim">
+      <section class="profil-kimlik" aria-label="Profil bilgileri">
+        <div class="profil-kisi">
+          
+            <span class="profil-fotograf profil-harf profil-buyuk" aria-hidden="true">M</span>
+          
+          <div class="profil-ad">
+            <h1>Misafir</h1>
+            <span class="blog-rozet">Yeni Gezgin, 0 puan</span>
+            
+          </div>
+        </div>
+        <div class="profil-ozet">
+          <dl class="profil-istatistik">
+            <div><dt>Gönderiler</dt><dd>0</dd></div>
+            <div><dt>Takip edilen</dt><dd>0</dd></div>
+            <div><dt>Takipçiler</dt><dd>0</dd></div>
+          </dl>
+          
+            <a class="eylem profil-eylem" href="/istanbul-rota/blog/#paylas">Gezi notu paylaş</a>
+          
+        </div>
+      </section>
+      
+        <details id="profil-duzenle" class="profil-duzenle">
+          <summary>Profili düzenle</summary>
+          <form class="blog-form" action="/istanbul-rota/profil/" method="post" enctype="multipart/form-data">
+            <input type="hidden" name="_csrf" value="tanitim">
+            <label>Görünen ad<input name="isim" value="Misafir" maxlength="100" required></label>
+            <label>Hakkında<textarea name="hakkinda" rows="3" maxlength="300"></textarea></label>
+            <label>Profil fotoğrafı<input type="file" name="resim" accept="image/png,image/jpeg,image/webp"></label>
+            <small>PNG, JPEG veya WebP, en fazla 10 MB</small>
+            <button>Değişiklikleri kaydet</button>
+          </form>
+        </details>
+      
+      <section class="profil-gonderiler" aria-label="Profil gönderileri">
+        <nav class="akis-sekmeler" aria-label="Profil sekmeleri">
+          
+            <a href="/istanbul-rota/profil/1/" aria-current=page>Gönderiler</a>
+          
+            <a href="/istanbul-rota/profil/1/?sekme=takip" >Takip edilenler</a>
+          
+            <a href="/istanbul-rota/profil/1/?sekme=rotalar" >Rotalar</a>
+          
+            <a href="/istanbul-rota/profil/1/?sekme=favoriler" >Favoriler</a>
+          
+        </nav>
+        
+        <div id="akis">
+  <p class="blog-yazi">Henüz gezi notu yok.</p>
+
+
+
+</div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-alt">
+  <span>İstanbul Rota</span>
+  <nav aria-label="Alt menü">
+    <a href="/istanbul-rota/duyurular/">Duyurular</a>
+    <a href="/istanbul-rota/istatistikler/">İstatistikler</a>
+    <a href="/istanbul-rota/sitemap/">Site haritası</a>
+  </nav>
+</footer>
+
+</body>
+</html>
